@@ -1,6 +1,6 @@
 # Requisitos documentales
 
-Estado de las fuentes: 25 de noviembre de 2026.
+Estado de las fuentes: 2 de diciembre de 2026, Europe/Madrid.
 
 Los identificadores `CM-RF-xx` son propios de esta documentación de CineMatch.
 No son identificadores de DoneTonic ni del profesorado, no reproducen su
@@ -25,15 +25,17 @@ limita a rutas y pruebas presentes en esta rama.
 | CM-RF-12 | Persistencia PostgreSQL con migraciones 001–006 y 008. | `test/estructura.test.js`, `integracion/postgres.js`, `integracion/recuperacion-postgres.js`. |
 | CM-RF-13 | Preferencias y disponibilidad con PostgreSQL real. | `integracion/preferencias-postgres.js`, `integracion/api-preferencias-postgres.js`, `integracion/api-disponibilidad-postgres.js`. |
 | CM-RF-14 | Interfaz responsive, accesible y sin dependencias de cliente. | Validación manual descrita en el [README](../README.md); no hay pruebas que solo inspeccionen CSS. |
+| CM-RF-19 | Tráiler o teaser de YouTube en la ficha con datos de TMDB. | `Servidor/detalle-pelicula.js`, `Cliente/gui.js`, `test/detalle-pelicula.test.js`, `test/api-detalle-pelicula.test.js`. |
 
 ## Requisitos pendientes o fuera de alcance
 
 | ID | Requisito | Estado y límite |
 |---|---|---|
 | CM-RF-15 | Listas personales y su persistencia. | Pendiente. PR #24 cerrado sin integrar y PR #27 abierto; no existe migración 007 ni integración demostrada. |
-| CM-RF-16 | Recomendaciones de películas. | Fuera de alcance del Sprint 3; no hay implementación ni datos inventados. |
+| CM-RF-16 | Recomendaciones personalizadas de películas. | Fuera de alcance del Sprint 3; no hay implementación ni datos inventados. No confundir con la sugerencia aleatoria de película del PR #30 (CM-RF-20). |
 | CM-RF-17 | Reseñas y valoraciones. | Fuera de alcance; no se generan reseñas ni puntuaciones ficticias. |
 | CM-RF-18 | Historial de actividad y funciones sociales. | Fuera de alcance; no hay rutas ni tablas asociadas en esta rama. |
+| CM-RF-20 | Sugerencia aleatoria de película. | Pendiente. PR #30 abierto sin integrar, con un fallo reproducido y CI en `action_required`; no es una recomendación personalizada ni una función disponible. |
 
 ## Criterios de lectura
 
@@ -46,3 +48,5 @@ limita a rutas y pruebas presentes en esta rama.
   del proyecto.
 - Los requisitos pendientes no se marcan como integrados por existir una rama o
   una PR abierta.
+- La sugerencia aleatoria de película del PR #30 no se cuenta como recomendación
+  personalizada ni como función integrada mientras su PR siga abierta.

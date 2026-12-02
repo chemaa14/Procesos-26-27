@@ -9,9 +9,11 @@ colaboración entre el modelo grande de revisión (ChatGPT) y opencode.
 - Producto: CineMatch, catálogo y disponibilidad de películas (TMDB, región ES).
 - Stack: Node.js `>=24.19.0 <25` con módulos ES, HTTP nativo de Node.js,
   PostgreSQL 17 con `pg`, cliente HTML/CSS/JS sin framework y `node:test`.
-- Alcance Sprint 3: recuperación de contraseña local ya integrada y seguimiento
-  de listas pendiente. Recomendaciones, reseñas, valoraciones, historial y
-  funciones sociales siguen fuera de alcance.
+- Alcance Sprint 3: recuperación de contraseña local y tráiler en la ficha ya
+  integrados; seguimiento de listas pendiente. La propuesta de sugerencia
+  aleatoria de película del PR #30 sigue pendiente y no es una recomendación
+  personalizada. Recomendaciones, reseñas, valoraciones, historial y funciones
+  sociales siguen fuera de alcance.
 - No se inventan películas, valoraciones, recomendaciones ni enlaces de
   proveedores. La disponibilidad se limita a la información de TMDB para ES.
 - Documentación general: `docs/index.md`; documentación de sprint:
@@ -22,10 +24,18 @@ colaboración entre el modelo grande de revisión (ChatGPT) y opencode.
 
 - Recuperación de contraseña local (#25) integrada mediante el PR #26 fusionado
   y migración `sql/008-recuperacion-password.sql`.
+- Tráiler en la ficha (#31) integrado mediante el PR #32 fusionado (merge
+  `f0f4af7`), sin secretos, variables, dependencias ni migraciones nuevas.
 - Listas: el PR #24 está cerrado sin integrar y el PR #27 sigue abierto y
   pendiente. No afirmar la integración de listas ni que la migración 007 esté
   aplicada: no existe 007 en esta rama.
-- Evidencias y seguimiento semanal en `docs/sprint3/semana-1.md`.
+- Feedback de la semana 2: el PR #30 (sugerencia aleatoria de película) sigue
+  abierto, con comentario de revisión del 2 de diciembre y CI en
+  `action_required`; no se presenta como función disponible ni como recomendación
+  personalizada.
+- Evidencias y seguimiento semanal en `docs/sprint3/semana-1.md` y
+  `docs/sprint3/semana-2.md`; seguimiento y evidencias en
+  `docs/sprint3/seguimiento-y-evidencias.md`.
 
 ## Comandos
 
