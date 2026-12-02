@@ -15,10 +15,11 @@ local del Sprint 3.
 
 La aplicación permite registrarse, confirmar la cuenta por correo, iniciar y
 cerrar sesión, consultar el perfil, eliminar la propia cuenta y, con una sesión
-válida, buscar películas en TMDB, paginar resultados y abrir una ficha. También
-permite seleccionar plataformas de streaming para España, consultar en la ficha
-la disponibilidad asociada a esa selección y recuperar la contraseña local
-mediante un enlace de un solo uso.
+válida, buscar películas en TMDB, paginar resultados y abrir una ficha. La ficha
+ofrece un botón para ver el tráiler o teaser de YouTube cuando TMDB facilita uno
+válido. También permite seleccionar plataformas de streaming para España,
+consultar en la ficha la disponibilidad asociada a esa selección y recuperar la
+contraseña local mediante un enlace de un solo uso.
 
 El administrador puede listar cuentas, consultar su estado y eliminarlas desde la
 interfaz. El acceso con Google reutiliza el flujo OAuth existente del servidor.
@@ -54,6 +55,14 @@ base de datos.
   y el funcionamiento del flujo en Cloud; esa validación manual es del
   responsable del proyecto. El agente no realizó pruebas propias de Gmail real ni
   de Cloud.
+- **Tráiler en la ficha (#31):** integrado mediante el
+  [PR #32](https://github.com/chemaa14/Procesos-26-27/pull/32), fusionado el 2 de
+  diciembre de 2026 (merge `f0f4af7`). Usa `append_to_response=videos` en la misma
+  llamada a TMDB, con vídeos en español e inglés. Elige tráiler antes que teaser,
+  prefiere español y contenido oficial, exige una clave válida de YouTube de 11
+  caracteres y devuelve `trailer: null` si no hay ninguno válido. El enlace del
+  cliente se abre con `noopener noreferrer`. No añade secretos, variables,
+  dependencias ni migraciones.
 - **Listas:** el [PR #24](https://github.com/chemaa14/Procesos-26-27/pull/24)
   está cerrado sin integrar y el [PR #27](https://github.com/chemaa14/Procesos-26-27/pull/27)
   sigue abierto y pendiente. No se afirma la integración de listas ni que la
@@ -571,9 +580,28 @@ revisiones y el estado del proyecto de Ana. Resumen de aportaciones externas:
 | 23 nov 2026 | MariaMartinez128/Brote | [PR #2](https://github.com/MariaMartinez128/Brote/pull/2) | Integrada 25 nov | Fechas imposibles sin error 500 |
 | 25 nov 2026 | Isra393/despensa-inteligente | [PR #26](https://github.com/Isra393/despensa-inteligente/pull/26) | Abierta | Singular/plural; 178 pruebas |
 
-Trabajo propio: recuperación integrada con la migración 008; PR #23 fusionado,
-PR #24 cerrado sin integrar y PR #27 abierto. Los detalles y límites están en
-[semana-1.md](docs/sprint3/semana-1.md).
+Trabajo propio: recuperación integrada con la migración 008; tráiler integrado
+mediante el PR #32; PR #23 fusionado, PR #24 cerrado sin integrar y PR #27
+abierto. La revisión de la semana 2 incluye el PR #30 de sugerencia aleatoria de
+película, abierto y con un comentario de revisión. Los detalles están en
+[semana-1.md](docs/sprint3/semana-1.md) y [semana-2.md](docs/sprint3/semana-2.md).
+
+La semana 2 (26 de noviembre–2 de diciembre de 2026), con cierre el 2 de
+diciembre a las 23:59 (Europe/Madrid), se documenta en
+[semana-2.md](docs/sprint3/semana-2.md). Sus cuatro aportaciones externas se
+publicaron el 1 de diciembre de 2026:
+
+| Fecha | Proyecto | Enlace | Estado | Resultado |
+|---|---|---|---|---|
+| 1 dic 2026 | Luis-Lorenzo/Tablero | [Issue #57](https://github.com/Luis-Lorenzo/Tablero/issues/57) | Abierta | Audio con MIME genérico o vacío |
+| 1 dic 2026 | Luis-Lorenzo/Tablero | [PR #58](https://github.com/Luis-Lorenzo/Tablero/pull/58) | Abierta | Extensión mp3/ogg/wav con regresión |
+| 1 dic 2026 | laura080504/Procesos2627 | [Issue #39](https://github.com/laura080504/Procesos2627/issues/39) | Abierta | Exportar agenda ICS |
+| 1 dic 2026 | JoseJavierML/Querencia | [PR #61](https://github.com/JoseJavierML/Querencia/pull/61) | Abierta | Conservar borrador al volver del historial |
+
+Ninguna de las dos PR de la semana 2 está integrada a 2 de diciembre. El
+seguimiento documental y las evidencias, incluida la limitación de la carga
+retrospectiva en DoneTonic, están en
+[seguimiento-y-evidencias.md](docs/sprint3/seguimiento-y-evidencias.md).
 
 ## Documentación de Sprint 2
 
@@ -634,3 +662,20 @@ Estado de la revisión documental de Sprint 3 (25 de noviembre de 2026):
 - `git diff --check`: sin errores.
 - No se ejecutó `npm.cmd run test:postgres` en esta revisión; el registro
   histórico de la recuperación es **18/18** pruebas superadas.
+
+Estado de la revisión documental de la semana 2 (2 de diciembre de 2026):
+
+- Se añadieron `docs/sprint3/semana-2.md` y
+  `docs/sprint3/seguimiento-y-evidencias.md` y se actualizaron los documentos
+  enlazados.
+- Validación nueva sobre esta rama documental y el código de `main` `f0f4af7`:
+  - `npm.cmd test` por defecto se interrumpió por `Error: accept ENOBUFS` de
+    Windows en `test/api-disponibilidad.test.js:241`; resumen de 247 pruebas, 246
+    correctas y 1 fallo, sin completar la suite.
+  - `npm.cmd test -- --test-concurrency=4`: 248 pruebas, 248 correctas, 0 fallos,
+    82020 ms.
+- La incidencia es de recursos del entorno Windows y solo afecta al comando de
+  verificación; no se modificó `package.json`.
+- No se ejecutó `npm.cmd run test:postgres` en esta actualización documental. Los
+  demás conteos por PR son registros históricos de revisión.
+- `git diff --check`: sin errores.
