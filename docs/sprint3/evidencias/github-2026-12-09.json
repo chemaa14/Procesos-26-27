@@ -1,0 +1,385 @@
+{
+  "corte": "2026-12-09",
+  "zona": "Europe/Madrid",
+  "fuente": "GitHub REST API mediante gh api",
+  "recogida_utc": "2026-12-09T16:13:07.654819+00:00",
+  "aportaciones": [
+    {
+      "semana": 1,
+      "repo": "Isra393/despensa-inteligente",
+      "tipo": "issue",
+      "numero": 25,
+      "url": "https://github.com/Isra393/despensa-inteligente/issues/25",
+      "autor": "chemaa14",
+      "titulo": "[Bug] El ranking de alimentos más tirados separa «Tomate» y «Tomates»",
+      "creada_utc": "2026-11-23T18:41:29Z",
+      "creada_madrid": "2026-11-23T19:41:29+01:00",
+      "estado": "open",
+      "cerrada_utc": null,
+      "integrada_utc": null,
+      "head": null,
+      "merge_commit": null
+    },
+    {
+      "semana": 1,
+      "repo": "B1lly05/SplitMate",
+      "tipo": "issue",
+      "numero": 24,
+      "url": "https://github.com/B1lly05/SplitMate/issues/24",
+      "autor": "chemaa14",
+      "titulo": "[Mejora] Exportar los gastos de un grupo en formato CSV",
+      "creada_utc": "2026-11-24T17:02:21Z",
+      "creada_madrid": "2026-11-24T18:02:21+01:00",
+      "estado": "open",
+      "cerrada_utc": null,
+      "integrada_utc": null,
+      "head": null,
+      "merge_commit": null
+    },
+    {
+      "semana": 1,
+      "repo": "MariaMartinez128/Brote",
+      "tipo": "pr",
+      "numero": 2,
+      "url": "https://github.com/MariaMartinez128/Brote/pull/2",
+      "autor": "chemaa14",
+      "titulo": "fix: rechazar fechas imposibles sin provocar errores 500",
+      "creada_utc": "2026-11-23T21:15:56Z",
+      "creada_madrid": "2026-11-23T22:15:56+01:00",
+      "estado": "integrada",
+      "cerrada_utc": "2026-11-25T11:20:34Z",
+      "integrada_utc": "2026-11-25T11:20:34Z",
+      "head": "946342f74d179b543af06f44b2c3d3ce94fb2e59",
+      "merge_commit": "80e924bdd6d2d5af29eb0b477c00f29760cae711",
+      "ci": [
+        {
+          "name": "Tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/MariaMartinez128/Brote/actions/runs/45267901951",
+          "head_sha": "946342f74d179b543af06f44b2c3d3ce94fb2e59",
+          "created_at": "2026-11-23T21:16:03Z"
+        }
+      ]
+    },
+    {
+      "semana": 1,
+      "repo": "Isra393/despensa-inteligente",
+      "tipo": "pr",
+      "numero": 26,
+      "url": "https://github.com/Isra393/despensa-inteligente/pull/26",
+      "autor": "chemaa14",
+      "titulo": "fix: unificar singular y plural en el ranking de alimentos",
+      "creada_utc": "2026-11-25T12:11:56Z",
+      "creada_madrid": "2026-11-25T13:11:56+01:00",
+      "estado": "open",
+      "cerrada_utc": null,
+      "integrada_utc": null,
+      "head": "d2d1eb3b91564f29832d5bde5a7123e899e4d28f",
+      "merge_commit": null,
+      "ci": [
+        {
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "action_required",
+          "html_url": "https://github.com/Isra393/despensa-inteligente/actions/runs/45611476107",
+          "head_sha": "d2d1eb3b91564f29832d5bde5a7123e899e4d28f",
+          "created_at": "2026-11-25T12:12:01Z"
+        }
+      ]
+    },
+    {
+      "semana": 2,
+      "repo": "Luis-Lorenzo/Tablero",
+      "tipo": "issue",
+      "numero": 57,
+      "url": "https://github.com/Luis-Lorenzo/Tablero/issues/57",
+      "autor": "chemaa14",
+      "titulo": "[Bug] Los audios admitidos se rechazan cuando llegan con un tipo MIME genérico",
+      "creada_utc": "2026-12-01T12:35:48Z",
+      "creada_madrid": "2026-12-01T13:35:48+01:00",
+      "estado": "open",
+      "cerrada_utc": null,
+      "integrada_utc": null,
+      "head": null,
+      "merge_commit": null
+    },
+    {
+      "semana": 2,
+      "repo": "Luis-Lorenzo/Tablero",
+      "tipo": "pr",
+      "numero": 58,
+      "url": "https://github.com/Luis-Lorenzo/Tablero/pull/58",
+      "autor": "chemaa14",
+      "titulo": "fix: reconocer audios con tipo MIME generico",
+      "creada_utc": "2026-12-01T12:53:05Z",
+      "creada_madrid": "2026-12-01T13:53:05+01:00",
+      "estado": "open",
+      "cerrada_utc": null,
+      "integrada_utc": null,
+      "head": "9c98e8f6a9d5d4257fb8404d9e2408a5cd3d3f19",
+      "merge_commit": "0ad7333e60073825af7242e78c42e28e90058b3c",
+      "ci": [
+        {
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "action_required",
+          "html_url": "https://github.com/Luis-Lorenzo/Tablero/actions/runs/46650621252",
+          "head_sha": "9c98e8f6a9d5d4257fb8404d9e2408a5cd3d3f19",
+          "created_at": "2026-12-01T12:53:11Z"
+        }
+      ]
+    },
+    {
+      "semana": 2,
+      "repo": "laura080504/Procesos2627",
+      "tipo": "issue",
+      "numero": 39,
+      "url": "https://github.com/laura080504/Procesos2627/issues/39",
+      "autor": "chemaa14",
+      "titulo": "[Mejora] Exportar los exámenes y entregas de la agenda a un calendario ICS",
+      "creada_utc": "2026-12-01T12:37:00Z",
+      "creada_madrid": "2026-12-01T13:37:00+01:00",
+      "estado": "closed",
+      "cerrada_utc": "2026-12-02T16:48:41Z",
+      "integrada_utc": null,
+      "head": null,
+      "merge_commit": null
+    },
+    {
+      "semana": 2,
+      "repo": "JoseJavierML/Querencia",
+      "tipo": "pr",
+      "numero": 61,
+      "url": "https://github.com/JoseJavierML/Querencia/pull/61",
+      "autor": "chemaa14",
+      "titulo": "fix: conservar el borrador al volver del historial del diario",
+      "creada_utc": "2026-12-01T14:12:14Z",
+      "creada_madrid": "2026-12-01T15:12:14+01:00",
+      "estado": "integrada",
+      "cerrada_utc": "2026-12-05T17:31:37Z",
+      "integrada_utc": "2026-12-05T17:31:37Z",
+      "head": "ca181f4cb64c73eefa5ee0e9b673daed676c781f",
+      "merge_commit": "a2702f43526e729435222da98daac54edd8f8666",
+      "ci": [
+        {
+          "name": "CI/CD Pipeline - Querencia",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/JoseJavierML/Querencia/actions/runs/46664713321",
+          "head_sha": "ca181f4cb64c73eefa5ee0e9b673daed676c781f",
+          "created_at": "2026-12-01T14:12:21Z"
+        }
+      ]
+    },
+    {
+      "semana": 3,
+      "repo": "VelaElDios/la-grada-colchonera-saas",
+      "tipo": "issue",
+      "numero": 70,
+      "url": "https://github.com/VelaElDios/la-grada-colchonera-saas/issues/70",
+      "autor": "chemaa14",
+      "titulo": "[Mejora] Añadir un mod del Real Murcia sobre el sistema de la PR #64",
+      "creada_utc": "2026-12-04T22:44:48Z",
+      "creada_madrid": "2026-12-04T23:44:48+01:00",
+      "estado": "closed",
+      "cerrada_utc": "2026-12-08T20:38:11Z",
+      "integrada_utc": null,
+      "head": null,
+      "merge_commit": null
+    },
+    {
+      "semana": 3,
+      "repo": "VelaElDios/la-grada-colchonera-saas",
+      "tipo": "pr",
+      "numero": 71,
+      "url": "https://github.com/VelaElDios/la-grada-colchonera-saas/pull/71",
+      "autor": "chemaa14",
+      "titulo": "[#70] Añade el DLC del Real Murcia",
+      "creada_utc": "2026-12-04T23:44:19Z",
+      "creada_madrid": "2026-12-05T00:44:19+01:00",
+      "estado": "integrada",
+      "cerrada_utc": "2026-12-08T20:38:09Z",
+      "integrada_utc": "2026-12-08T20:38:09Z",
+      "head": "259ebaf982dcfc30da310c1e5bb085ea468ff833",
+      "merge_commit": "a9a9281dfd598b05de51b1e829dc0632b572fd7e",
+      "ci": [
+        {
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/VelaElDios/la-grada-colchonera-saas/actions/runs/47449120774",
+          "head_sha": "259ebaf982dcfc30da310c1e5bb085ea468ff833",
+          "created_at": "2026-12-04T23:44:25Z"
+        }
+      ]
+    },
+    {
+      "semana": 3,
+      "repo": "anitathecheetah/Procesos2627",
+      "tipo": "issue",
+      "numero": 231,
+      "url": "https://github.com/anitathecheetah/Procesos2627/issues/231",
+      "autor": "chemaa14",
+      "titulo": "[Mejora] Proteger los campos de texto del CSV frente a fórmulas",
+      "creada_utc": "2026-12-05T18:18:13Z",
+      "creada_madrid": "2026-12-05T19:18:13+01:00",
+      "estado": "closed",
+      "cerrada_utc": "2026-12-06T16:27:04Z",
+      "integrada_utc": null,
+      "head": null,
+      "merge_commit": null
+    },
+    {
+      "semana": 3,
+      "repo": "MariaMartinez128/Brote",
+      "tipo": "issue",
+      "numero": 12,
+      "url": "https://github.com/MariaMartinez128/Brote/issues/12",
+      "autor": "chemaa14",
+      "titulo": "[Bug] Otra frase duplica el registro si el ánimo de hoy queda fuera de las últimas 30 entradas",
+      "creada_utc": "2026-12-05T18:18:21Z",
+      "creada_madrid": "2026-12-05T19:18:21+01:00",
+      "estado": "open",
+      "cerrada_utc": null,
+      "integrada_utc": null,
+      "head": null,
+      "merge_commit": null
+    },
+    {
+      "semana": 3,
+      "repo": "B1lly05/SplitMate",
+      "tipo": "pr",
+      "numero": 41,
+      "url": "https://github.com/B1lly05/SplitMate/pull/41",
+      "autor": "chemaa14",
+      "titulo": "Impide incluir cuentas inactivas en gastos nuevos",
+      "creada_utc": "2026-12-05T18:29:08Z",
+      "creada_madrid": "2026-12-05T19:29:08+01:00",
+      "estado": "integrada",
+      "cerrada_utc": "2026-12-09T12:48:09Z",
+      "integrada_utc": "2026-12-09T12:48:09Z",
+      "head": "c1c2ad37861651e6deb58ff1154ab9c29a3d8396",
+      "merge_commit": "7cda142a63897fcee6415c959af740be4cf38360",
+      "ci": [
+        {
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "failure",
+          "html_url": "https://github.com/B1lly05/SplitMate/actions/runs/47553986538",
+          "head_sha": "c1c2ad37861651e6deb58ff1154ab9c29a3d8396",
+          "created_at": "2026-12-05T18:29:12Z"
+        }
+      ]
+    },
+    {
+      "semana": 3,
+      "repo": "JoseManuelR2/ProcesosSW",
+      "tipo": "issue",
+      "numero": 29,
+      "url": "https://github.com/JoseManuelR2/ProcesosSW/issues/29",
+      "autor": "chemaa14",
+      "titulo": "[Bug] El editor conserva el laberinto anterior al recibir una partida distinta",
+      "creada_utc": "2026-12-07T10:50:05Z",
+      "creada_madrid": "2026-12-07T11:50:05+01:00",
+      "estado": "closed",
+      "cerrada_utc": "2026-12-09T15:18:18Z",
+      "integrada_utc": null,
+      "head": null,
+      "merge_commit": null
+    },
+    {
+      "semana": 3,
+      "repo": "JoseManuelR2/ProcesosSW",
+      "tipo": "pr",
+      "numero": 30,
+      "url": "https://github.com/JoseManuelR2/ProcesosSW/pull/30",
+      "autor": "chemaa14",
+      "titulo": "Corrige el editor al recibir una partida distinta",
+      "creada_utc": "2026-12-07T10:55:05Z",
+      "creada_madrid": "2026-12-07T11:55:05+01:00",
+      "estado": "integrada",
+      "cerrada_utc": "2026-12-09T15:18:16Z",
+      "integrada_utc": "2026-12-09T15:18:16Z",
+      "head": "bef1ea795a2a651f64c5de5fe88fea7a282864bc",
+      "merge_commit": "8c433d7514ab21602608b1ab45cd09e2585cc685",
+      "ci": [
+        {
+          "name": "CI",
+          "status": "completed",
+          "conclusion": "success",
+          "html_url": "https://github.com/JoseManuelR2/ProcesosSW/actions/runs/47804876203",
+          "head_sha": "bef1ea795a2a651f64c5de5fe88fea7a282864bc",
+          "created_at": "2026-12-07T10:55:10Z"
+        }
+      ]
+    }
+  ],
+  "resumen": {
+    "publicaciones": 15,
+    "issues": 8,
+    "prs": 7,
+    "repositorios_distintos": 9,
+    "prs_integradas": 5
+  },
+  "cinematch": {
+    "pr27": {
+      "number": 27,
+      "html_url": "https://github.com/chemaa14/Procesos-26-27/pull/27",
+      "state": "closed",
+      "created_at": "2026-11-24T12:48:10Z",
+      "closed_at": "2026-12-09T16:05:27Z",
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "head": "ad495fa4e4c80ef02a5787abe54d1abba5f4f991"
+    },
+    "pr30": {
+      "number": 30,
+      "html_url": "https://github.com/chemaa14/Procesos-26-27/pull/30",
+      "state": "open",
+      "created_at": "2026-11-25T20:31:56Z",
+      "closed_at": null,
+      "merged_at": null,
+      "merge_commit_sha": "a4f069ecb0f25db7cda770243ae2445434cef8d8",
+      "head": "0ee23e21af620eed0671324f11528ad47f6b56bc"
+    },
+    "pr33": {
+      "number": 33,
+      "html_url": "https://github.com/chemaa14/Procesos-26-27/pull/33",
+      "state": "closed",
+      "created_at": "2026-12-02T11:23:27Z",
+      "closed_at": "2026-12-02T11:24:57Z",
+      "merged_at": "2026-12-02T11:24:57Z",
+      "merge_commit_sha": "72b08b3e8bcfb48d1fb8f22e658719937013d27b",
+      "head": "8851eb348c453fcc81e23042b3919e514b16ac9b"
+    },
+    "cierre_pr27": {
+      "html_url": "https://github.com/chemaa14/Procesos-26-27/pull/27#issuecomment-7557409642",
+      "created_at": "2026-12-09T16:05:27Z",
+      "body": "Cierro esta PR sin integrar para el cierre del Sprint 3. Sigue en el mismo commit ad495fa de la revisión del 2 de diciembre y mantiene conflictos con main. Además, integracion/api-listas-postgres.js:162 usa servidor2.sesiones, pero abrirServidor no devuelve esa instancia; el diagnóstico actual confirma que crearAplicacion devuelve únicamente servidor y logica. El resultado previo de PostgreSQL fue 24/25, no una batería completamente correcta. Siguen pendientes también la descripción de la PR y las observaciones de revisión. No se ha fusionado código ni aplicado la migración 007. Se puede reabrir cuando se resuelvan los conflictos, se corrija la prueba para comprobar realmente el aislamiento entre cuentas y pasen ambas baterías sobre la rama actualizada."
+    },
+    "revision_pr30": {
+      "html_url": "https://github.com/chemaa14/Procesos-26-27/pull/30#pullrequestreview-6264190817",
+      "submitted_at": "2026-12-09T16:05:37Z",
+      "state": "CHANGES_REQUESTED",
+      "commit_id": "0ee23e21af620eed0671324f11528ad47f6b56bc",
+      "body": "Revisión de cierre del Sprint 3, 9 de diciembre de 2026, sobre `0ee23e21af620eed0671324f11528ad47f6b56bc`. La rama no ha recibido cambios desde la revisión del 2 de diciembre.\n\nHe repetido la reproducción ejecutando las funciones reales de `Cliente/gui.js` y el estado de catálogo real, con respuestas controladas:\n\n1. Se solicita una sugerencia y se deja pendiente su respuesta.\n2. Se completa después una búsqueda manual de «Matrix» y se muestran sus resultados.\n3. Al resolver la sugerencia anterior, se ocultan esos resultados y se abre la ficha de la sugerencia antigua.\n\nEl fallo sigue en `ejecutarBusqueda` y `pedirSugerencia`: empezar la búsqueda no invalida `solicitudSugerencia`, por lo que la respuesta anterior todavía se acepta. La acción más reciente del usuario debe prevalecer.\n\nSolicito invalidar o cancelar la sugerencia pendiente al iniciar una búsqueda manual o una navegación incompatible y añadir una regresión con respuesta retrasada que compruebe que no se abre su ficha ni se ocultan los resultados nuevos.\n\nMantengo la PR abierta y la issue #29 pendiente. La CI continúa en `action_required`; no se presenta como superada. Esta revisión repite el diagnóstico concreto, no la batería completa ni las pruebas con PostgreSQL. No se ha probado el despliegue público.\n"
+    },
+    "issue29": {
+      "number": 29,
+      "html_url": "https://github.com/chemaa14/Procesos-26-27/issues/29",
+      "state": "open",
+      "created_at": "2026-11-25T20:13:01Z"
+    },
+    "main": "72b08b3e8bcfb48d1fb8f22e658719937013d27b",
+    "ci_main": [
+      {
+        "name": "Pruebas automáticas",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/chemaa14/Procesos-26-27/actions/runs/46870987878",
+        "head_sha": "72b08b3e8bcfb48d1fb8f22e658719937013d27b"
+      }
+    ]
+  }
+}

@@ -65,8 +65,12 @@ base de datos.
   dependencias ni migraciones.
 - **Listas:** el [PR #24](https://github.com/chemaa14/Procesos-26-27/pull/24)
   está cerrado sin integrar y el [PR #27](https://github.com/chemaa14/Procesos-26-27/pull/27)
-  sigue abierto y pendiente. No se afirma la integración de listas ni que la
-  migración 007 esté aplicada: no existe 007 en esta rama.
+  se cerró sin integrar el 9 de diciembre de 2026. No se afirma la integración de
+  listas ni que la migración 007 esté aplicada: no existe 007 en esta rama.
+- **Sugerencia aleatoria de película (#30):** el [PR #30](https://github.com/chemaa14/Procesos-26-27/pull/30)
+  sigue abierto, con revisión formal `CHANGES_REQUESTED` el 9 de diciembre de 2026
+  y CI en `action_required`. La propia issue #29 sigue abierta. No es una función
+  disponible ni una recomendación personalizada.
 
 ### Límites de alcance
 
@@ -569,38 +573,57 @@ jsonPayload.evento="login_rechazado"
 ## Documentación de Sprint 3
 
 Índice general en [docs/index.md](docs/index.md) y detalle en
-[docs/sprint3](docs/sprint3). La semana 1 (19–25 de noviembre de 2026) se
-documenta en [semana-1.md](docs/sprint3/semana-1.md), que conserva pruebas,
-revisiones y el estado del proyecto de Ana. Resumen de aportaciones externas:
+[docs/sprint3](docs/sprint3). El corte de esta documentación es el 9 de diciembre
+de 2026 (Europe/Madrid): no se declara cerrado el plazo del Sprint 3 ni redactada
+la memoria final.
 
-| Fecha | Proyecto | Enlace | Estado | Resultado |
+Las semanas 1 y 2 se conservan como cortes históricos con sus enlaces y registros
+de pruebas originales:
+
+- [Semana 1 (19–25 de noviembre de 2026)](docs/sprint3/semana-1.md): dos issues y
+  dos PR externas; incluye el estado histórico del proyecto de Ana.
+- [Semana 2 (26 de noviembre–2 de diciembre de 2026)](docs/sprint3/semana-2.md):
+  dos issues y dos PR externas del 1 de diciembre de 2026, el tráiler y la
+  revisión del PR #30.
+
+La semana 3 (3–10 de diciembre de 2026) se documenta en
+[semana-3.md](docs/sprint3/semana-3.md). Sus siete publicaciones externas son:
+
+| Fecha (Madrid) | Proyecto | Enlace | Estado al 9 dic | Resultado |
 |---|---|---|---|---|
-| 23 nov 2026 | Isra393/despensa-inteligente | [Issue #25](https://github.com/Isra393/despensa-inteligente/issues/25) | Abierta | Ranking singular/plural |
-| 24 nov 2026 | B1lly05/SplitMate | [Issue #24](https://github.com/B1lly05/SplitMate/issues/24) | Abierta | Exportación CSV |
-| 23 nov 2026 | MariaMartinez128/Brote | [PR #2](https://github.com/MariaMartinez128/Brote/pull/2) | Integrada 25 nov | Fechas imposibles sin error 500 |
-| 25 nov 2026 | Isra393/despensa-inteligente | [PR #26](https://github.com/Isra393/despensa-inteligente/pull/26) | Abierta | Singular/plural; 178 pruebas |
+| 4 dic 2026 | VelaElDios/la-grada-colchonera-saas | [Issue #70](https://github.com/VelaElDios/la-grada-colchonera-saas/issues/70) | Cerrada | DLC del Real Murcia |
+| 5 dic 2026 | VelaElDios/la-grada-colchonera-saas | [PR #71](https://github.com/VelaElDios/la-grada-colchonera-saas/pull/71) | Integrada el 8 dic | DLC con CI correcta |
+| 5 dic 2026 | anitathecheetah/Procesos2627 | [Issue #231](https://github.com/anitathecheetah/Procesos2627/issues/231) | Cerrada | Proteger CSV frente a fórmulas |
+| 5 dic 2026 | MariaMartinez128/Brote | [Issue #12](https://github.com/MariaMartinez128/Brote/issues/12) | Abierta | Registro duplicado por ánimo |
+| 5 dic 2026 | B1lly05/SplitMate | [PR #41](https://github.com/B1lly05/SplitMate/pull/41) | Integrada el 9 dic | Cuentas activas en gastos; CI en `failure` |
+| 7 dic 2026 | JoseManuelR2/ProcesosSW | [Issue #29](https://github.com/JoseManuelR2/ProcesosSW/issues/29) | Cerrada | Editor conserva laberinto anterior |
+| 7 dic 2026 | JoseManuelR2/ProcesosSW | [PR #30](https://github.com/JoseManuelR2/ProcesosSW/pull/30) | Integrada el 9 dic | Corrección con CI correcta |
 
-Trabajo propio: recuperación integrada con la migración 008; tráiler integrado
-mediante el PR #32; PR #23 fusionado, PR #24 cerrado sin integrar y PR #27
-abierto. La revisión de la semana 2 incluye el PR #30 de sugerencia aleatoria de
-película, abierto y con un comentario de revisión. Los detalles están en
-[semana-1.md](docs/sprint3/semana-1.md) y [semana-2.md](docs/sprint3/semana-2.md).
+Totales de actividad al 9 de diciembre de 2026, con fuente en
+[`github-2026-12-09.json`](docs/sprint3/evidencias/github-2026-12-09.json): 15
+publicaciones externas en 9 repositorios distintos, de ellas 8 issues y 7 PR. Son
+conteos, no una calificación.
 
-La semana 2 (26 de noviembre–2 de diciembre de 2026), con cierre el 2 de
-diciembre a las 23:59 (Europe/Madrid), se documenta en
-[semana-2.md](docs/sprint3/semana-2.md). Sus cuatro aportaciones externas se
-publicaron el 1 de diciembre de 2026:
+| Semana | Issues | PR | Total |
+|---|---|---|---|
+| Semana 1 | 2 | 2 | 4 |
+| Semana 2 | 2 | 2 | 4 |
+| Semana 3 | 4 | 3 | 7 |
+| **Total** | **8** | **7** | **15** |
 
-| Fecha | Proyecto | Enlace | Estado | Resultado |
-|---|---|---|---|---|
-| 1 dic 2026 | Luis-Lorenzo/Tablero | [Issue #57](https://github.com/Luis-Lorenzo/Tablero/issues/57) | Abierta | Audio con MIME genérico o vacío |
-| 1 dic 2026 | Luis-Lorenzo/Tablero | [PR #58](https://github.com/Luis-Lorenzo/Tablero/pull/58) | Abierta | Extensión mp3/ogg/wav con regresión |
-| 1 dic 2026 | laura080504/Procesos2627 | [Issue #39](https://github.com/laura080504/Procesos2627/issues/39) | Abierta | Exportar agenda ICS |
-| 1 dic 2026 | JoseJavierML/Querencia | [PR #61](https://github.com/JoseJavierML/Querencia/pull/61) | Abierta | Conservar borrador al volver del historial |
+Trabajo propio al 9 de diciembre: recuperación integrada con la migración 008;
+tráiler integrado mediante el PR #32; PR #23 fusionado; PR #24 cerrado sin
+integrar; PR #27 cerrado sin integrar el 9 de diciembre; y PR #30 de sugerencia
+aleatoria de película abierto, con revisión formal `CHANGES_REQUESTED` el 9 de
+diciembre y la issue #29 propia pendiente. No se afirma la integración de listas
+ni la aplicación de la migración 007.
 
-Ninguna de las dos PR de la semana 2 está integrada a 2 de diciembre. El
-seguimiento documental y las evidencias, incluida la limitación de la carga
-retrospectiva en DoneTonic, están en
+Seguimiento externo al 9 de diciembre: de las siete PR externas, cinco están
+integradas y dos abiertas (Despensa #26 y Tablero #58). Estar integrada no implica
+CI en verde: al corte del 9 de diciembre constan runs en `failure` asociados al
+head de esas PR integradas (Brote #2, Querencia #61 y SplitMate #41), sin afirmar
+coincidencia temporal con la fusión ni una nueva validación de Brote. El detalle, la limitación de la carga retrospectiva
+en DoneTonic y las evidencias están en
 [seguimiento-y-evidencias.md](docs/sprint3/seguimiento-y-evidencias.md).
 
 ## Documentación de Sprint 2
@@ -679,3 +702,17 @@ Estado de la revisión documental de la semana 2 (2 de diciembre de 2026):
 - No se ejecutó `npm.cmd run test:postgres` en esta actualización documental. Los
   demás conteos por PR son registros históricos de revisión.
 - `git diff --check`: sin errores.
+
+Estado de la revisión documental de la semana 3 (9 de diciembre de 2026):
+
+- Se añadió `docs/sprint3/semana-3.md` y se actualizaron los documentos
+  enlazados, con el corte al 9 de diciembre.
+- Validación nueva de esta documentación: `npm.cmd test -- --test-concurrency=4`
+  terminó con 248 pruebas, 248 correctas, 0 fallos, 0 omitidas y 0 canceladas, en
+  38954 ms.
+- `git diff --check`: sin errores (solo avisos de conversión LF/CRLF de Git). El
+  JSON de evidencias
+  [`github-2026-12-09.json`](docs/sprint3/evidencias/github-2026-12-09.json) es
+  válido.
+- No se ejecutó `npm.cmd run test:postgres`, Docker, Gmail ni Cloud por ser un
+  cambio exclusivamente documental.

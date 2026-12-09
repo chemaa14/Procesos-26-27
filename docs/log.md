@@ -1,9 +1,9 @@
 # Cronología documental
 
-Estado de las fuentes: 2 de diciembre de 2026, Europe/Madrid. Las fechas de
-commits proceden de `git log --date=short`. Las publicaciones externas de la
-semana 2 se registran con su fecha real de GitHub (1 de diciembre) y no se
-reparten por días.
+Estado de las fuentes: 9 de diciembre de 2026, Europe/Madrid. Las fechas de
+commits proceden de `git log --date=short`. Las publicaciones externas de las
+semanas 2 y 3 se registran con su fecha real de GitHub y no se reparten por días.
+Los cortes históricos de las semanas 1 y 2 se conservan.
 
 ## Hitos del repositorio
 
@@ -30,7 +30,13 @@ reparten por días.
 | 2026-12-02 | Tráiler integrado: PR #32 fusionada (merge `f0f4af7`) y CI de `main` correcta. | `f0f4af7`; [CI del PR](https://github.com/chemaa14/Procesos-26-27/actions/runs/45886997141) y [CI de main](https://github.com/chemaa14/Procesos-26-27/actions/runs/46858083356). |
 | 2026-12-02 | Revisiones locales: PR #32 248/248 generales y 18/18 PostgreSQL; PR #30 272/272 y 18/18; PR #27 254/254 y 24/25. | Registros históricos de revisión; no son ejecuciones sobre esta documentación. |
 | 2026-12-02 | Discussions activado en el repositorio. | `has_discussions: true`; sin afirmar participación concreta. |
-| 2026-12-02 | Documentación de la semana 2 preparada en la rama `sprint3/segunda-semana-documentacion`; pendiente de commit y publicación. Se registra la carga retrospectiva en DoneTonic del PBI #P32, sin tratarla como cronología de implementación. | `docs/sprint3/semana-2.md`, `docs/sprint3/seguimiento-y-evidencias.md`. |
+| 2026-12-02 | Documentación de la semana 2: commit `8851eb3` integrado mediante el PR #33, creado a las 11:23:27Z y fusionado a las 11:24:57Z (merge `72b08b3`). Se registra la carga retrospectiva en DoneTonic del PBI #P32, sin tratarla como cronología de implementación. | `8851eb3`, `72b08b3`; `docs/sprint3/semana-2.md`, `docs/sprint3/seguimiento-y-evidencias.md`. |
+| 2026-12-04 | Aportación externa: issue #70 en VelaElDios/la-grada-colchonera-saas (DLC del Real Murcia), creada a las 23:44 Madrid. | [semana-3.md](sprint3/semana-3.md). |
+| 2026-12-05 | Aportaciones externas: PR #71 en Vela (00:44 Madrid), issue #231 en anitathecheetah/Procesos2627, issue #12 en Brote y PR #41 en SplitMate. | [semana-3.md](sprint3/semana-3.md). |
+| 2026-12-07 | Aportaciones externas: issue #29 y PR #30 en JoseManuelR2/ProcesosSW. | [semana-3.md](sprint3/semana-3.md). |
+| 2026-12-08 | Se integra la PR #71 de Vela (merge `a9a9281`) y se cierra la issue #70. | [semana-3.md](sprint3/semana-3.md). |
+| 2026-12-09 | Se integran la PR #41 de SplitMate (merge `7cda142`) y la PR #30 de Maze Duel (merge `8c433d7`); se cierra la issue #29 de Maze Duel. | [semana-3.md](sprint3/semana-3.md). |
+| 2026-12-09 | Gestión CineMatch: PR #27 cerrada sin integrar (comentario 17:05:27 Madrid) y revisión formal `CHANGES_REQUESTED` de la PR #30 (17:05:37). `main` sigue en `72b08b3` con CI correcta. | Comentarios y revisión en [semana-3.md](sprint3/semana-3.md) y en el JSON de evidencias. |
 
 ## Aportaciones externas de la semana 1
 
@@ -56,7 +62,26 @@ se realizaron el 1 de diciembre de 2026:
 - PR #61 en JoseJavierML/Querencia.
 
 Ninguna de las dos PR está integrada a 2 de diciembre. La PR #26 de
-despensa-inteligente no se cuenta de nuevo en la semana 2.
+despensa-inteligente no se cuenta de nuevo en la semana 2. Al corte del 9 de
+diciembre, Querencia PR #61 sí aparece integrada (5 de diciembre) y Laura issue
+#39 cerrada; Despensa #26 y Tablero #58 siguen abiertas.
+
+## Aportaciones externas de la semana 3
+
+El detalle está en [semana-3.md](sprint3/semana-3.md). Siete publicaciones entre el
+4 y el 7 de diciembre de 2026, todas de `chemaa14`:
+
+- Issue #70 y PR #71 en VelaElDios/la-grada-colchonera-saas (PR integrada el 8 de
+  diciembre).
+- Issue #231 en anitathecheetah/Procesos2627 (cerrada el 6 de diciembre).
+- Issue #12 en MariaMartinez128/Brote (abierta).
+- PR #41 en B1lly05/SplitMate (integrada el 9 de diciembre; CI en `failure`).
+- Issue #29 (cerrada el 9 de diciembre) y PR #30 (integrada el 9 de diciembre) en
+  JoseManuelR2/ProcesosSW.
+
+Totales al 9 de diciembre: 15 publicaciones externas en 9 repositorios distintos
+(8 issues y 7 PR). De las siete PR, cinco integradas y dos abiertas; estar
+integrada no implica CI en verde.
 
 ## Trabajo propio y feedback
 
@@ -66,13 +91,18 @@ despensa-inteligente no se cuenta de nuevo en la semana 2.
   #32 fusionado el 2 de diciembre (merge `f0f4af7`), sin secretos, variables,
   dependencias ni migraciones nuevas.
 - El PR #23 de logos se registra fusionado el 24 de noviembre.
-- El PR #24 de listas está cerrado sin integrar. El PR #27 sigue abierto, sin
-  actualizar, con conflictos con `main`, descripción vacía y CI en
-  `action_required`.
-- El PR #30 de sugerencia aleatoria de película sigue abierto. La revisión del 2
-  de diciembre deja 272/272 pruebas generales y 18/18 con PostgreSQL, con un fallo
-  reproducido de sugerencias tardías; el comentario del responsable no es una
-  revisión formal y la CI figura en `action_required`.
+- El PR #24 de listas está cerrado sin integrar. El PR #27 se cerró sin integrar
+  el 9 de diciembre de 2026: mismo commit `ad495fa` desde el 2 de diciembre,
+  conflictos con `main` y descripción vacía. No se afirma la integración de listas
+  ni la migración 007, que no existe en esta rama.
+- El PR #30 de sugerencia aleatoria de película sigue abierto, con head `0ee23e2`
+  sin actualizar y CI en `action_required`. La revisión formal del 9 de diciembre
+  (`CHANGES_REQUESTED`) reproduce el fallo de sugerencias tardías; los 272/272
+  generales y 18/18 con PostgreSQL son historial del 2 de diciembre. La issue #29
+  propia sigue abierta.
+- El PR #33 de documentación de la semana 2 consta integrado el 2 de diciembre
+  (commit `8851eb3`, merge `72b08b3`). Su intervalo de unos 90 segundos no respeta
+  el plazo mínimo de 48 horas; no se afirma un cumplimiento general de ese plazo.
 - La validación de la migración 008 en Cloud SQL y del flujo en Cloud la aporta
   el responsable del proyecto; no hay prueba automática de Gmail real ni de
   Cloud Run.
@@ -81,8 +111,11 @@ despensa-inteligente no se cuenta de nuevo en la semana 2.
 
 ## Límites
 
-- La semana 2 se documenta a fecha 2 de diciembre; su cierre es hoy a las 23:59 y
-  no se declara cerrado el Sprint 3. No se anticipan resultados de la semana 3.
+- El corte documental es el 9 de diciembre de 2026. Las semanas 1 y 2 se conservan
+  como cortes históricos; no se declara cerrado el plazo del Sprint 3 (10 de
+  diciembre) ni redactada la memoria final.
 - No existe migración 007 en esta rama.
-- Las fechas de aportaciones externas son las publicadas en GitHub; las cuatro de
-  la semana 2 son del 1 de diciembre y no se reparten por días.
+- Las fechas de aportaciones externas son las publicadas en GitHub; no se
+  reparten por días más allá de su fecha real.
+- No se inventa el hash del commit de esta documentación: se registrará cuando se
+  cree.

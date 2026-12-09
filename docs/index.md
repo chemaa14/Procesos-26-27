@@ -1,6 +1,6 @@
 # CineMatch — Índice de documentación
 
-Estado de las fuentes: 2 de diciembre de 2026, Europe/Madrid.
+Estado de las fuentes: 9 de diciembre de 2026, Europe/Madrid.
 
 Este índice reúne la documentación transversal de CineMatch y enlaza los
 documentos de sprint ya existentes. La organización de carpetas se inspira en la
@@ -39,28 +39,34 @@ incorporan sus decisiones de stack.
 
 - [Sprint 2 — documentos por tarea](sprint2/): fuente de datos, catálogo,
   persistencia, API, selector, disponibilidad y pruebas.
-- [Sprint 3 — índice](sprint3/README.md): calendario, estado al 2 de diciembre,
-  semana 1, semana 2 y seguimiento y evidencias.
+- [Sprint 3 — índice](sprint3/README.md): calendario, estado al 9 de diciembre,
+  semana 1, semana 2, semana 3 y seguimiento y evidencias.
 - [Sprint 3 — semana 1](sprint3/semana-1.md): aportaciones externas, trabajo
   propio, feedback y pruebas conocidas.
 - [Sprint 3 — semana 2](sprint3/semana-2.md): aportaciones externas, tráiler,
   feedback, pruebas, cronología y límites.
+- [Sprint 3 — semana 3](sprint3/semana-3.md): siete publicaciones, validación por
+  PR, gestión propia del 9 de diciembre, cronología y totales.
 - [Sprint 3 — seguimiento y evidencias](sprint3/seguimiento-y-evidencias.md):
   paquetes de trabajo, fuentes de seguimiento, limitación de la carga
   retrospectiva en DoneTonic y evidencias para la memoria.
+- [Sprint 3 — evidencias GitHub al 9 de diciembre](sprint3/evidencias/github-2026-12-09.json):
+  exportación con las 15 publicaciones y la gestión propia.
 - [Sprint 3 — recuperación de contraseña](sprint3/issue-25-recuperacion-password.md):
   contrato, seguridad, migración 008 y límites de validación.
 
 ## Alcance y límites
 
-- Estado documentado a 2 de diciembre de 2026. La semana 2 (26 de
-  noviembre–2 de diciembre) cierra hoy a las 23:59 (Europe/Madrid); no se declara
-  cerrado el Sprint 3 ni se anticipan resultados de la semana 3 (3–10 de
-  diciembre, revisión el 11 de diciembre).
+- Estado documentado a 9 de diciembre de 2026. Las aportaciones personales
+  previstas están terminadas, pero no se declara cerrado el plazo del Sprint 3
+  (10 de diciembre, revisión el 11) ni redactada la memoria final.
 - La recuperación de contraseña local y el tráiler de la ficha están integrados.
-  Las listas siguen pendientes: el PR #24 está cerrado sin integrar y el PR #27
-  abierto. La propuesta de sugerencia aleatoria de película del PR #30 está
-  pendiente y no es una recomendación personalizada.
+  Las listas siguen pendientes: el PR #24 y el PR #27 están cerrados sin integrar.
+  La propuesta de sugerencia aleatoria de película del PR #30 está pendiente, con
+  revisión formal `CHANGES_REQUESTED` del 9 de diciembre, y no es una
+  recomendación personalizada.
+- Totales de actividad al 9 de diciembre: 15 publicaciones externas en 9
+  repositorios distintos (8 issues y 7 PR). Son conteos, no una calificación.
 - No existe la migración 007 en esta rama. Las migraciones aplicables son 001 a
   006 y 008.
 - Discussions está activado en el repositorio, pero no se afirma una participación

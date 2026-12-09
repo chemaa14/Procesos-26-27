@@ -1,6 +1,7 @@
 # Decisiones documentadas
 
-Estado de las fuentes: 25 de noviembre de 2026.
+Estado de las fuentes: 25 de noviembre de 2026; D15 se actualiza al 9 de diciembre
+de 2026 (ver nota tras la tabla).
 
 Cada entrada separa el **hecho observable** del **motivo respaldado**. Cuando el
 repositorio o el [README](../README.md) no explican el motivo, se marca como
@@ -27,7 +28,12 @@ paneles de Cloud, bases de producción ni credenciales reales.
 | D12 | CI con GitHub Actions | `.github/workflows/ci.yml` ejecuta `npm test` y `npm run test:postgres`. | El workflow prepara PostgreSQL 17 y aplica 001–006 y 008. |
 | D13 | Despliegue separado de la CI | El README menciona Cloud Build para construcción y despliegue. | Inferencia: el repositorio no incluye `cloudbuild.yaml`; la separación se acepta solo como afirmación del README. |
 | D14 | Recuperación con token de un solo uso | `sql/008` y los tests de recuperación cubren token, caducidad y consumo. | El README indica SHA-256, 30 minutos y revocación de sesiones. |
-| D15 | Listas no integradas | El README y `docs/sprint3/semana-1.md` citan PR #24 cerrado y PR #27 abierto. | No hay migración 007 ni evidencia de integración; no se afirma lo contrario. |
+| D15 | Listas no integradas | El README y [semana-3.md](sprint3/semana-3.md) registran el PR #24 cerrado sin integrar y el cierre sin integrar del PR #27 el 9 de diciembre de 2026. | No hay migración 007 en esta rama ni evidencia de integración; las listas no están integradas y no se afirma lo contrario. |
+
+Actualización de D15 (9 de diciembre de 2026): se precisa que los PR #24 y #27
+están cerrados **sin** integrar, con el cierre del #27 el 9 de diciembre de 2026,
+sin migración 007 y con las listas no integradas. D01–D14 conservan el corte
+original del 25 de noviembre de 2026 y no se redactan de nuevo.
 
 ## Notas de interpretación
 
