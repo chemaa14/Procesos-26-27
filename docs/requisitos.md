@@ -1,6 +1,6 @@
 # Requisitos documentales
 
-Estado de las fuentes: 2 de diciembre de 2026, Europe/Madrid.
+Estado de las fuentes: 9 de diciembre de 2026, Europe/Madrid.
 
 Los identificadores `CM-RF-xx` son propios de esta documentación de CineMatch.
 No son identificadores de DoneTonic ni del profesorado, no reproducen su
@@ -31,11 +31,11 @@ limita a rutas y pruebas presentes en esta rama.
 
 | ID | Requisito | Estado y límite |
 |---|---|---|
-| CM-RF-15 | Listas personales y su persistencia. | Pendiente. PR #24 cerrado sin integrar y PR #27 abierto; no existe migración 007 ni integración demostrada. |
+| CM-RF-15 | Listas personales y su persistencia. | Pendiente. PR #24 y PR #27 cerrados sin integrar; no existe migración 007 ni integración demostrada. |
 | CM-RF-16 | Recomendaciones personalizadas de películas. | Fuera de alcance del Sprint 3; no hay implementación ni datos inventados. No confundir con la sugerencia aleatoria de película del PR #30 (CM-RF-20). |
 | CM-RF-17 | Reseñas y valoraciones. | Fuera de alcance; no se generan reseñas ni puntuaciones ficticias. |
 | CM-RF-18 | Historial de actividad y funciones sociales. | Fuera de alcance; no hay rutas ni tablas asociadas en esta rama. |
-| CM-RF-20 | Sugerencia aleatoria de película. | Pendiente. PR #30 abierto sin integrar, con un fallo reproducido y CI en `action_required`; no es una recomendación personalizada ni una función disponible. |
+| CM-RF-20 | Sugerencia aleatoria de película. | Pendiente. PR #30 abierto sin integrar, con revisión formal `CHANGES_REQUESTED` del 9 de diciembre y CI en `action_required`; no es una recomendación personalizada ni una función disponible. |
 
 ## Criterios de lectura
 

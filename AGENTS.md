@@ -26,16 +26,18 @@ colaboración entre el modelo grande de revisión (ChatGPT) y opencode.
   y migración `sql/008-recuperacion-password.sql`.
 - Tráiler en la ficha (#31) integrado mediante el PR #32 fusionado (merge
   `f0f4af7`), sin secretos, variables, dependencias ni migraciones nuevas.
-- Listas: el PR #24 está cerrado sin integrar y el PR #27 sigue abierto y
-  pendiente. No afirmar la integración de listas ni que la migración 007 esté
-  aplicada: no existe 007 en esta rama.
-- Feedback de la semana 2: el PR #30 (sugerencia aleatoria de película) sigue
-  abierto, con comentario de revisión del 2 de diciembre y CI en
-  `action_required`; no se presenta como función disponible ni como recomendación
-  personalizada.
-- Evidencias y seguimiento semanal en `docs/sprint3/semana-1.md` y
-  `docs/sprint3/semana-2.md`; seguimiento y evidencias en
-  `docs/sprint3/seguimiento-y-evidencias.md`.
+- Listas: el PR #24 está cerrado sin integrar y el PR #27 se cerró sin integrar
+  el 9 de diciembre de 2026. No afirmar la integración de listas ni que la
+  migración 007 esté aplicada: no existe 007 en esta rama.
+- Feedback de la semana 3: el PR #30 (sugerencia aleatoria de película) sigue
+  abierto, con revisión formal `CHANGES_REQUESTED` del 9 de diciembre y CI en
+  `action_required`; la issue #29 propia sigue abierta. No se presenta como
+  función disponible ni como recomendación personalizada.
+- Evidencias y seguimiento semanal en `docs/sprint3/semana-1.md`,
+  `docs/sprint3/semana-2.md` y `docs/sprint3/semana-3.md`; seguimiento y
+  evidencias en `docs/sprint3/seguimiento-y-evidencias.md`.
+- Corte documental: 9 de diciembre de 2026. No se declara cerrado el plazo del
+  Sprint 3 (10 de diciembre) ni redactada la memoria final.
 
 ## Comandos
 
