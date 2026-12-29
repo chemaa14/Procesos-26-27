@@ -3,6 +3,7 @@ import { PreferenciasPlataformasPostgres } from "./preferencias-plataformas-post
 import { crearServicioBusqueda } from "./busqueda-peliculas.js";
 import { crearServicioDetalle } from "./detalle-pelicula.js";
 import { crearServicioDisponibilidad } from "./disponibilidad-pelicula.js";
+import { crearServicioSugerencia } from "./sugerencia-pelicula.js";
 import { PeliculasRecientesPostgres } from "./peliculas-recientes-postgres.js";
 import { crearServicioRecomendaciones } from "./recomendador.js";
 import { crearCatalogoTMDB } from "./catalogo-tmdb.js";
@@ -55,12 +56,15 @@ const preferencias = new PreferenciasPlataformasPostgres(pool);
   const disponibilidad = adaptadorTmdb
     ? crearServicioDisponibilidad(adaptadorTmdb, preferencias)
     : null;
+  const sugerencias = adaptadorTmdb
+    ? crearServicioSugerencia(adaptadorTmdb, preferencias)
+    : null;
   const recientes = new PeliculasRecientesPostgres(pool);
   const recomendaciones = adaptadorTmdb
     ? crearServicioRecomendaciones({ adaptador: adaptadorTmdb, detalle, disponibilidad, preferencias, recientes })
     : null;
   const aplicacion = crearAplicacion({ datos, confirmaciones, recuperaciones, registrarActividad, google: crearGoogleOAuth(),
-    sesiones: new SesionesPostgres(pool), intentosOAuth: new IntentosOAuthPostgres(pool), catalogo, detalle, disponibilidad, plataformas, preferencias, recientes, recomendaciones });
+    sesiones: new SesionesPostgres(pool), intentosOAuth: new IntentosOAuthPostgres(pool), catalogo, detalle, disponibilidad, plataformas, preferencias, recientes, recomendaciones, sugerencias });
   servidor = aplicacion.servidor;
 
   const puerto = Number(process.env.PORT || 3000);

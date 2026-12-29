@@ -32,11 +32,11 @@ limita a rutas y pruebas presentes en esta rama.
 | ID | Requisito | Estado y límite |
 |---|---|---|
 | CM-RF-15 | Listas personales y su persistencia. | Pendiente. PR #24 y PR #27 cerrados sin integrar; no existe migración 007 ni integración demostrada. |
-| CM-RF-16 | Recomendaciones personalizadas de películas. | Sprint 4: implementado en `sprint4/h2-recomendador` y probado en local; sin integrar ni desplegar. Reglas en [S2-04](sprint4/S2-04-recomendador.md). No confundir con la sugerencia aleatoria de película del PR #30 (CM-RF-20). |
+| CM-RF-16 | Recomendaciones personalizadas de películas. | Sprint 4: integrado mediante el PR #36. Reglas en [S2-04](sprint4/S2-04-recomendador.md). No confundir con la sugerencia aleatoria de película del PR #30 (CM-RF-20). |
 | CM-RF-17 | Reseñas y valoraciones. | Fuera de alcance; no se generan reseñas ni puntuaciones ficticias. |
 | CM-RF-18 | Historial de actividad y funciones sociales. | Fuera de alcance; no hay rutas ni tablas asociadas en esta rama. |
-| CM-RF-21 | Tres últimas películas vistas por cuenta. | Sprint 4: implementado en `sprint4/h2-recomendador` y probado en local; sin integrar ni desplegar. Ver [S2-03](sprint4/S2-03-peliculas-recientes.md). |
-| CM-RF-20 | Sugerencia aleatoria de película. | Pendiente. PR #30 abierto sin integrar, con revisión formal `CHANGES_REQUESTED` del 9 de diciembre y CI en `action_required`; no es una recomendación personalizada ni una función disponible. |
+| CM-RF-21 | Tres últimas películas vistas por cuenta. | Sprint 4: integrado mediante el PR #36. Ver [S2-03](sprint4/S2-03-peliculas-recientes.md). |
+| CM-RF-20 | Sugerencia aleatoria de película. | Sprint 4: integrada mediante el PR #30, con las correcciones de su revisión. Pruebas en `test/sugerencia-pelicula.test.js`, `test/api-sugerencia.test.js`, `test/sugerencia-cliente.test.js` y `test/gui-carreras.test.js`. No es una recomendación personalizada. |
 
 ## Criterios de lectura
 
@@ -50,4 +50,4 @@ limita a rutas y pruebas presentes en esta rama.
 - Los requisitos pendientes no se marcan como integrados por existir una rama o
   una PR abierta.
 - La sugerencia aleatoria de película del PR #30 no se cuenta como recomendación
-  personalizada ni como función integrada mientras su PR siga abierta.
+  personalizada: elige al azar entre las películas de las plataformas guardadas.

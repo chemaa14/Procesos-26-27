@@ -64,9 +64,8 @@ incorporan sus decisiones de stack.
   (10 de diciembre, revisión el 11) ni redactada la memoria final.
 - La recuperación de contraseña local y el tráiler de la ficha están integrados.
   Las listas siguen pendientes: el PR #24 y el PR #27 están cerrados sin integrar.
-  La propuesta de sugerencia aleatoria de película del PR #30 está pendiente, con
-  revisión formal `CHANGES_REQUESTED` del 9 de diciembre, y no es una
-  recomendación personalizada.
+  La propuesta de sugerencia aleatoria de película del PR #30 quedó pendiente en ese
+  corte y se integra en el Sprint 4; no es una recomendación personalizada.
 - Totales de actividad al 9 de diciembre: 15 publicaciones externas en 9
   repositorios distintos (8 issues y 7 PR). Son conteos, no una calificación.
 - No existe la migración 007 en esta rama. Las migraciones aplicables son 001 a

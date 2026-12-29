@@ -256,6 +256,11 @@ export function crearEstadoCatalogo() {
       return Boolean(solicitud && solicitud.version === versionBusqueda);
     },
 
+    // La búsqueda en curso deja de ser vigente; la última confirmada se conserva.
+    descartarBusquedaPendiente() {
+      versionBusqueda += 1;
+    },
+
     iniciarDetalle(id) {
       versionDetalle += 1;
 

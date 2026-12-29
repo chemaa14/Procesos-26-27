@@ -13,14 +13,31 @@ El hito 2 se adelanta al hito 1 a petición del alumno.
 
 | Elemento | Implementado en rama | Probado en local | PR | Integrado | Cloud SQL | Cloud Run |
 |---|---|---|---|---|---|---|
-| S2-03 Tres últimas películas vistas | Sí | Sí | Abierta | No | 009 aplicada | No |
-| S2-04 Tres recomendaciones personalizadas | Sí | Sí | Abierta | No | 009 aplicada | No |
+| S2-03 Tres últimas películas vistas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
+| S2-04 Tres recomendaciones personalizadas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
+| S4-01-T01 «¿Qué vemos hoy?» | Sí | Sí | [#30](https://github.com/chemaa14/Procesos-26-27/pull/30) | Al fusionar #30 | Sin cambios | Pendiente de comprobar |
 
 Rama: `sprint4/h2-recomendador`, creada desde `main` (`a49889a`). La navegación por
 secciones (S4-01-T04), prevista en el mismo hito, no está hecha.
 
 - [S2-03 — Tres últimas películas vistas](S2-03-peliculas-recientes.md)
 - [S2-04 — Recomendador](S2-04-recomendador.md)
+
+## Integración de la PR #30 (S4-01-T01)
+
+Aportación de Isra393 para la issue #29. Se conserva su commit y se añaden, sobre su
+rama, la unión con `main` y estas correcciones:
+
+- **Respuestas que llegan tarde:** manda la acción más reciente. Buscar, cambiar de
+  página, abrir o cerrar una ficha, cambiar de plataformas o salir descartan la
+  sugerencia pendiente; pedir una sugerencia descarta la búsqueda sin terminar.
+  `test/gui-carreras.test.js` ejecuta el `gui.js` real con respuestas retrasadas:
+  cinco de sus siete pruebas fallan sin la corrección.
+- **Candidatas incompletas:** se descarta solo la película mal formada, no la página.
+- **Total anunciado:** no supera las películas que entran en el sorteo.
+
+La propuesta de comparar la búsqueda al recibir la respuesta no se aplicó porque no
+cubría una búsqueda todavía sin terminar. Sin migraciones, variables ni dependencias.
 
 ## Migración 009 en Cloud SQL
 
@@ -31,21 +48,23 @@ sesión y la autorización del alumno, en la base `cinematch` de `cinematch-db`.
   determinado activa; la tabla no existía.
 - **Después:** tabla vacía con sus claves y restricciones; `cinematch_app` tiene
   `SELECT`, `INSERT` y `DELETE`, y no `UPDATE` ni `TRUNCATE`.
-- **Aplicación publicada:** sigue respondiendo con la versión anterior. El recomendador
-  no está desplegado ni probado en Cloud Run.
+- **Aplicación publicada:** siguió respondiendo tras la migración y sirve el
+  recomendador desde la integración de la PR #36. El alumno la integró el mismo día,
+  sin agotar las 48 horas de revisión previstas, y confirmó que funciona.
 
 ## Registro en DoneTonic
 
 Registrado el 29 de diciembre de 2026 como Sprint 4 (#S4, del 29/12 al 04/01):
-6 PBI y 44 tareas, 14 en Verificando y 30 en Pendiente.
+6 PBI y 44 tareas. Tras integrar la PR #36, las 14 que estaban en Verificando
+pasaron a Hecho.
 
 | PBI | DoneTonic | Tareas | Procedencia | Estado de las tareas |
 |---|---|---|---|---|
-| S2-03 | P23 | T72–T76 | Sprint 2, replanificado | Verificando |
-| S2-04 | P25 | T77–T84 | Sprint 2, replanificado | Verificando |
+| S2-03 | P23 | T72–T76 | Sprint 2, replanificado | Hecho |
+| S2-04 | P25 | T77–T84 | Sprint 2, replanificado | Hecho |
 | S2-05 | P26 | T85–T89 | Sprint 2, replanificado | Pendiente |
 | S2-06 | P27 | T96–T101 | Sprint 2, replanificado | Pendiente |
-| S4-01 | P37 | T111–T123 | Nuevo | T111 en Verificando; resto pendiente |
+| S4-01 | P37 | T111–T123 | Nuevo | T111 en Hecho; resto pendiente |
 | S4-02 | P38 | T124–T130 | Nuevo | Pendiente |
 
 - Las tareas transversales TR-01 a TR-05 son T111 y T120–T123, dentro de P37,

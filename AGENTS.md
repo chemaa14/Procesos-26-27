@@ -11,8 +11,8 @@ colaboración entre el modelo grande de revisión (ChatGPT) y opencode.
 - Stack: Node.js `>=24.19.0 <25` con módulos ES, HTTP nativo de Node.js,
   PostgreSQL 17 con `pg`, cliente HTML/CSS/JS sin framework y `node:test`.
 - Alcance Sprint 3: recuperación de contraseña local y tráiler en la ficha ya
-  integrados; seguimiento de listas pendiente. La propuesta de sugerencia
-  aleatoria de película del PR #30 sigue pendiente y no es una recomendación
+  integrados; seguimiento de listas pendiente. La sugerencia aleatoria de
+  película del PR #30 se integra en el Sprint 4 y no es una recomendación
   personalizada. Recomendaciones, reseñas, valoraciones, historial y funciones
   sociales siguen fuera de alcance.
 - Alcance Sprint 4: películas recientes y recomendador (S2-03 y S2-04), aportaciones
@@ -33,10 +33,9 @@ colaboración entre el modelo grande de revisión (ChatGPT) y opencode.
 - Listas: el PR #24 está cerrado sin integrar y el PR #27 se cerró sin integrar
   el 9 de diciembre de 2026. No afirmar la integración de listas ni que la
   migración 007 esté aplicada: no existe 007 en esta rama.
-- Feedback de la semana 3: el PR #30 (sugerencia aleatoria de película) sigue
-  abierto, con revisión formal `CHANGES_REQUESTED` del 9 de diciembre y CI en
-  `action_required`; la issue #29 propia sigue abierta. No se presenta como
-  función disponible ni como recomendación personalizada.
+- Feedback de la semana 3: el PR #30 (sugerencia aleatoria de película, issue
+  #29) quedó pendiente con `CHANGES_REQUESTED` y se corrige e integra en el Sprint
+  4. No se presenta como recomendación personalizada.
 - Evidencias y seguimiento semanal en `docs/sprint3/semana-1.md`,
   `docs/sprint3/semana-2.md` y `docs/sprint3/semana-3.md`; seguimiento y
   evidencias en `docs/sprint3/seguimiento-y-evidencias.md`.
