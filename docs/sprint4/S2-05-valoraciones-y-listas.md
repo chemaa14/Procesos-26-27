@@ -62,6 +62,9 @@ superadas. Validado en local por el alumno el mismo día; falta comprobarlo en C
 
 ## Despliegue
 
+Aplicado en Cloud SQL el 30 de diciembre de 2026, en una sola transacción y con copia
+automática de ese día: cuatro tablas y permisos comprobados.
+
 **Antes** de integrar, aplicar en Cloud SQL `sql/011-valoraciones.sql` y
 `sql/012-listas.sql`: el servidor no arranca si faltan las tablas. La 012 copia a «Películas vistas» las tres
 últimas ya guardadas, solo la primera vez. Permisos:

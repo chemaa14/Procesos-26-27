@@ -33,7 +33,7 @@ Las migraciones reales de esta rama son `sql/001-usuarios.sql` a
 `sql/006-preferencias-plataformas.sql`, `sql/008-recuperacion-password.sql` y
 `sql/009-peliculas-recientes.sql` (Sprint 4, aplicada en Cloud SQL el 29/12/2026) y
 `sql/010-limites-peticiones.sql` (Sprint 4, aplicada en Cloud SQL el 30/12/2026).
-`sql/011-valoraciones.sql` y `sql/012-listas.sql` (Sprint 4) están pendientes en Cloud SQL.
+`sql/011-valoraciones.sql` y `sql/012-listas.sql` (Sprint 4) se aplicaron en Cloud SQL el 30/12/2026.
 No existe `007` en esta rama.
 
 | Migración | Objeto observable |

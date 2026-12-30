@@ -17,7 +17,7 @@ El hito 2 se adelanta al hito 1 a petición del alumno.
 | S2-04 Tres recomendaciones personalizadas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
 | S4-01-T01 «¿Qué vemos hoy?» | Sí | Sí | [#30](https://github.com/chemaa14/Procesos-26-27/pull/30) | Sí | Sin cambios | Desplegado; validado por el alumno |
 | S4-02 Seguridad | Sí | Sí | [#37](https://github.com/chemaa14/Procesos-26-27/pull/37) | Sí | 010 aplicada | Desplegado: cabeceras y bloqueo al intento 11 comprobados el 30/12 |
-| S2-05 Valoraciones y listas | Sí | Sí | Sí | No | 011 y 012 pendientes | No |
+| S2-05 Valoraciones y listas | Sí | Sí | [#38](https://github.com/chemaa14/Procesos-26-27/pull/38) | No | 011 y 012 aplicadas | No |
 
 Rama: `sprint4/h2-recomendador`, creada desde `main` (`a49889a`). La navegación por
 secciones (S4-01-T04), prevista en el mismo hito, no está hecha.
@@ -108,7 +108,7 @@ pasaron a Hecho. El 30 de diciembre se añadieron tres tareas de listas y vistas
   servidor no arranca si falta la tabla.
 - **Cloud SQL:** `sql/010-limites-peticiones.sql` y sus permisos, aplicados el 30 de
   diciembre, antes de desplegar S4-02. Detalle en [S4-02](S4-02-seguridad.md).
-- **Cloud SQL, pendiente:** `sql/011-valoraciones.sql`, `sql/012-listas.sql` y sus
-  permisos, antes de desplegar S2-05. Detalle en [S2-05](S2-05-valoraciones-y-listas.md).
+- **Cloud SQL:** `sql/011-valoraciones.sql`, `sql/012-listas.sql` y sus permisos,
+  aplicados el 30 de diciembre, antes de desplegar S2-05. Detalle en [S2-05](S2-05-valoraciones-y-listas.md).
 - **`.env`, `.env.example`, Secret Manager, OAuth, Cloud Run y permisos de Google
   Cloud:** sin cambios. **Dependencias:** ninguna nueva.
