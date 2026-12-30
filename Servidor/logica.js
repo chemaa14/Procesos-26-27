@@ -2,7 +2,7 @@
 // Recibe la capa de datos; no depende de HTTP ni de la interfaz.
 import { ErrorDatos } from "./errores-datos.js";
 import { randomUUID } from "node:crypto";
-import { generarHash,verificarPassword } from "./passwords.js";
+import { esPasswordComun, generarHash, verificarPassword } from "./passwords.js";
 
 // Permite realizar también el cálculo cuando el correo no existe.
 // Este valor ficticio nunca permite autenticar a un usuario.
@@ -33,20 +33,40 @@ export function normalizarEmail(email) {
   return normalizado;
 }
 
+// Reglas añadidas para las cuentas: PostgreSQL no admite caracteres nulos y un
+// correo real no supera los 254 caracteres ni lleva separadores de direcciones.
+export function normalizarEmailCuenta(email) {
+  const normalizado = normalizarEmail(email);
+  if (normalizado.length > 254 || /[\p{Cc}\p{Cf}<>(),;:"\\[\]]/u.test(normalizado)) {
+    throw new ErrorUsuarios("EMAIL_INVALIDO", "El correo electrónico no es válido.");
+  }
+  return normalizado;
+}
+
+const MAXIMO_NOMBRE = 80;
+// Controles y marcas de dirección que permiten disfrazar un nombre.
+const CARACTERES_OCULTOS = /[\p{Cc}\u200E\u200F\u202A-\u202E\u2066-\u2069]/u;
+
+function normalizarNombre(nombre) {
+  if (typeof nombre !== "string" || !nombre.trim()) {
+    throw new ErrorUsuarios("NOMBRE_INVALIDO", "El nombre es obligatorio.");
+  }
+  const limpio = nombre.trim();
+  if ([...limpio].length > MAXIMO_NOMBRE || CARACTERES_OCULTOS.test(limpio)) {
+    throw new ErrorUsuarios("NOMBRE_INVALIDO",
+      `El nombre debe tener como máximo ${MAXIMO_NOMBRE} caracteres y ninguno oculto.`);
+  }
+  return limpio;
+}
+
 export class LogicaUsuarios {
   constructor(datos) {
     this.datos = datos;
   }
 
   async alta({ nombre, email } = {},hash=null) {
-    if (typeof nombre !== "string" || !nombre.trim()) {
-      throw new ErrorUsuarios(
-        "NOMBRE_INVALIDO",
-        "El nombre es obligatorio."
-      );
-    }
-
-    const emailNormalizado = normalizarEmail(email);
+    const nombreNormalizado = normalizarNombre(nombre);
+    const emailNormalizado = normalizarEmailCuenta(email);
 
     if (await this.datos.buscarPorEmail(emailNormalizado)) {
       throw new ErrorUsuarios(
@@ -57,7 +77,7 @@ export class LogicaUsuarios {
 
     const usuario = {
       id: randomUUID(),
-      nombre: nombre.trim(),
+      nombre: nombreNormalizado,
       email: emailNormalizado,
       rol: "usuario",
       confirmado: false,
@@ -88,7 +108,10 @@ export class LogicaUsuarios {
       if (existente.eliminado || !existente.confirmado) throw denegado();
       return existente;
     }
-    const correo = normalizarEmail(email);
+    const correo = normalizarEmailCuenta(email);
+    // Un nombre raro en Google no debe impedir el acceso: se usa el correo.
+    let nombreGoogle = correo;
+    try { nombreGoogle = normalizarNombre(nombre); } catch { /* Se queda el correo. */ }
     const conflicto = () => new ErrorUsuarios("OAUTH_CUENTA_EXISTENTE", "Ya existe una cuenta con ese correo. Entra con tu contraseña.");
     const cuentaCorreo = await this.datos.buscarPorEmail(correo);
     if (cuentaCorreo) {
@@ -98,10 +121,16 @@ export class LogicaUsuarios {
         if (concurrente.eliminado || !concurrente.confirmado) throw denegado();
         return concurrente;
       }
+      // Una cuenta sin confirmar no prueba que su autor controle el correo; Google sí.
+      // Se adopta y se descarta la contraseña que puso quien la registró.
+      const adoptada = cuentaCorreo.confirmado
+        ? null
+        : await this.datos.adoptarPendienteConGoogle(cuentaCorreo.id, nombreGoogle, sub);
+      if (adoptada) return adoptada;
       throw conflicto();
     }
     const usuario = {
-      id: randomUUID(), nombre: typeof nombre === "string" && nombre.trim() ? nombre.trim() : correo,
+      id: randomUUID(), nombre: nombreGoogle,
       email: correo, rol: "usuario", confirmado: true, eliminado: false
     };
     try {
@@ -177,6 +206,15 @@ export class LogicaUsuarios {
   }
 
   async registrar({ nombre, email, password } = {}) {
+  const nombreNormalizado = normalizarNombre(nombre);
+  const emailNormalizado = normalizarEmailCuenta(email);
+
+  if (typeof password === "string" && [...password].length >= 8 &&
+      (esPasswordComun(password) || password.trim().toLowerCase() === emailNormalizado)) {
+    throw new ErrorUsuarios("PASSWORD_INVALIDA",
+      "Esa contraseña es demasiado fácil de adivinar. Elige otra.");
+  }
+
   let hash;
 
   try {
@@ -196,6 +234,14 @@ export class LogicaUsuarios {
     throw error;
   }
 
+  // Nadie ha demostrado aún que la cuenta pendiente sea suya: el último registro
+  // sustituye al anterior, y así nadie puede reservar el correo de otra persona.
+  const pendiente = await this.datos.buscarPorEmail(emailNormalizado);
+  if (pendiente && !pendiente.confirmado) {
+    const actualizado = await this.datos.sustituirPendiente(pendiente.id, nombreNormalizado, hash);
+    if (actualizado) return actualizado;
+  }
+
   // alta valida nombre, correo y duplicados antes de guardar.
   return await this.alta({ nombre, email }, hash);
 
@@ -212,7 +258,7 @@ async autenticar({ email, password } = {}) {
 
   let emailNormalizado;
   try {
-    emailNormalizado = normalizarEmail(email);
+    emailNormalizado = normalizarEmailCuenta(email);
   } catch (error) {
     if (error instanceof ErrorUsuarios && error.codigo === "EMAIL_INVALIDO") throw errorAcceso();
     throw error;

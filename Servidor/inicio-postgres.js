@@ -18,6 +18,7 @@ import { IntentosOAuthPostgres } from "./intentos-oauth.js";
 import { crearRegistroActividad } from "./actividad.js";
 import { once } from "node:events";
 import { crearAplicacion } from "./api.js";
+import { LimitesPostgres } from "./limites.js";
 import { crearPool } from "./conexion.js";
 import { DatosUsuariosPostgres } from "./datos-postgres.js";
 
@@ -37,6 +38,7 @@ try {
   await pool.query("SELECT usuario_id, region, proveedor_id FROM preferencias_plataformas LIMIT 0");
   await pool.query("SELECT usuario_id, token_hash FROM recuperaciones_password LIMIT 0");
   await pool.query("SELECT usuario_id, posicion, pelicula_id FROM peliculas_recientes LIMIT 0");
+  await pool.query("SELECT clave_hash, cantidad, caduca_en FROM limites_peticiones LIMIT 0");
   const correo = crearCorreo();
   const confirmaciones = new Confirmaciones({ repositorio: new ConfirmacionesPostgres(pool),
     correo, urlPublica: correo.urlPublica, registrarActividad });
@@ -63,7 +65,8 @@ const preferencias = new PreferenciasPlataformasPostgres(pool);
   const recomendaciones = adaptadorTmdb
     ? crearServicioRecomendaciones({ adaptador: adaptadorTmdb, detalle, disponibilidad, preferencias, recientes })
     : null;
-  const aplicacion = crearAplicacion({ datos, confirmaciones, recuperaciones, registrarActividad, google: crearGoogleOAuth(),
+  const aplicacion = crearAplicacion({ datos, confirmaciones, recuperaciones, registrarActividad,
+    limites: new LimitesPostgres(pool), duracionMinimaCorreoMs: 3000, google: crearGoogleOAuth(),
     sesiones: new SesionesPostgres(pool), intentosOAuth: new IntentosOAuthPostgres(pool), catalogo, detalle, disponibilidad, plataformas, preferencias, recientes, recomendaciones, sugerencias });
   servidor = aplicacion.servidor;
 

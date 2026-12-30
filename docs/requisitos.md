@@ -22,7 +22,7 @@ limita a rutas y pruebas presentes en esta rama.
 | CM-RF-09 | Disponibilidad en España separada por tipo y sin inventar datos. | `test/api-disponibilidad.test.js`, `test/disponibilidad-pelicula.test.js`, `test/disponibilidad-cliente.test.js`. |
 | CM-RF-10 | Recuperación de contraseña local con token de un solo uso. | `test/api-recuperacion.test.js`, `test/recuperacion.test.js`, `test/passwords.test.js`. |
 | CM-RF-11 | Logs JSON sin secretos, cookies, tokens ni cuerpos. | `test/actividad.test.js`, `Servidor/actividad.js`. |
-| CM-RF-12 | Persistencia PostgreSQL con migraciones 001–006, 008 y 009. | `test/estructura.test.js`, `integracion/postgres.js`, `integracion/recuperacion-postgres.js`. |
+| CM-RF-12 | Persistencia PostgreSQL con migraciones 001–006 y 008–010. | `test/estructura.test.js`, `integracion/postgres.js`, `integracion/recuperacion-postgres.js`. |
 | CM-RF-13 | Preferencias y disponibilidad con PostgreSQL real. | `integracion/preferencias-postgres.js`, `integracion/api-preferencias-postgres.js`, `integracion/api-disponibilidad-postgres.js`. |
 | CM-RF-14 | Interfaz responsive, accesible y sin dependencias de cliente. | Validación manual descrita en el [README](../README.md); no hay pruebas que solo inspeccionen CSS. |
 | CM-RF-19 | Tráiler o teaser de YouTube en la ficha con datos de TMDB. | `Servidor/detalle-pelicula.js`, `Cliente/gui.js`, `test/detalle-pelicula.test.js`, `test/api-detalle-pelicula.test.js`. |

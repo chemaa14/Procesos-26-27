@@ -73,6 +73,7 @@ test("rechaza un registro duplicado sin cambiar la contraseña original", async 
     email: "ana@example.com",
     password: PASSWORD
   });
+  await logica.confirmar(usuario.id);
 
   const hashOriginal = (await datos.buscarHashPassword(usuario.id));
 
@@ -90,4 +91,32 @@ test("rechaza un registro duplicado sin cambiar la contraseña original", async 
     (await datos.buscarHashPassword(usuario.id)),
     hashOriginal
   );
+});
+
+test("un nuevo registro sustituye a la cuenta sin confirmar del mismo correo", async () => {
+  const { datos, logica } = preparar();
+  const ajena = await logica.registrar({ nombre: "Otra persona", email: "ana@example.com", password: "clave-de-otra-persona" });
+  const propia = await logica.registrar({ nombre: "Ana", email: "ana@example.com", password: PASSWORD });
+
+  assert.equal(propia.id, ajena.id);
+  assert.equal(propia.nombre, "Ana");
+  const hash = await datos.buscarHashPassword(propia.id);
+  assert.equal(await verificarPassword(PASSWORD, hash), true);
+  assert.equal(await verificarPassword("clave-de-otra-persona", hash), false);
+});
+
+test("rechaza nombres, correos y contraseñas peligrosos", async () => {
+  const { logica } = preparar();
+  const base = { nombre: "Ana", email: "ana@example.com", password: PASSWORD };
+  for (const nombre of ["a\u0000b", "a\u202Eb", "a\nb", "A".repeat(81)]) {
+    await assert.rejects(logica.registrar({ ...base, nombre }), { codigo: "NOMBRE_INVALIDO" });
+  }
+  for (const email of ["a\u0000@b.es", "a,otra@b.es", "<a>@b.es", `${"a".repeat(250)}@b.es`]) {
+    await assert.rejects(logica.registrar({ ...base, email }), { codigo: "EMAIL_INVALIDO" });
+    await assert.rejects(logica.autenticar({ ...base, email }), { codigo: "CREDENCIALES_INVALIDAS" });
+  }
+  for (const password of ["12345678", "Password123", "aaaaaaaaaa", "ana@example.com"]) {
+    await assert.rejects(logica.registrar({ ...base, password }), { codigo: "PASSWORD_INVALIDA" });
+  }
+  assert.deepEqual(await logica.listar(), []);
 });

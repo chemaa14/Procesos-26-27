@@ -1139,18 +1139,13 @@ formRegistro.addEventListener("submit", async evento => {
   mostrarMensaje("Creando cuenta...");
 
   try {
-    const { usuario, correoEnviado } = await registrarUsuario(datos);
+    const respuesta = await registrarUsuario(datos);
 
     formRegistro.reset();
-    document.getElementById("login-email").value = usuario.email;
-    document.getElementById("reenvio-email").value = usuario.email;
+    document.getElementById("login-email").value = datos.email;
+    document.getElementById("reenvio-email").value = datos.email;
 
-    mostrarMensaje(
-      correoEnviado
-        ? "Cuenta creada. Revisa tu correo y spam para confirmarla. El enlace caduca en 24 horas."
-        : "Cuenta creada, pero no hemos podido enviar la confirmación. Solicita otro correo dentro de 60 segundos.",
-      !correoEnviado
-    );
+    mostrarMensaje(respuesta.mensaje);
   } catch (error) {
     mostrarMensaje(error.message, true);
   } finally {
@@ -1360,7 +1355,7 @@ async function iniciarInterfaz() {
     if (!/^[a-f0-9]{64}$/.test(tokenConfirmacion)) {
       document.getElementById("resultado-confirmacion").textContent = "El enlace no es válido. Solicita otro correo.";
       tokenConfirmacion = null;
-      document.getElementById("confirmar-correo").hidden = true;
+      document.getElementById("form-confirmacion").hidden = true;
     }
   }
   const mensajes = {
@@ -1495,23 +1490,25 @@ document.getElementById("form-reenvio").addEventListener("submit", async evento 
   } catch (error) { mostrarMensaje(error.message, true); }
   finally { cambiarOcupado(false); }
 });
-document.getElementById("confirmar-correo").addEventListener("click", async () => {
+document.getElementById("form-confirmacion").addEventListener("submit", async evento => {
+  evento.preventDefault();
   if (ocupado || !tokenConfirmacion) return;
   cambiarOcupado(true);
   const resultado = document.getElementById("resultado-confirmacion");
+  const campoPassword = document.getElementById("confirmacion-password");
   resultado.textContent = "Confirmando cuenta...";
   try {
-    const respuesta = await confirmarCorreo(tokenConfirmacion);
+    const respuesta = await confirmarCorreo(tokenConfirmacion, campoPassword.value);
     resultado.textContent = respuesta.mensaje;
     tokenConfirmacion = null;
-    document.getElementById("confirmar-correo").hidden = true;
+    document.getElementById("form-confirmacion").hidden = true;
   } catch (error) {
     resultado.textContent = error.message;
     if (error.codigo === "CONFIRMACION_INVALIDA") {
       tokenConfirmacion = null;
-      document.getElementById("confirmar-correo").hidden = true;
+      document.getElementById("form-confirmacion").hidden = true;
     }
-  } finally { cambiarOcupado(false); }
+  } finally { campoPassword.value = ""; cambiarOcupado(false); }
 });
 iniciarInterfaz();
 // El botón funciona con ratón y teclado y nunca envía el formulario.

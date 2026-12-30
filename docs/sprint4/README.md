@@ -7,7 +7,7 @@
 - **Backlog completo:** [CineMatch_Sprint4_Backlog_propuesta.xlsx](CineMatch_Sprint4_Backlog_propuesta.xlsx).
   Los puntos son una propuesta de tamaño relativo, no horas.
 
-## Estado al 29 de diciembre de 2026
+## Estado al 30 de diciembre de 2026
 
 El hito 2 se adelanta al hito 1 a petición del alumno.
 
@@ -15,13 +15,15 @@ El hito 2 se adelanta al hito 1 a petición del alumno.
 |---|---|---|---|---|---|---|
 | S2-03 Tres últimas películas vistas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
 | S2-04 Tres recomendaciones personalizadas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
-| S4-01-T01 «¿Qué vemos hoy?» | Sí | Sí | [#30](https://github.com/chemaa14/Procesos-26-27/pull/30) | Al fusionar #30 | Sin cambios | Pendiente de comprobar |
+| S4-01-T01 «¿Qué vemos hoy?» | Sí | Sí | [#30](https://github.com/chemaa14/Procesos-26-27/pull/30) | Sí | Sin cambios | Desplegado; validado por el alumno |
+| S4-02 Seguridad | Sí | Sí | Abierta | No | 010 pendiente | No |
 
 Rama: `sprint4/h2-recomendador`, creada desde `main` (`a49889a`). La navegación por
 secciones (S4-01-T04), prevista en el mismo hito, no está hecha.
 
 - [S2-03 — Tres últimas películas vistas](S2-03-peliculas-recientes.md)
 - [S2-04 — Recomendador](S2-04-recomendador.md)
+- [S4-02 — Refuerzo de seguridad](S4-02-seguridad.md)
 
 ## Integración de la PR #30 (S4-01-T01)
 
@@ -64,7 +66,7 @@ pasaron a Hecho.
 | S2-04 | P25 | T77–T84 | Sprint 2, replanificado | Hecho |
 | S2-05 | P26 | T85–T89 | Sprint 2, replanificado | Pendiente |
 | S2-06 | P27 | T96–T101 | Sprint 2, replanificado | Pendiente |
-| S4-01 | P37 | T111–T123 | Nuevo | T111 en Hecho; resto pendiente |
+| S4-01 | P37 | T111–T123 | Nuevo | T111–T113 en Hecho; resto pendiente |
 | S4-02 | P38 | T124–T130 | Nuevo | Pendiente |
 
 - Las tareas transversales TR-01 a TR-05 son T111 y T120–T123, dentro de P37,
@@ -102,5 +104,7 @@ pasaron a Hecho.
 - **Cloud SQL:** migración nueva `sql/009-peliculas-recientes.sql` y permisos
   `SELECT`, `INSERT` y `DELETE` para `cinematch_app`, **antes** de desplegar: el
   servidor no arranca si falta la tabla.
+- **Cloud SQL, pendiente:** `sql/010-limites-peticiones.sql` y sus permisos, antes de
+  desplegar S4-02. Detalle en [S4-02](S4-02-seguridad.md).
 - **`.env`, `.env.example`, Secret Manager, OAuth, Cloud Run y permisos de Google
   Cloud:** sin cambios. **Dependencias:** ninguna nueva.

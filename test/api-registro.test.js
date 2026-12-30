@@ -33,7 +33,8 @@ function registrar(base, datos) {
   return fetch(`${base}/api/registro`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json"
+      "Content-Type": "application/json",
+      "X-CineMatch": "1"
     },
     body: JSON.stringify(datos)
   });
@@ -50,9 +51,10 @@ test("el registro público crea una cuenta pendiente sin devolver credenciales",
       rol: "admin"
     });
 
-    assert.equal(respuesta.status, 201);
+    assert.equal(respuesta.status, 202);
+    assert.deepEqual(Object.keys(await respuesta.json()), ["mensaje"]);
 
-    const { usuario } = await respuesta.json();
+    const [usuario] = await logica.listar();
 
     assert.equal(usuario.nombre, "Ana");
     assert.equal(usuario.email, "ana@example.com");
@@ -84,7 +86,7 @@ test("el registro responde 400 ante una contraseña inválida", async () => {
   });
 });
 
-test("el registro responde 409 cuando el correo ya existe", async () => {
+test("el registro no revela si el correo ya tiene cuenta", async () => {
   await conServidor(async (base, logica) => {
     const datos = {
       nombre: "Ana",
@@ -93,19 +95,17 @@ test("el registro responde 409 cuando el correo ya existe", async () => {
     };
 
     const primera = await registrar(base, datos);
-    assert.equal(primera.status, 201);
-    await primera.json();
+    assert.equal(primera.status, 202);
+    const mensaje = await primera.json();
+    await logica.confirmar((await logica.listar())[0].id);
 
     const duplicada = await registrar(base, {
       ...datos,
       email: " ANA@example.com "
     });
 
-    assert.equal(duplicada.status, 409);
-
-    const cuerpo = await duplicada.json();
-
-    assert.equal(cuerpo.codigo, "EMAIL_DUPLICADO");
+    assert.equal(duplicada.status, 202);
+    assert.deepEqual(await duplicada.json(), mensaje);
     assert.equal((await logica.listar()).length, 1);
   });
 });

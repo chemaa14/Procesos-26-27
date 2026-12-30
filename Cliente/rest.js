@@ -139,8 +139,8 @@ export async function prepararAccesoGoogle() {
   return (await realizarPeticion("/api/auth/google", { metodo: "POST" })).url;
 }
 
-export function confirmarCorreo(token) {
-  return realizarPeticion("/api/confirmacion", { metodo: "POST", datos: { token } });
+export function confirmarCorreo(token, password) {
+  return realizarPeticion("/api/confirmacion", { metodo: "POST", datos: { token, password } });
 }
 export function reenviarConfirmacion(email) {
   return realizarPeticion("/api/confirmacion/reenviar", { metodo: "POST", datos: { email } });

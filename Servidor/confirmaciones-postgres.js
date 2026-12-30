@@ -35,7 +35,16 @@ export class ConfirmacionesPostgres {
       await cliente.query("ROLLBACK"); throw error;
     } finally { cliente.release(); }
   }
-  async consumir(hash) {
+  async buscarPendiente(hash) {
+    const { rows } = await this.pool.query(
+      `SELECT u.password_hash AS "passwordHash" FROM confirmaciones_correo c
+       JOIN usuarios u ON u.id = c.usuario_id
+       WHERE c.token_hash = $1 AND c.caduca_en > clock_timestamp()
+         AND NOT u.confirmado AND NOT u.eliminado`, [hash]);
+    return rows[0] ?? null;
+  }
+  // passwordHash: la contraseña ya comprobada; si un nuevo registro la cambió, no vale.
+  async consumir(hash, passwordHash) {
     const cliente = await this.pool.connect();
     try {
       await cliente.query("BEGIN");
@@ -44,8 +53,8 @@ export class ConfirmacionesPostgres {
         "SELECT usuario_id FROM confirmaciones_correo WHERE token_hash = $1", [hash]);
       if (!registro) { await cliente.query("COMMIT"); return false; }
       const { rows: [usuario] } = await cliente.query(
-        "SELECT id, confirmado, eliminado FROM usuarios WHERE id = $1 FOR UPDATE", [registro.usuario_id]);
-      if (!usuario || usuario.confirmado || usuario.eliminado) {
+        "SELECT id, confirmado, eliminado, password_hash FROM usuarios WHERE id = $1 FOR UPDATE", [registro.usuario_id]);
+      if (!usuario || usuario.confirmado || usuario.eliminado || usuario.password_hash !== passwordHash) {
         await cliente.query("COMMIT"); return false;
       }
       const resultado = await cliente.query(`
