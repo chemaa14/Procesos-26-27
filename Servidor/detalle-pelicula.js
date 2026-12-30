@@ -33,7 +33,7 @@ function respuestaInvalida() {
   return new ErrorDetallePelicula("RESPUESTA_PROVEEDOR_INVALIDA");
 }
 
-function validarId(id) {
+export function validarId(id) {
   if (typeof id !== "string" || !ID_VALIDO.test(id)) throw entradaInvalida();
 
   const numero = Number(id);

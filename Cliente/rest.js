@@ -217,3 +217,39 @@ export function guardarRecientes(peliculas) {
 export function pedirRecomendaciones(descripcion, mostradas = []) {
   return realizarPeticion("/api/recomendaciones", { metodo: "POST", datos: { descripcion, mostradas } });
 }
+
+export function obtenerValoracion(peliculaId) {
+  return realizarPeticion(`/api/peliculas/${encodeURIComponent(peliculaId)}/valoracion`);
+}
+export function guardarValoracion(peliculaId, puntuacion) {
+  return realizarPeticion(`/api/peliculas/${encodeURIComponent(peliculaId)}/valoracion`, {
+    metodo: "PUT", datos: { puntuacion }
+  });
+}
+export function borrarValoracion(peliculaId) {
+  return realizarPeticion(`/api/peliculas/${encodeURIComponent(peliculaId)}/valoracion`, { metodo: "DELETE" });
+}
+
+const rutaLista = id => `/api/listas/${encodeURIComponent(id)}`;
+
+export function obtenerListas() {
+  return realizarPeticion("/api/listas");
+}
+export function crearLista(nombre) {
+  return realizarPeticion("/api/listas", { metodo: "POST", datos: { nombre } });
+}
+export function obtenerLista(id, pagina = 1) {
+  return realizarPeticion(`${rutaLista(id)}?pagina=${encodeURIComponent(pagina)}`);
+}
+export function renombrarLista(id, nombre) {
+  return realizarPeticion(rutaLista(id), { metodo: "PUT", datos: { nombre } });
+}
+export function borrarLista(id) {
+  return realizarPeticion(rutaLista(id), { metodo: "DELETE" });
+}
+export function anadirALista(id, peliculaId) {
+  return realizarPeticion(`${rutaLista(id)}/peliculas/${encodeURIComponent(peliculaId)}`, { metodo: "PUT" });
+}
+export function quitarDeLista(id, peliculaId) {
+  return realizarPeticion(`${rutaLista(id)}/peliculas/${encodeURIComponent(peliculaId)}`, { metodo: "DELETE" });
+}

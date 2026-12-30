@@ -1,5 +1,7 @@
 import { crearSelectorPlataformas } from "./selector-plataformas.js";
 import { crearPanelRecomendaciones } from "./panel-recomendaciones.js";
+import { crearPanelValoracion } from "./panel-valoracion.js";
+import { crearPanelListas } from "./panel-listas.js";
 import {
   TEXTO_DISPONIBILIDAD_CARGANDO,
   TEXTO_DISPONIBILIDAD_FUENTE,
@@ -186,9 +188,32 @@ const panelRecomendaciones = crearPanelRecomendaciones(
     alCaducar: () => volverAlAccesoPorSesion(),
     crearCartel,
     crearTarjeta,
-    alCambiarRecientes: actualizarBotonesVistas
+    alCambiarRecientes: actualizarBotonesVistas,
+    alGuardarRecientes: ids => panelListas.marcarVistas(ids)
   }
 );
+
+const panelValoracion = crearPanelValoracion(document.getElementById("valoracion-pelicula"), {
+  estaOcupado: () => ocupado,
+  alCaducar: () => volverAlAccesoPorSesion(),
+  alPuntuar(id) {
+    const cuenta = usuarioActual?.id;
+    return () => { if (usuarioActual?.id === cuenta) panelListas.marcarVistas([id]); };
+  }
+});
+const panelListas = crearPanelListas(
+  document.getElementById("panel-listas"), document.getElementById("listas-ficha"),
+  document.getElementById("vista-ficha"), {
+    estaOcupado: () => ocupado,
+    alCaducar: () => volverAlAccesoPorSesion(),
+    crearTarjeta
+  }
+);
+
+function cerrarOpinion() {
+  panelValoracion.cerrar();
+  panelListas.cerrarPelicula();
+}
 
 function mostrarMensaje(texto, esError = false) {
   mensaje.textContent = texto;
@@ -204,6 +229,8 @@ function cambiarOcupado(valor) {
 
   selectorPlataformas.actualizarControles();
   panelRecomendaciones.actualizarControles();
+  panelValoracion.actualizarControles();
+  panelListas.actualizarControles();
   formRegistro.setAttribute("aria-busy", String(valor));
   formLogin.setAttribute("aria-busy", String(valor));
   formRecuperacion.setAttribute("aria-busy", String(valor));
@@ -217,6 +244,7 @@ function mostrarUsuario(usuario) {
   usuarioActual = usuario;
   selectorPlataformas.cambiarUsuario(usuario);
   panelRecomendaciones.cambiarUsuario(usuario);
+  panelListas.cambiarUsuario(usuario);
 
   if (cambiaUsuario || !usuario) {
     limpiarCatalogoUI();
@@ -612,6 +640,7 @@ function limpiarCatalogoUI() {
   detalleSinopsis.textContent = "";
   pintarTrailer(null);
   limpiarDisponibilidadUI();
+  cerrarOpinion();
 
   estadoCatalogo.textContent = "";
   estadoDetalle.textContent = "";
@@ -699,7 +728,7 @@ function actualizarBotonesVistas() {
     const elegida = panelRecomendaciones.contiene(Number(boton.dataset.pelicula));
     // aria-disabled conserva el foco del teclado tras pulsar.
     boton.setAttribute("aria-disabled", String(elegida));
-    boton.textContent = elegida ? "Entre tus últimas vistas" : "La he visto";
+    boton.textContent = elegida ? "Entre tus 3 últimas" : "Añadir a mis 3 últimas";
     boton.setAttribute("aria-label", `${boton.textContent}: ${boton.dataset.titulo}`);
   }
 }
@@ -858,6 +887,7 @@ async function cargarDetalle(id) {
   detalleSinopsis.textContent = "";
   estadoDetalle.textContent = "Cargando ficha...";
   limpiarDisponibilidadUI();
+  cerrarOpinion();
   ocultarErrorDetalle();
   actualizarControlesCatalogo();
 
@@ -873,6 +903,8 @@ async function cargarDetalle(id) {
     renderizarDetalle(ficha);
     detalleTitulo.focus();
     void cargarDisponibilidad(ficha.id);
+    panelValoracion.abrir(ficha.id);
+    panelListas.abrirPelicula(ficha.id);
   } catch (error) {
     if (!estadoCatalogoUI.esVigenteDetalle(solicitud) || !usuarioActual) {
       return;
@@ -950,6 +982,7 @@ function cerrarDetalle({ restaurarFoco = true } = {}) {
   detalleSinopsis.textContent = "";
   estadoDetalle.textContent = "";
   limpiarDisponibilidadUI();
+  cerrarOpinion();
   ocultarErrorDetalle();
 
   const busqueda = estadoCatalogoUI.busqueda;

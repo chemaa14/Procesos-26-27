@@ -280,6 +280,35 @@
       <ul id="lista-recomendaciones" class="recomendaciones" aria-label="Películas recomendadas"></ul>
     </section>
 
+    <section id="panel-listas" class="tarjeta" aria-labelledby="titulo-listas" hidden>
+      <p class="etiqueta">Tu colección</p>
+      <h2 id="titulo-listas">Mis listas</h2>
+      <p>En «Películas vistas» se guardan las que marques con «La he visto» o puntúes. Crea otras listas para agrupar películas como quieras. Solo tú puedes verlas.</p>
+
+      <form id="form-lista" class="form-lista" novalidate>
+        <div class="campo">
+          <label for="nombre-lista">Nombre de la lista</label>
+          <input id="nombre-lista" name="nombre" type="text" maxlength="60" autocomplete="off" required>
+        </div>
+        <button id="crear-lista" class="boton boton-primario" type="submit">Crear lista</button>
+      </form>
+      <p id="mensaje-listas" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>
+      <button id="reintentar-listas" class="boton boton-secundario" type="button" hidden>Reintentar</button>
+      <ul id="mis-listas" class="mis-listas" aria-labelledby="titulo-listas"></ul>
+
+      <div id="lista-abierta" class="lista-abierta" role="region" aria-labelledby="titulo-lista-abierta" hidden>
+        <h3 id="titulo-lista-abierta" tabindex="-1"></h3>
+        <p id="mensaje-lista-abierta" class="mensaje-local" role="status" aria-live="polite"></p>
+        <ul id="peliculas-lista" class="tarjetas-peliculas" aria-labelledby="titulo-lista-abierta"></ul>
+        <nav id="paginacion-lista" class="paginacion-lista" aria-label="Páginas de la lista" hidden>
+          <button id="lista-anterior" class="boton boton-secundario" type="button">Anterior</button>
+          <span id="pagina-lista" aria-live="polite"></span>
+          <button id="lista-siguiente" class="boton boton-secundario" type="button">Siguiente</button>
+        </nav>
+        <button id="cerrar-lista" class="boton boton-secundario" type="button">Cerrar lista</button>
+      </div>
+    </section>
+
     <section id="panel-catalogo" class="panel-catalogo" aria-labelledby="titulo-catalogo" hidden>
       <div class="cabecera-seccion">
         <div>
@@ -410,12 +439,30 @@
             <p id="detalle-trailer-zona" class="detalle-trailer" hidden>
               <a id="detalle-trailer" class="enlace-trailer" target="_blank" rel="noopener noreferrer">▶ Ver tráiler</a>
             </p>
+            <div id="vista-ficha" class="vista-ficha" hidden>
+              <button id="boton-vista-ficha" class="boton boton-secundario boton-vista-ficha" type="button" aria-pressed="false">La he visto</button>
+              <p id="mensaje-vista" class="mensaje-local" role="status" aria-live="polite"></p>
+            </div>
             <p id="detalle-anio"></p>
             <p id="detalle-duracion"></p>
             <p id="detalle-generos"></p>
             <p id="detalle-sinopsis" class="detalle-sinopsis"></p>
           </div>
         </article>
+
+        <section id="valoracion-pelicula" class="opinion-pelicula" aria-labelledby="titulo-valoracion" hidden>
+          <h4 id="titulo-valoracion">Tu puntuación</h4>
+          <div id="botones-valoracion" class="botones-valoracion" role="group" aria-labelledby="titulo-valoracion"></div>
+          <button id="quitar-valoracion" class="boton boton-secundario" type="button" hidden>Quitar mi puntuación</button>
+          <p id="mensaje-valoracion" class="mensaje-local" role="status" aria-live="polite"></p>
+          <button id="reintentar-valoracion" class="boton boton-secundario" type="button" hidden>Reintentar puntuación</button>
+        </section>
+
+        <section id="listas-ficha" class="opinion-pelicula" aria-labelledby="titulo-listas-ficha" hidden>
+          <h4 id="titulo-listas-ficha">Guardar en mis listas</h4>
+          <div id="opciones-listas" class="opciones-listas" role="group" aria-labelledby="titulo-listas-ficha"></div>
+          <p id="mensaje-listas-ficha" class="mensaje-local" role="status" aria-live="polite"></p>
+        </section>
 
         <section
           id="disponibilidad-pelicula"

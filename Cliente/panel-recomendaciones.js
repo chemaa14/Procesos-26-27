@@ -14,7 +14,7 @@ const crear = (etiqueta, clase, texto) => {
 };
 
 export function crearPanelRecomendaciones(panel, {
-  estaOcupado, alCaducar, crearCartel, crearTarjeta, alCambiarRecientes = () => {}
+  estaOcupado, alCaducar, crearCartel, crearTarjeta, alCambiarRecientes = () => {}, alGuardarRecientes = () => {}
 }) {
   const buscar = id => panel.querySelector(`#${id}`);
   const listaRecientes = buscar("lista-recientes"), mensajeRecientes = buscar("mensaje-recientes");
@@ -65,7 +65,7 @@ export function crearPanelRecomendaciones(panel, {
       quitar.addEventListener("click", () => {
         if (quitar.disabled) return;
         estado.quitar(indice);
-        escribir(mensajeRecientes, "Busca otra película y pulsa «La he visto» para ocupar el hueco.");
+        escribir(mensajeRecientes, "Busca otra película y pulsa «Añadir a mis 3 últimas» para ocupar el hueco.");
         refrescar();
         mensajeRecientes.focus();
       });
@@ -102,7 +102,7 @@ export function crearPanelRecomendaciones(panel, {
     try {
       if (!estado.recibir(token, await obtenerRecientes())) return;
       escribir(mensajeRecientes, estado.hayGuardadas ? "" :
-        `Busca en el catálogo las ${TOTAL_RECIENTES} últimas películas que has visto y pulsa «La he visto» en cada una.`);
+        `Busca en el catálogo las ${TOTAL_RECIENTES} últimas películas que has visto y pulsa «Añadir a mis 3 últimas» en cada una.`);
     } catch (error) {
       if (!estado.vigente(token)) return;
       if (error?.estado === 401) { alCaducar(); return; }
@@ -125,6 +125,7 @@ export function crearPanelRecomendaciones(panel, {
     try {
       if (!estado.confirmar(solicitud, await guardarRecientes(solicitud.ids))) return;
       escribir(mensajeRecientes, "Tus tres últimas películas se han guardado.");
+      alGuardarRecientes([...solicitud.ids].reverse());
       descartarRecomendaciones("Has cambiado tus últimas películas. Vuelve a pedir recomendaciones.");
     } catch (error) {
       if (!estado.vigente(solicitud.version)) return;
