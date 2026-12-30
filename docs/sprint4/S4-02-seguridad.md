@@ -79,9 +79,12 @@ con el enlace, Google rechazado ante una cuenta sin confirmar) se cambiaron a pr
 
 ## Despliegue
 
-1. Aplicar `sql/010-limites-peticiones.sql` en Cloud SQL **antes** de integrar: el
-   servidor no arranca si falta la tabla.
-2. Conceder los permisos:
+1. `sql/010-limites-peticiones.sql`: aplicada en Cloud SQL el 30 de diciembre de 2026
+   por el agente, con la sesión y la autorización del alumno. Copia automática previa del
+   día 29 a las 15:28 y recuperación a un momento determinado activa. Se comprobó la
+   tabla vacía, con dos restricciones y dos índices; la web publicada siguió respondiendo.
+   El servidor no arranca si falta la tabla.
+2. Permisos concedidos y comprobados:
 
    ```sql
    GRANT SELECT, INSERT, UPDATE, DELETE

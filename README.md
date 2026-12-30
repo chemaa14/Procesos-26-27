@@ -210,8 +210,8 @@ preferencias o recuperación hay que aplicar la 006 y la 008 en local y en Cloud
 SQL. En Cloud SQL, la 008 se aplicó antes del despliegue de la recuperación y el
 responsable del proyecto confirmó su funcionamiento. La 009 se aplicó en
 Cloud SQL, con sus permisos, el 29 de diciembre de 2026, antes de desplegar el
-recomendador: el servidor no arranca si falta la tabla. La 010 está **pendiente**
-de aplicar en Cloud SQL y debe estarlo antes de desplegar los límites.
+recomendador: el servidor no arranca si falta la tabla. La 010 se
+aplicó en Cloud SQL, con sus permisos, el 30 de diciembre de 2026.
 
 ## Variables de entorno
 

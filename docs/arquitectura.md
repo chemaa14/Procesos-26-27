@@ -32,7 +32,7 @@ CORS.
 Las migraciones reales de esta rama son `sql/001-usuarios.sql` a
 `sql/006-preferencias-plataformas.sql`, `sql/008-recuperacion-password.sql` y
 `sql/009-peliculas-recientes.sql` (Sprint 4, aplicada en Cloud SQL el 29/12/2026) y
-`sql/010-limites-peticiones.sql` (Sprint 4, pendiente en Cloud SQL).
+`sql/010-limites-peticiones.sql` (Sprint 4, aplicada en Cloud SQL el 30/12/2026).
 No existe `007` en esta rama.
 
 | Migración | Objeto observable |

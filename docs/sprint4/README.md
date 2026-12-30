@@ -16,7 +16,7 @@ El hito 2 se adelanta al hito 1 a petición del alumno.
 | S2-03 Tres últimas películas vistas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
 | S2-04 Tres recomendaciones personalizadas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
 | S4-01-T01 «¿Qué vemos hoy?» | Sí | Sí | [#30](https://github.com/chemaa14/Procesos-26-27/pull/30) | Sí | Sin cambios | Desplegado; validado por el alumno |
-| S4-02 Seguridad | Sí | Sí | Abierta | No | 010 pendiente | No |
+| S4-02 Seguridad | Sí | Sí | Abierta | No | 010 aplicada | No |
 
 Rama: `sprint4/h2-recomendador`, creada desde `main` (`a49889a`). La navegación por
 secciones (S4-01-T04), prevista en el mismo hito, no está hecha.
@@ -104,7 +104,7 @@ pasaron a Hecho.
 - **Cloud SQL:** migración nueva `sql/009-peliculas-recientes.sql` y permisos
   `SELECT`, `INSERT` y `DELETE` para `cinematch_app`, **antes** de desplegar: el
   servidor no arranca si falta la tabla.
-- **Cloud SQL, pendiente:** `sql/010-limites-peticiones.sql` y sus permisos, antes de
-  desplegar S4-02. Detalle en [S4-02](S4-02-seguridad.md).
+- **Cloud SQL:** `sql/010-limites-peticiones.sql` y sus permisos, aplicados el 30 de
+  diciembre, antes de desplegar S4-02. Detalle en [S4-02](S4-02-seguridad.md).
 - **`.env`, `.env.example`, Secret Manager, OAuth, Cloud Run y permisos de Google
   Cloud:** sin cambios. **Dependencias:** ninguna nueva.
