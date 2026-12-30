@@ -81,6 +81,12 @@ jobs:
           docker exec -i "${{ job.services.postgres.id }}" \
             psql -U cinematch -d cinematch_test -v ON_ERROR_STOP=1 \
             < sql/010-limites-peticiones.sql
+          docker exec -i "${{ job.services.postgres.id }}" \
+            psql -U cinematch -d cinematch_test -v ON_ERROR_STOP=1 \
+            < sql/011-valoraciones.sql
+          docker exec -i "${{ job.services.postgres.id }}" \
+            psql -U cinematch -d cinematch_test -v ON_ERROR_STOP=1 \
+            < sql/012-listas.sql
 
       - name: Ejecutar las pruebas existentes
         run: npm test

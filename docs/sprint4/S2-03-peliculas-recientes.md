@@ -5,7 +5,8 @@ las tenga en cuenta al recomendarme.
 
 ## Comportamiento
 
-- Se eligen desde los resultados de la búsqueda con «La he visto». La posición 1
+- Se eligen desde los resultados de la búsqueda con «Añadir a mis 3 últimas»
+  (hasta el 30/12/2026, «La he visto»). Al guardarlas pasan también a «Películas vistas». La posición 1
   es la más reciente.
 - Para cambiar una se quita y se elige otra, que ocupa su posición. Hasta pulsar
   **Guardar** es un borrador; si el guardado falla, lo guardado antes no cambia.

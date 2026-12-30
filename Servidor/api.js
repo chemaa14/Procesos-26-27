@@ -5,10 +5,12 @@ import { ErrorServidorOcupado } from "./passwords.js";
 import { PreferenciasPlataformas } from "./preferencias-plataformas.js";
 import { ErrorPlataformas, validarSeleccionPlataformas } from "./plataformas-tmdb.js";
 import { ErrorBusquedaPeliculas } from "./busqueda-peliculas.js";
-import { ErrorDetallePelicula } from "./detalle-pelicula.js";
+import { ErrorDetallePelicula, validarId } from "./detalle-pelicula.js";
 import { ErrorDisponibilidadPelicula } from "./disponibilidad-pelicula.js";
 import { ErrorSugerenciaPelicula, PARAMETROS_SUGERENCIA } from "./sugerencia-pelicula.js";
 import { PeliculasRecientes, crearServicioRecientes, validarCuerpoRecientes } from "./peliculas-recientes.js";
+import { Valoraciones, validarCuerpoValoracion } from "./valoraciones.js";
+import { Listas, completarLista, marcarVistas, validarCuerpoLista } from "./listas.js";
 import { ErrorRecomendacion } from "./recomendador.js";
 import { ErrorCatalogoTMDB } from "./catalogo-tmdb.js";
 import { ErrorConfirmacion } from "./confirmaciones.js";
@@ -73,8 +75,26 @@ const archivosPublicos = {
   "/panel-recomendaciones.js": {
     ruta: new URL("../Cliente/panel-recomendaciones.js", import.meta.url),
     tipo: "text/javascript; charset=utf-8"
+  },
+  "/panel-valoracion.js": {
+    ruta: new URL("../Cliente/panel-valoracion.js", import.meta.url),
+    tipo: "text/javascript; charset=utf-8"
+  },
+  "/panel-listas.js": {
+    ruta: new URL("../Cliente/panel-listas.js", import.meta.url),
+    tipo: "text/javascript; charset=utf-8"
   }
 };
+
+const ESTADOS_DATOS = Object.freeze({
+  RECIENTES_INVALIDAS: 400,
+  VALORACION_INVALIDA: 400,
+  LISTA_INVALIDA: 400,
+  LISTA_NO_ENCONTRADA: 404,
+  LISTA_DUPLICADA: 409,
+  LISTA_FIJA: 409,
+  LISTA_LIMITE: 409
+});
 
 class ErrorHTTP extends Error {
   constructor(estado, mensaje) {
@@ -304,6 +324,8 @@ catalogo = null,
   plataformas = null,
   preferencias = new PreferenciasPlataformas(datos),
   recientes = new PeliculasRecientes(datos),
+  valoraciones = new Valoraciones(datos),
+  listas = new Listas(datos),
   recomendaciones = null,
   sugerencias = null
 } = {})
@@ -671,9 +693,84 @@ async function exigirUsuario(peticion) {
             return responderJSON(respuesta, 200, await servicio.obtener(usuario.id));
           }
           const cuerpo = await leerJSON(peticion);
-          return responderJSON(respuesta, 200, esRecientes
-            ? await servicio.guardar(usuario.id, validarCuerpoRecientes(cuerpo))
-            : await servicio.recomendar(usuario.id, cuerpo));
+          if (!esRecientes) return responderJSON(respuesta, 200, await servicio.recomendar(usuario.id, cuerpo));
+          const elegidas = await servicio.guardar(usuario.id, validarCuerpoRecientes(cuerpo));
+          // De la más antigua a la más reciente, que queda la primera de la lista.
+          await marcarVistas(listas, usuario.id, elegidas.peliculas.map(({ id }) => id).reverse());
+          return responderJSON(respuesta, 200, elegidas);
+        }
+
+        const rutaValoracion = ruta.match(/^\/api\/peliculas\/([^/]+)\/valoracion$/);
+        const rutaLista = ruta.match(/^\/api\/listas(?:\/([^/]+)(?:\/peliculas\/([^/]+))?)?$/);
+
+        if (rutaValoracion || rutaLista) {
+          const [, listaId, peliculaLista] = rutaLista ?? [];
+          let permitidos = ["GET", "PUT", "DELETE"];
+          if (peliculaLista) permitidos = ["PUT", "DELETE"];
+          else if (rutaLista && !listaId) permitidos = ["GET", "POST"];
+          if (!permitidos.includes(metodo)) return metodoNoPermitido(respuesta, permitidos.join(", "));
+
+          // La cuenta sale siempre de la sesión: nadie llega a los datos de otra.
+          const usuario = await exigirUsuario(peticion);
+          actividad.usuarioId = usuario.id;
+          if (metodo !== "GET") comprobarCabeceraCliente(peticion);
+          await limites.exigir("catalogoUsuario", usuario.id);
+          const admiteConsulta = metodo === "GET" && listaId;
+          if (url.search && !(admiteConsulta && /^\?pagina=\d+$/.test(url.search))) {
+            throw new ErrorHTTP(400, "Los parámetros de la consulta no son válidos.");
+          }
+          if (!detalle) {
+            actividad.codigo = "CATALOGO_NO_CONFIGURADO";
+            return responderJSON(respuesta, 503, {
+              error: "El catálogo no está disponible.",
+              codigo: "CATALOGO_NO_CONFIGURADO"
+            });
+          }
+
+          if (rutaValoracion) {
+            const peliculaId = validarId(rutaValoracion[1]);
+            let puntuacion = null, vista;
+            if (metodo === "PUT") {
+              const nueva = validarCuerpoValoracion(await leerJSON(peticion));
+              await detalle.obtener(rutaValoracion[1]); // Solo películas que existen.
+              vista = await marcarVistas(listas, usuario.id, [peliculaId]);
+              puntuacion = await valoraciones.guardar(usuario.id, peliculaId, nueva);
+            } else if (metodo === "DELETE") {
+              await valoraciones.borrar(usuario.id, peliculaId);
+            } else {
+              puntuacion = await valoraciones.obtener(usuario.id, peliculaId);
+            }
+            return responderJSON(respuesta, 200, { puntuacion, vista });
+          }
+
+          if (peliculaLista) {
+            const peliculaId = validarId(peliculaLista);
+            if (metodo === "DELETE") {
+              return responderJSON(respuesta, 200, await listas.quitar(usuario.id, listaId, peliculaId));
+            }
+            await listas.obtener(usuario.id, listaId); // Antes de consultar el catálogo.
+            await detalle.obtener(peliculaLista);
+            return responderJSON(respuesta, 200, await listas.anadir(usuario.id, listaId, peliculaId));
+          }
+
+          if (!listaId) {
+            if (metodo === "GET") return responderJSON(respuesta, 200, { listas: await listas.listar(usuario.id) });
+            const nombre = validarCuerpoLista(await leerJSON(peticion));
+            return responderJSON(respuesta, 201, await listas.crear(usuario.id, nombre));
+          }
+
+          if (metodo === "GET") {
+            const lista = await listas.obtener(usuario.id, listaId);
+            return responderJSON(respuesta, 200,
+              await completarLista(lista, detalle, url.searchParams.get("pagina") ?? "1"));
+          }
+          if (metodo === "PUT") {
+            const nombre = validarCuerpoLista(await leerJSON(peticion));
+            return responderJSON(respuesta, 200, await listas.renombrar(usuario.id, listaId, nombre));
+          }
+          await listas.borrar(usuario.id, listaId);
+          respuesta.writeHead(204, { "Cache-Control": "no-store" });
+          return respuesta.end();
         }
 
         const rutaDisponibilidad = ruta.match(
@@ -917,8 +1014,8 @@ async function exigirUsuario(peticion) {
           error: "Las preferencias no son válidas.", codigo: "PREFERENCIAS_INVALIDAS"
         });
       }
-      if (error instanceof ErrorDatos && error.codigo === "RECIENTES_INVALIDAS") {
-        return responderJSON(respuesta, 400, { error: error.message, codigo: error.codigo });
+      if (error instanceof ErrorDatos && Object.hasOwn(ESTADOS_DATOS, error.codigo)) {
+        return responderJSON(respuesta, ESTADOS_DATOS[error.codigo], { error: error.message, codigo: error.codigo });
       }
       if (error instanceof ErrorRecomendacion) {
         return responderJSON(respuesta, ["DESCRIPCION_INVALIDA", "MOSTRADAS_INVALIDAS"].includes(error.codigo) ? 400 : 502, {

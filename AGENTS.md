@@ -32,7 +32,8 @@ colaboración entre el modelo grande de revisión (ChatGPT) y opencode.
   `f0f4af7`), sin secretos, variables, dependencias ni migraciones nuevas.
 - Listas: el PR #24 está cerrado sin integrar y el PR #27 se cerró sin integrar
   el 9 de diciembre de 2026. No afirmar la integración de listas ni que la
-  migración 007 esté aplicada: no existe 007 en esta rama.
+  migración 007 esté aplicada: no existe 007 en esta rama. Las listas del Sprint 4
+  (S2-05, migración 012) son una implementación nueva.
 - Feedback de la semana 3: el PR #30 (sugerencia aleatoria de película, issue
   #29) quedó pendiente con `CHANGES_REQUESTED` y se corrige e integra en el Sprint
   4. No se presenta como recomendación personalizada.
@@ -55,7 +56,7 @@ colaboración entre el modelo grande de revisión (ChatGPT) y opencode.
 
 `npm.cmd test` no requiere PostgreSQL, TMDB, Gmail ni credenciales.
 `npm.cmd run test:postgres` requiere una base exclusiva con las migraciones
-001 a 006 y 008 a 010 aplicadas según el `package.json` actual (no existe 007 en esta
+001 a 006 y 008 a 012 aplicadas según el `package.json` actual (no existe 007 en esta
 rama; ver `README.md`).
 
 ## Convenciones

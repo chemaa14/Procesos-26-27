@@ -36,7 +36,7 @@ const RUTAS = new Set([
   "/api/password/solicitar", "/api/password/restablecer",
   "/api/auth/google", "/api/auth/google/callback",
   "/api/logout", "/api/sesion", "/api/perfil", "/api/usuarios", "/api/peliculas",
-  "/api/plataformas", "/api/preferencias/plataformas", "/api/recientes", "/api/recomendaciones", "/api/sugerencia", "/api/generos", "/api/peliculas/:id", "/api/peliculas/:id/disponibilidad", "/api/usuarios/:id", "/api/usuarios/:id/activo", "otra"
+  "/api/plataformas", "/api/preferencias/plataformas", "/api/recientes", "/api/recomendaciones", "/api/listas", "/api/listas/:id", "/api/listas/:id/peliculas/:id", "/api/peliculas/:id/valoracion", "/api/sugerencia", "/api/generos", "/api/peliculas/:id", "/api/peliculas/:id/disponibilidad", "/api/usuarios/:id", "/api/usuarios/:id/activo", "otra"
 ]);
 const METODOS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -60,7 +60,7 @@ const CODIGOS = new Set([
   "TMDB_AUTENTICACION", "TMDB_NO_ENCONTRADO", "TMDB_LIMITE", "TMDB_HTTP",
   "TMDB_RED", "TMDB_TIMEOUT", "TMDB_RESPUESTA_INVALIDA", "CONFIGURACION_TMDB_INVALIDA",
   "PREFERENCIAS_INVALIDAS", "PLATAFORMAS_RESPUESTA_INVALIDA", "PLATAFORMA_NO_ADMITIDA",
-  "RECIENTES_INVALIDAS", "DESCRIPCION_INVALIDA", "MOSTRADAS_INVALIDAS", "RECOMENDACION_RESPUESTA_INVALIDA",
+  "RECIENTES_INVALIDAS", "VALORACION_INVALIDA", "LISTA_INVALIDA", "LISTA_NO_ENCONTRADA", "LISTA_DUPLICADA", "LISTA_LIMITE", "LISTA_FIJA", "DESCRIPCION_INVALIDA", "MOSTRADAS_INVALIDAS", "RECOMENDACION_RESPUESTA_INVALIDA",
   "23505", "23514", "28P01", "3D000", "42P01", "42703", "42501",
   "ECONNREFUSED", "ETIMEDOUT", "ENOTFOUND", "EADDRINUSE"
 ]);
@@ -68,6 +68,9 @@ const CODIGOS = new Set([
 export function rutaParaRegistro(pathname) {
   if (RUTAS.has(pathname)) return pathname;
   if (/^\/api\/peliculas\/[^/]+\/disponibilidad$/.test(pathname)) return "/api/peliculas/:id/disponibilidad";
+  if (/^\/api\/peliculas\/[^/]+\/valoracion$/.test(pathname)) return "/api/peliculas/:id/valoracion";
+  if (/^\/api\/listas\/[^/]+$/.test(pathname)) return "/api/listas/:id";
+  if (/^\/api\/listas\/[^/]+\/peliculas\/[^/]+$/.test(pathname)) return "/api/listas/:id/peliculas/:id";
   if (/^\/api\/peliculas\/[^/]+$/.test(pathname)) return "/api/peliculas/:id";
   if (/^\/api\/usuarios\/[^/]+\/activo$/.test(pathname)) return "/api/usuarios/:id/activo";
   if (/^\/api\/usuarios\/[^/]+$/.test(pathname)) return "/api/usuarios/:id";

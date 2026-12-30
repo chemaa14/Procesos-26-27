@@ -16,7 +16,8 @@ El hito 2 se adelanta al hito 1 a petición del alumno.
 | S2-03 Tres últimas películas vistas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
 | S2-04 Tres recomendaciones personalizadas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
 | S4-01-T01 «¿Qué vemos hoy?» | Sí | Sí | [#30](https://github.com/chemaa14/Procesos-26-27/pull/30) | Sí | Sin cambios | Desplegado; validado por el alumno |
-| S4-02 Seguridad | Sí | Sí | Abierta | No | 010 aplicada | No |
+| S4-02 Seguridad | Sí | Sí | [#37](https://github.com/chemaa14/Procesos-26-27/pull/37) | Sí | 010 aplicada | Desplegado: cabeceras y bloqueo al intento 11 comprobados el 30/12 |
+| S2-05 Valoraciones y listas | Sí | Sí | Sí | No | 011 y 012 pendientes | No |
 
 Rama: `sprint4/h2-recomendador`, creada desde `main` (`a49889a`). La navegación por
 secciones (S4-01-T04), prevista en el mismo hito, no está hecha.
@@ -24,6 +25,7 @@ secciones (S4-01-T04), prevista en el mismo hito, no está hecha.
 - [S2-03 — Tres últimas películas vistas](S2-03-peliculas-recientes.md)
 - [S2-04 — Recomendador](S2-04-recomendador.md)
 - [S4-02 — Refuerzo de seguridad](S4-02-seguridad.md)
+- [S2-05 — Valoraciones y listas](S2-05-valoraciones-y-listas.md)
 
 ## Integración de la PR #30 (S4-01-T01)
 
@@ -58,16 +60,16 @@ sesión y la autorización del alumno, en la base `cinematch` de `cinematch-db`.
 
 Registrado el 29 de diciembre de 2026 como Sprint 4 (#S4, del 29/12 al 04/01):
 6 PBI y 44 tareas. Tras integrar la PR #36, las 14 que estaban en Verificando
-pasaron a Hecho.
+pasaron a Hecho. El 30 de diciembre se añadieron tres tareas de listas y vistas: 47 en total.
 
 | PBI | DoneTonic | Tareas | Procedencia | Estado de las tareas |
 |---|---|---|---|---|
 | S2-03 | P23 | T72–T76 | Sprint 2, replanificado | Hecho |
 | S2-04 | P25 | T77–T84 | Sprint 2, replanificado | Hecho |
-| S2-05 | P26 | T85–T89 | Sprint 2, replanificado | Pendiente |
+| S2-05 | P26 | T85–T89, T131–T133 | Sprint 2, replanificado; T131–T133 (listas y vistas) añadidas el 30/12 a petición del alumno | Verificando |
 | S2-06 | P27 | T96–T101 | Sprint 2, replanificado | Pendiente |
 | S4-01 | P37 | T111–T123 | Nuevo | T111–T113 en Hecho; resto pendiente |
-| S4-02 | P38 | T124–T130 | Nuevo | Pendiente |
+| S4-02 | P38 | T124–T130 | Nuevo | T124–T128 en Hecho; T129 y T130 pendientes |
 
 - Las tareas transversales TR-01 a TR-05 son T111 y T120–T123, dentro de P37,
   para no crear un tercer PBI nuevo.
@@ -106,5 +108,7 @@ pasaron a Hecho.
   servidor no arranca si falta la tabla.
 - **Cloud SQL:** `sql/010-limites-peticiones.sql` y sus permisos, aplicados el 30 de
   diciembre, antes de desplegar S4-02. Detalle en [S4-02](S4-02-seguridad.md).
+- **Cloud SQL, pendiente:** `sql/011-valoraciones.sql`, `sql/012-listas.sql` y sus
+  permisos, antes de desplegar S2-05. Detalle en [S2-05](S2-05-valoraciones-y-listas.md).
 - **`.env`, `.env.example`, Secret Manager, OAuth, Cloud Run y permisos de Google
   Cloud:** sin cambios. **Dependencias:** ninguna nueva.

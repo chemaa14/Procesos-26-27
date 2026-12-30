@@ -5,6 +5,8 @@ import { crearServicioDetalle } from "./detalle-pelicula.js";
 import { crearServicioDisponibilidad } from "./disponibilidad-pelicula.js";
 import { crearServicioSugerencia } from "./sugerencia-pelicula.js";
 import { PeliculasRecientesPostgres } from "./peliculas-recientes-postgres.js";
+import { ValoracionesPostgres } from "./valoraciones-postgres.js";
+import { ListasPostgres } from "./listas-postgres.js";
 import { crearServicioRecomendaciones } from "./recomendador.js";
 import { crearCatalogoTMDB } from "./catalogo-tmdb.js";
 import { crearCorreo } from "./correo.js";
@@ -39,6 +41,10 @@ try {
   await pool.query("SELECT usuario_id, token_hash FROM recuperaciones_password LIMIT 0");
   await pool.query("SELECT usuario_id, posicion, pelicula_id FROM peliculas_recientes LIMIT 0");
   await pool.query("SELECT clave_hash, cantidad, caduca_en FROM limites_peticiones LIMIT 0");
+  await pool.query("SELECT usuario_id, pelicula_id, puntuacion FROM valoraciones LIMIT 0");
+  await pool.query("SELECT id, usuario_id, nombre, nombre_clave FROM listas LIMIT 0");
+  await pool.query("SELECT lista_id, pelicula_id, anadida_en FROM listas_peliculas LIMIT 0");
+  await pool.query("SELECT usuario_id, pelicula_id, anadida_en FROM peliculas_vistas LIMIT 0");
   const correo = crearCorreo();
   const confirmaciones = new Confirmaciones({ repositorio: new ConfirmacionesPostgres(pool),
     correo, urlPublica: correo.urlPublica, registrarActividad });
@@ -66,7 +72,8 @@ const preferencias = new PreferenciasPlataformasPostgres(pool);
     ? crearServicioRecomendaciones({ adaptador: adaptadorTmdb, detalle, disponibilidad, preferencias, recientes })
     : null;
   const aplicacion = crearAplicacion({ datos, confirmaciones, recuperaciones, registrarActividad,
-    limites: new LimitesPostgres(pool), duracionMinimaCorreoMs: 3000, google: crearGoogleOAuth(),
+    limites: new LimitesPostgres(pool), duracionMinimaCorreoMs: 3000,
+    valoraciones: new ValoracionesPostgres(pool), listas: new ListasPostgres(pool), google: crearGoogleOAuth(),
     sesiones: new SesionesPostgres(pool), intentosOAuth: new IntentosOAuthPostgres(pool), catalogo, detalle, disponibilidad, plataformas, preferencias, recientes, recomendaciones, sugerencias });
   servidor = aplicacion.servidor;
 
