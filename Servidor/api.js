@@ -1,4 +1,7 @@
 import { ErrorDatos } from "./errores-datos.js";
+import { aplicarCabecerasSeguridad } from "./cabeceras.js";
+import { ErrorLimite, LimitesMemoria, ipCliente } from "./limites.js";
+import { ErrorServidorOcupado } from "./passwords.js";
 import { PreferenciasPlataformas } from "./preferencias-plataformas.js";
 import { ErrorPlataformas, validarSeleccionPlataformas } from "./plataformas-tmdb.js";
 import { ErrorBusquedaPeliculas } from "./busqueda-peliculas.js";
@@ -270,6 +273,19 @@ function leerConsultaSugerencia(url) {
   return consulta;
 }
 
+const MENSAJE_REGISTRO =
+  "Si el correo no tenía cuenta, te hemos enviado un enlace para confirmarla; caduca en 24 horas. Revisa también spam. Si ya tenías cuenta, inicia sesión o recupera tu contraseña. Si no llega nada, solicita otro correo dentro de 60 segundos.";
+
+// Iguala la duración de las respuestas que solo envían correo si la cuenta existe:
+// de otro modo, cronometrarlas revela qué correos están registrados.
+async function conDuracionMinima(minimoMs, operacion) {
+  const [resultado] = await Promise.all([
+    operacion(),
+    new Promise(resolve => setTimeout(resolve, minimoMs))
+  ]);
+  return resultado;
+}
+
 export function crearAplicacion({
   cookieSegura = process.env.NODE_ENV === "production",
   datos = new DatosUsuarios(),
@@ -279,6 +295,9 @@ export function crearAplicacion({
   intentosOAuth = new IntentosOAuth(),
   sesiones = new Sesiones({ duracionMs: DURACION_SESION_SEGUNDOS * 1000 }),
   registrarActividad = crearRegistroActividad(),
+  limites = new LimitesMemoria(),
+  trasProxy = Boolean(process.env.K_SERVICE),
+  duracionMinimaCorreoMs = 0,
 catalogo = null,
   detalle = null,
   disponibilidad = null,
@@ -319,8 +338,10 @@ async function exigirUsuario(peticion) {
     }
   }
 
-  const servidor = createServer(async (peticion, respuesta) => {
-    respuesta.setHeader("X-Content-Type-Options", "nosniff");
+  // Corta a quien envía la petición a cuentagotas para ocupar conexiones.
+  const servidor = createServer({ requestTimeout: 30000, headersTimeout: 15000 }, async (peticion, respuesta) => {
+    aplicarCabecerasSeguridad(respuesta, cookieSegura);
+    const limitarIp = regla => limites.exigir(regla, ipCliente(peticion, trasProxy));
     const inicio = performance.now();
     const actividad = { solicitudId: randomUUID(), metodo: peticion.method, ruta: "otra" };
     let evento = "peticion_http";
@@ -335,6 +356,7 @@ async function exigirUsuario(peticion) {
       if (interrumpida) resultado = "peticion_interrumpida";
       else if (estado >= 500) resultado = "error_interno";
       else if (actividad.ruta === "/api/login" && estado === 401) resultado = "login_rechazado";
+      else if (estado === 429) resultado = "limite_superado";
       else if (estado === 401 || estado === 403) resultado = "acceso_denegado";
       else if (estado >= 400) resultado = "peticion_rechazada";
       try {
@@ -349,7 +371,9 @@ async function exigirUsuario(peticion) {
     respuesta.once("close", () => { if (!respuesta.writableFinished) finalizar(true); });
 
     try {
-      const url = new URL(peticion.url, "http://localhost");
+      // Se concatena en vez de resolver: "//" no debe interpretarse como otro servidor.
+      if (!peticion.url.startsWith("/")) throw new ErrorHTTP(400, "La ruta no es válida.");
+      const url = new URL("http://localhost" + peticion.url);
       const ruta = url.pathname;
       actividad.ruta = rutaParaRegistro(ruta);
       const metodo = peticion.method;
@@ -361,6 +385,7 @@ async function exigirUsuario(peticion) {
         if (peticion.headers.origin && peticion.headers.origin !== google.origen) {
           throw new ErrorHTTP(403, "Petición no permitida.");
         }
+        await limitarIp("googleIp");
         const estado = crearValorOAuth();
         const navegador = crearValorOAuth();
         const intento = { nonce: crearValorOAuth(), verificador: crearValorOAuth() };
@@ -437,11 +462,13 @@ async function exigirUsuario(peticion) {
         if (!confirmaciones) throw new ErrorHTTP(503, "La confirmación por correo no está disponible temporalmente.");
         const cuerpo = await leerJSON(peticion);
         if (ruta === "/api/confirmacion") {
-          await confirmaciones.confirmar(cuerpo.token);
+          await limitarIp("enlaceIp");
+          await confirmaciones.confirmar(cuerpo.token, cuerpo.password);
           evento = "cuenta_confirmada";
           return responderJSON(respuesta, 200, { mensaje: "Cuenta confirmada. Ya puedes iniciar sesión." });
         }
-        await confirmaciones.solicitar(cuerpo.email);
+        await limitarIp("correoIp");
+        await conDuracionMinima(duracionMinimaCorreoMs, () => confirmaciones.solicitar(cuerpo.email));
         return responderJSON(respuesta, 200, {
           mensaje: "Si la cuenta está pendiente y no has superado el límite de envíos, recibirás un correo. Revisa también spam. Espera al menos 60 segundos antes de solicitar otro."
         });
@@ -461,7 +488,8 @@ async function exigirUsuario(peticion) {
 
         if (ruta === "/api/password/solicitar") {
           exigirCamposExactos(cuerpo, ["email"]);
-          await recuperaciones.solicitar(cuerpo.email);
+          await limitarIp("correoIp");
+          await conDuracionMinima(duracionMinimaCorreoMs, () => recuperaciones.solicitar(cuerpo.email));
           evento = "recuperacion_solicitada";
           return responderJSON(respuesta, 202, {
             mensaje: MENSAJE_SOLICITUD_RECUPERACION
@@ -469,6 +497,7 @@ async function exigirUsuario(peticion) {
         }
 
         exigirCamposExactos(cuerpo, ["token", "password"]);
+        await limitarIp("enlaceIp");
         await recuperaciones.restablecer(cuerpo.token, cuerpo.password);
         evento = "password_restablecida";
         return responderJSON(respuesta, 200, {
@@ -481,23 +510,32 @@ async function exigirUsuario(peticion) {
             return metodoNoPermitido(respuesta, "POST");
           }
 
+          comprobarCabeceraCliente(peticion);
+          await limitarIp("registroIp");
           const cuerpo = await leerJSON(peticion);
 
-          const usuario = await logica.registrar({
-            nombre: cuerpo.nombre,
-            email: cuerpo.email,
-            password: cuerpo.password
+          await conDuracionMinima(duracionMinimaCorreoMs, async () => {
+            let usuario;
+            try {
+              usuario = await logica.registrar({
+                nombre: cuerpo.nombre,
+                email: cuerpo.email,
+                password: cuerpo.password
+              });
+            } catch (error) {
+              // La respuesta es la misma: no revela qué correos tienen cuenta.
+              if (error instanceof ErrorUsuarios && error.codigo === "EMAIL_DUPLICADO") return;
+              throw error;
+            }
+            evento = "usuario_registrado";
+            actividad.objetivoId = usuario.id;
+            try {
+              await confirmaciones?.solicitar(usuario.email);
+            } catch {
+              registrarActividad("error_correo", { codigo: "CORREO_NO_ENVIADO" });
+            }
           });
-
-          evento = "usuario_registrado";
-          actividad.objetivoId = usuario.id;
-          let correoEnviado = false;
-          try {
-            correoEnviado = confirmaciones ? await confirmaciones.solicitar(usuario.email) : false;
-          } catch {
-            registrarActividad("error_correo", { codigo: "CORREO_NO_ENVIADO" });
-          }
-          return responderJSON(respuesta, 201, { usuario, correoEnviado });
+          return responderJSON(respuesta, 202, { mensaje: MENSAJE_REGISTRO });
         }
 
 
@@ -510,10 +548,19 @@ async function exigirUsuario(peticion) {
 
           const cuerpo = await leerJSON(peticion);
 
+          // Los límites van antes de calcular el hash, que es la parte costosa.
+          await limitarIp("loginIp");
+          const cuenta = typeof cuerpo.email === "string" ? cuerpo.email.trim().toLowerCase() : "";
+          const cuentaIp = [cuenta, ipCliente(peticion, trasProxy)];
+          await limites.exigir("loginCuentaIp", cuentaIp);
+          await limites.exigir("loginCuenta", cuenta);
+
           const usuario = await logica.autenticar({
             email: cuerpo.email,
             password: cuerpo.password
           });
+          await limites.olvidar("loginCuentaIp", cuentaIp);
+          await limites.olvidar("loginCuenta", cuenta);
 
           // Un nuevo login sustituye la sesión anterior de este navegador.
           await sesiones.eliminar(leerTokenSesion(peticion));
@@ -545,6 +592,7 @@ async function exigirUsuario(peticion) {
           }
           const usuario = await exigirUsuario(peticion);
           actividad.usuarioId = usuario.id;
+          await limites.exigir("catalogoUsuario", usuario.id);
           if (url.search) throw new ErrorDatos("PREFERENCIAS_INVALIDAS", "Las preferencias no son válidas.");
           if (esCatalogo) {
             if (!plataformas) throw new ErrorPlataformas("CATALOGO_NO_CONFIGURADO");
@@ -571,6 +619,9 @@ async function exigirUsuario(peticion) {
 
           const usuario = await exigirUsuario(peticion);
           actividad.usuarioId = usuario.id;
+
+          await limites.exigir("catalogoUsuario", usuario.id);
+          if (ruta === "/api/sugerencia") await limites.exigir("recomendarUsuario", usuario.id);
 
           if (!sugerencias) {
             actividad.codigo = "CATALOGO_NO_CONFIGURADO";
@@ -603,6 +654,7 @@ async function exigirUsuario(peticion) {
           const usuario = await exigirUsuario(peticion);
           actividad.usuarioId = usuario.id;
           if (metodo !== "GET") comprobarCabeceraCliente(peticion);
+          await limites.exigir(esRecientes ? "catalogoUsuario" : "recomendarUsuario", usuario.id);
           if (url.search) throw new ErrorHTTP(400, "Esta ruta no admite parámetros de consulta.");
 
           const servicio = esRecientes ? servicioRecientes : recomendaciones;
@@ -636,6 +688,8 @@ async function exigirUsuario(peticion) {
           const usuario = await exigirUsuario(peticion);
           actividad.usuarioId = usuario.id;
 
+          await limites.exigir("catalogoUsuario", usuario.id);
+
           if (!disponibilidad) {
             actividad.codigo = "CATALOGO_NO_CONFIGURADO";
             return responderJSON(respuesta, 503, {
@@ -662,6 +716,8 @@ async function exigirUsuario(peticion) {
 
           const usuario = await exigirUsuario(peticion);
           actividad.usuarioId = usuario.id;
+
+          await limites.exigir("catalogoUsuario", usuario.id);
 
           if (rutaDetalle) {
             if (!detalle) {
@@ -833,7 +889,8 @@ async function exigirUsuario(peticion) {
       const contenido = await readFile(archivo.ruta);
 
       respuesta.writeHead(200, {
-        "Content-Type": archivo.tipo
+        "Content-Type": archivo.tipo,
+        "Cache-Control": "no-cache"
       });
 
       respuesta.end(contenido);
@@ -841,6 +898,11 @@ async function exigirUsuario(peticion) {
       actividad.codigo = error?.codigo ?? error?.code;
       if (respuesta.destroyed || respuesta.writableEnded) return;
 
+      if (error instanceof ErrorLimite || error instanceof ErrorServidorOcupado) {
+        const esLimite = error instanceof ErrorLimite;
+        respuesta.setHeader("Retry-After", String(esLimite ? error.segundos : 5));
+        return responderJSON(respuesta, esLimite ? 429 : 503, { error: error.message, codigo: error.codigo });
+      }
       if (error instanceof ErrorPlataformas) {
         const estados = { PLATAFORMAS_RESPUESTA_INVALIDA: 502,
           CATALOGO_NO_CONFIGURADO: 503, PLATAFORMA_NO_ADMITIDA: 400 };

@@ -1,7 +1,7 @@
 // Recuperación de contraseña local. El token nunca se guarda en claro.
 import { createHash, randomBytes } from "node:crypto";
-import { normalizarEmail } from "./logica.js";
-import { generarHash as generarHashPassword } from "./passwords.js";
+import { normalizarEmailCuenta } from "./logica.js";
+import { esPasswordComun, generarHash as generarHashPassword } from "./passwords.js";
 
 export const DURACION_RECUPERACION_MS = 30 * 60 * 1000;
 export const VENTANA_CUENTA_MS = 60 * 60 * 1000;
@@ -39,7 +39,7 @@ export class Recuperaciones {
   }
 
   async solicitar(email) {
-    const normalizado = normalizarEmail(email);
+    const normalizado = normalizarEmailCuenta(email);
     const token = randomBytes(32).toString("hex");
     const usuario = await this.repositorio.reservar(
       normalizado,
@@ -82,6 +82,11 @@ export class Recuperaciones {
 
     // Evita calcular scrypt con tokens inventados o ya invalidados.
     if (!await this.repositorio.esValido(hash)) throw invalido();
+
+    if (typeof password === "string" && [...password].length >= 8 && esPasswordComun(password)) {
+      throw new ErrorRecuperacion("PASSWORD_INVALIDA",
+        "Esa contraseña es demasiado fácil de adivinar. Elige otra.");
+    }
 
     let nuevoHash;
 

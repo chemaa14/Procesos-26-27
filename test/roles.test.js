@@ -41,14 +41,15 @@ async function escenario(comprobar) {
 }
 
 test("registro público ignora el rol y el estado enviados por el cliente", async () => {
-  await escenario(async ({ base }) => {
+  await escenario(async ({ base, logica }) => {
     const r = await fetch(`${base}/api/registro`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json", "X-CineMatch": "1" },
       body: JSON.stringify({ nombre: "Nueva", email: "nueva@example.com", password: PASSWORD,
         rol: "administrador", confirmado: true })
     });
-    assert.equal(r.status, 201);
-    const { usuario } = await r.json();
+    assert.equal(r.status, 202);
+    assert.deepEqual(Object.keys(await r.json()), ["mensaje"]);
+    const usuario = (await logica.listar()).find(u => u.email === "nueva@example.com");
     assert.equal(usuario.rol, "usuario");
     assert.equal(usuario.confirmado, false);
     assert.equal("password_hash" in usuario, false);

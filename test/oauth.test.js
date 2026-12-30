@@ -38,13 +38,24 @@ test("Google reutiliza el sub aunque cambie el correo y no duplica altas simult�
   assert.equal(repetido.id, usuarios[0].id);
 });
 
-test("Google no vincula ni confirma una cuenta local del mismo correo", async () => {
+test("Google no se vincula a una cuenta local confirmada del mismo correo", async () => {
   const datos = new DatosUsuarios();
   const logica = new LogicaUsuarios(datos);
-  const local = await logica.alta(perfil);
+  await logica.confirmar((await logica.alta(perfil)).id);
   await assert.rejects(logica.autenticarGoogle(perfil), { codigo: "OAUTH_CUENTA_EXISTENTE" });
-  assert.equal((await logica.obtener(local.id)).confirmado, false);
   assert.equal(await datos.buscarPorGoogleSub(perfil.sub), null);
+});
+
+test("Google adopta una cuenta sin confirmar y anula la contraseña de quien la registró", async () => {
+  const datos = new DatosUsuarios();
+  const logica = new LogicaUsuarios(datos);
+  const password = "clave-de-otra-persona";
+  const local = await logica.registrar({ ...perfil, password });
+  const usuario = await logica.autenticarGoogle(perfil);
+  assert.equal(usuario.id, local.id);
+  assert.equal(usuario.confirmado, true);
+  assert.equal(await datos.buscarHashPassword(local.id), null);
+  await assert.rejects(logica.autenticar({ email: perfil.email, password }), { codigo: "CREDENCIALES_INVALIDAS" });
 });
 
 test("Google rechaza perfiles sin verificar y crea otra cuenta tras una baja", async () => {
@@ -210,7 +221,7 @@ test("OAuth HTTP: cancelación consume el intento y muestra un resultado conocid
 
 test("OAuth HTTP: conflicto local y fallo del proveedor no crean sesión ni filtran detalles", async () => {
   await conServidor(async ({ logica, pedir, iniciar }) => {
-    await logica.alta(perfil);
+    await logica.confirmar((await logica.alta(perfil)).id);
     const { estado, cookie } = await iniciar();
     const res = await pedir(callback(estado), { headers: { Cookie: cookie } });
     assert.equal(res.headers.get("location"), "/?oauth=cuenta_existente");

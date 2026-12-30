@@ -49,6 +49,9 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Buscar dependencias con vulnerabilidades conocidas
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Crear las tablas de pruebas
         run: |
           docker exec -i "${{ job.services.postgres.id }}" \
@@ -75,6 +78,9 @@ jobs:
           docker exec -i "${{ job.services.postgres.id }}" \
             psql -U cinematch -d cinematch_test -v ON_ERROR_STOP=1 \
             < sql/009-peliculas-recientes.sql
+          docker exec -i "${{ job.services.postgres.id }}" \
+            psql -U cinematch -d cinematch_test -v ON_ERROR_STOP=1 \
+            < sql/010-limites-peticiones.sql
 
       - name: Ejecutar las pruebas existentes
         run: npm test

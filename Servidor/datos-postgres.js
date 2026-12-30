@@ -110,6 +110,31 @@ export class DatosUsuariosPostgres {
     }
   }
 
+  // El WHERE repite el estado: otra petición puede haber confirmado la cuenta.
+  async sustituirPendiente(id, nombre, hash) {
+    const { rows } = await this.pool.query(
+      `UPDATE usuarios SET nombre = $2, password_hash = $3
+       WHERE id = $1 AND NOT confirmado AND NOT eliminado RETURNING ${CAMPOS}`,
+      [id, nombre, hash]
+    );
+    return rows[0] ?? null;
+  }
+
+  async adoptarPendienteConGoogle(id, nombre, sub) {
+    try {
+      const { rows } = await this.pool.query(
+        `UPDATE usuarios SET nombre = $2, google_sub = $3, confirmado = TRUE, password_hash = NULL
+         WHERE id = $1 AND NOT confirmado AND NOT eliminado AND google_sub IS NULL
+         RETURNING ${CAMPOS}`,
+        [id, nombre, sub]
+      );
+      return rows[0] ?? null;
+    } catch (error) {
+      if (error.code === "23505") return null;
+      throw error;
+    }
+  }
+
   async buscarHashPassword(id) {
     const resultado = await this.pool.query(
       "SELECT password_hash FROM usuarios WHERE id = $1",

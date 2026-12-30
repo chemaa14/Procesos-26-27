@@ -33,15 +33,16 @@ test('Google puede crear cuenta tras una baja local, sin heredar el administrado
   const nueva = await logica.autenticarGoogle({sub:'google-id',email:vieja.email,nombre:'Nueva',emailVerificado:true});
   assert.notEqual(nueva.id,vieja.id); assert.equal(nueva.rol,'usuario');
   await logica.eliminarConPermisos(nueva.id,nueva.id);
-  const local = await logica.registrar({nombre:'Local',email:nueva.email,password:'12345678'});
+  const local = await logica.registrar({nombre:'Local',email:nueva.email,password:'clave-local'});
   assert.equal(local.confirmado,false);
+  await logica.confirmar(local.id);
   await assert.rejects(logica.autenticarGoogle({sub:'google-id',email:vieja.email,emailVerificado:true}), {codigo:'OAUTH_CUENTA_EXISTENTE'});
 });
 
 test('el registro rechaza siete caracteres y acepta ocho', async () => {
   const logica = new LogicaUsuarios(new DatosUsuarios());
   await assert.rejects(logica.registrar({nombre:'Prueba',email:'p@example.com',password:'1234567'}), {codigo:'PASSWORD_INVALIDA'});
-  assert.ok((await logica.registrar({nombre:'Prueba',email:'p@example.com',password:'12345678'})).id);
+  assert.ok((await logica.registrar({nombre:'Prueba',email:'p@example.com',password:'nueva888'})).id);
 });
 
 test('el enlace anterior no confirma la nueva cuenta con el mismo correo', async () => {
@@ -53,7 +54,7 @@ test('el enlace anterior no confirma la nueva cuenta con el mismo correo', async
   await logica.eliminar(vieja.id);
   const nueva = await logica.alta({nombre:'Nueva',email:vieja.email});
   assert.equal((await repo.reservar(nueva.email,'hash-nuevo')).id,nueva.id);
-  assert.equal(await repo.consumir('hash-viejo'),false);
-  assert.equal(await repo.consumir('hash-nuevo'),true);
+  assert.equal(await repo.consumir('hash-viejo',null),false);
+  assert.equal(await repo.consumir('hash-nuevo',null),true);
   assert.equal((await logica.obtener(vieja.id)).eliminado,true);
 });

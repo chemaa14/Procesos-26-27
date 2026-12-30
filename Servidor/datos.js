@@ -70,6 +70,26 @@ export class DatosUsuarios {
   this.passwords.set(id, hash);
   }
 
+  async sustituirPendiente(id, nombre, hash) {
+    const usuario = this.usuarios.get(id);
+    if (!usuario || usuario.confirmado || usuario.eliminado) return null;
+    const actualizado = { ...usuario, nombre };
+    this.usuarios.set(id, actualizado);
+    this.passwords.set(id, hash);
+    return { ...actualizado };
+  }
+
+  async adoptarPendienteConGoogle(id, nombre, sub) {
+    const usuario = this.usuarios.get(id);
+    if (!usuario || usuario.confirmado || usuario.eliminado) return null;
+    if (this.usuarios.get(this.identidadesGoogle.get(sub))?.eliminado === false) return null;
+    const actualizado = { ...usuario, nombre, confirmado: true };
+    this.usuarios.set(id, actualizado);
+    this.passwords.delete(id);
+    this.identidadesGoogle.set(sub, id);
+    return { ...actualizado };
+  }
+
   async buscarHashPassword(id) {
     return this.passwords.get(id) ?? null;
   }

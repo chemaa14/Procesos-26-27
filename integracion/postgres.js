@@ -184,19 +184,19 @@ test("PostgreSQL confirma una sola vez y controla reenvíos entre conexiones", a
     await pool.query("UPDATE confirmaciones_correo SET enviado_en = NOW() - INTERVAL '61 seconds' WHERE usuario_id = $1", [id]);
     const nuevo = hashConfirmacion(randomUUID());
     assert.ok(await otro.reservar(email, nuevo));
-    assert.equal(await repo.consumir(hashInicial), false);
+    assert.equal(await repo.consumir(hashInicial, null), false);
     await pool.query("UPDATE confirmaciones_correo SET caduca_en = NOW() - INTERVAL '1 second' WHERE usuario_id = $1", [id]);
-    assert.equal(await repo.consumir(nuevo), false);
+    assert.equal(await repo.consumir(nuevo, null), false);
     await pool.query("UPDATE confirmaciones_correo SET caduca_en = NOW() + INTERVAL '1 hour' WHERE usuario_id = $1", [id]);
     await pool.query("UPDATE usuarios SET eliminado = TRUE WHERE id = $1", [id]);
-    assert.equal(await repo.consumir(nuevo), false);
+    assert.equal(await repo.consumir(nuevo, null), false);
     await pool.query("UPDATE usuarios SET eliminado = FALSE WHERE id = $1", [id]);
-    const consumos = await Promise.all([repo.consumir(nuevo), otro.consumir(nuevo)]);
+    const consumos = await Promise.all([repo.consumir(nuevo, null), otro.consumir(nuevo, null)]);
     assert.equal(consumos.filter(Boolean).length, 1);
     const usuario = await datos.buscarPorId(id);
     assert.equal(usuario.confirmado, true);
     assert.equal(usuario.rol, "usuario");
-    assert.equal(await repo.consumir(nuevo), false);
+    assert.equal(await repo.consumir(nuevo, null), false);
     assert.equal(await repo.reservar(email, h1), null);
   } finally {
     await pool.query("DELETE FROM usuarios WHERE id = $1", [id]);

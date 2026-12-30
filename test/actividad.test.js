@@ -98,8 +98,8 @@ test("registro, login, logout y borrado generan eventos sin credenciales ni dato
     const alta = await pedir("/api/registro", { method: "POST", body: {
       nombre: MARCADOR, email: "privado-logs@example.com", password: PASSWORD
     } });
-    assert.equal(alta.estado, 201);
-    const id = alta.cuerpo.usuario.id;
+    assert.equal(alta.estado, 202);
+    const { id } = await datos.buscarPorEmail("privado-logs@example.com");
     await logica.confirmar(id);
     const hash = await datos.buscarHashPassword(id);
     const login = await pedir("/api/login", { method: "POST", body: { email: "privado-logs@example.com", password: PASSWORD } });
@@ -133,7 +133,7 @@ test("rechazos 401/403 y errores de entrada quedan registrados sin URL ni cabece
     assert.equal((await pedir("/api/usuarios", { cookie: login.cookie })).estado, 403);
     assert.equal((await pedir(`/api/usuarios/${MARCADOR}/activo`)).estado, 401);
     assert.equal((await pedir(`/desconocida/${MARCADOR}?password=${MARCADOR}`)).estado, 404);
-    assert.equal((await pedir("/api/registro", { method: "POST", body: { password: "corta" } })).estado, 400);
+    assert.equal((await pedir("/api/registro", { method: "POST", body: { nombre: "Ana", email: "corta@example.com", password: "corta" } })).estado, 400);
     assert.equal(lineas.join("\n").includes(MARCADOR), false);
     assert.equal(registros()[0].evento, "login_rechazado");
     assert.equal(registros()[0].codigo, "CREDENCIALES_INVALIDAS");

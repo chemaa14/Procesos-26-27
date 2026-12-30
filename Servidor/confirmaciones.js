@@ -1,6 +1,7 @@
 // Lógica de confirmación; el repositorio reserva y consume de forma atómica.
 import { randomBytes, createHash } from "node:crypto";
-import { normalizarEmail } from "./logica.js";
+import { normalizarEmailCuenta } from "./logica.js";
+import { verificarPassword } from "./passwords.js";
 export const hashConfirmacion = token => createHash("sha256").update(token).digest("hex");
 export class ErrorConfirmacion extends Error {
   constructor(codigo, mensaje, estado = 400) {
@@ -12,7 +13,7 @@ export class Confirmaciones {
     Object.assign(this, { repositorio, correo, urlPublica, registrarActividad });
   }
   async solicitar(email) {
-    const normalizado = normalizarEmail(email);
+    const normalizado = normalizarEmailCuenta(email);
     const token = randomBytes(32).toString("hex");
     const usuario = await this.repositorio.reservar(normalizado, hashConfirmacion(token));
     if (!usuario) return false;
@@ -30,12 +31,21 @@ export class Confirmaciones {
       return false;
     }
   }
-  async confirmar(token) {
-    if (typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token) ||
-        !await this.repositorio.consumir(hashConfirmacion(token))) {
-      throw new ErrorConfirmacion("CONFIRMACION_INVALIDA",
-        "El enlace no es válido, ha caducado o ya se utilizó. Si tu cuenta sigue pendiente, solicita otro correo.");
+  // El enlace demuestra que el correo es suyo; la contraseña, que fue quien se
+  // registró. Sin ella, un tercero podría registrar un correo ajeno y esperar a
+  // que su dueño pulsara el enlace.
+  async confirmar(token, password) {
+    const invalido = () => new ErrorConfirmacion("CONFIRMACION_INVALIDA",
+      "El enlace no es válido, ha caducado o ya se utilizó. Si tu cuenta sigue pendiente, solicita otro correo.");
+    if (typeof token !== "string" || !/^[a-f0-9]{64}$/.test(token)) throw invalido();
+    const hash = hashConfirmacion(token);
+    const pendiente = await this.repositorio.buscarPendiente(hash);
+    if (!pendiente) throw invalido();
+    if (!pendiente.passwordHash || !await verificarPassword(password, pendiente.passwordHash)) {
+      throw new ErrorConfirmacion("CONFIRMACION_PASSWORD",
+        "La contraseña no coincide con la del registro. Si no la recuerdas o no fuiste tú, vuelve a registrarte con este correo.");
     }
+    if (!await this.repositorio.consumir(hash, pendiente.passwordHash)) throw invalido();
   }
 }
 // Adaptador de pruebas: comparte el mapa de DatosUsuarios. Sin await entre cambios.
@@ -57,11 +67,21 @@ export class ConfirmacionesMemoria {
     this.envios.push(ahora);
     return { ...usuario };
   }
-  async consumir(hash) {
+  async buscarPendiente(hash) {
     for (const [id, registro] of this.tokens) {
       if (registro.hash !== hash) continue;
       const usuario = this.datos.usuarios.get(id);
-      if (registro.caduca <= this.reloj() || !usuario || usuario.confirmado || usuario.eliminado) return false;
+      if (registro.caduca <= this.reloj() || !usuario || usuario.confirmado || usuario.eliminado) return null;
+      return { passwordHash: this.datos.passwords.get(id) ?? null };
+    }
+    return null;
+  }
+  async consumir(hash, passwordHash) {
+    for (const [id, registro] of this.tokens) {
+      if (registro.hash !== hash) continue;
+      const usuario = this.datos.usuarios.get(id);
+      if (registro.caduca <= this.reloj() || !usuario || usuario.confirmado || usuario.eliminado ||
+          (this.datos.passwords.get(id) ?? null) !== passwordHash) return false;
       this.tokens.delete(id);
       this.datos.usuarios.set(id, { ...usuario, confirmado: true });
       return true;

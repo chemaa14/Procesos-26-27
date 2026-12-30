@@ -19,6 +19,7 @@ const MENSAJES = Object.freeze({
   usuarios_listados: "Listado de usuarios consultado.",
   estado_consultado: "Estado de usuario consultado.",
   acceso_denegado: "Acceso denegado.",
+  limite_superado: "Petición frenada por exceso de intentos.",
   peticion_rechazada: "Petición rechazada.",
   error_interno: "Error interno al procesar una petición.",
   servidor_iniciado: "CineMatch con PostgreSQL iniciado.",
@@ -48,6 +49,7 @@ const DIAGNOSTICOS_OAUTH = new Set([
 const CODIGOS = new Set([
   "NOMBRE_INVALIDO", "EMAIL_INVALIDO", "PASSWORD_INVALIDA", "EMAIL_DUPLICADO",
   "USUARIO_NO_ENCONTRADO", "USUARIO_ELIMINADO", "CREDENCIALES_INVALIDAS",
+  "DEMASIADAS_PETICIONES", "SERVIDOR_OCUPADO", "CONFIRMACION_PASSWORD", "22021",
   "CONFIRMACION_INVALIDA", "RECUPERACION_INVALIDA", "CONFIGURACION_CORREO_INVALIDA", "CORREO_NO_ENVIADO",
   "EAUTH", "ECONNECTION", "ESOCKET", "EENVELOPE",
   "OAUTH_INVALIDO", "OAUTH_CUENTA_EXISTENTE",
@@ -80,7 +82,7 @@ export function crearRegistroActividad({ escribir = linea => console.log(linea),
       const estado = Number.isInteger(campos.estado) && campos.estado >= 100 && campos.estado <= 599
         ? campos.estado : undefined;
       const severity = evento.startsWith("error_") || estado >= 500 ? "ERROR"
-        : estado >= 400 || ["oauth_rechazado", "login_rechazado", "acceso_denegado", "peticion_interrumpida"].includes(evento)
+        : estado >= 400 || ["oauth_rechazado", "login_rechazado", "acceso_denegado", "limite_superado", "peticion_interrumpida"].includes(evento)
           ? "WARNING" : "INFO";
       const registro = { time: reloj().toISOString(), severity, evento, message: MENSAJES[evento] };
       if (estado !== undefined) registro.estado = estado;

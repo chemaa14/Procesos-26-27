@@ -36,8 +36,15 @@
     <section id="panel-confirmacion" class="tarjeta tarjeta-confirmacion" hidden aria-labelledby="titulo-confirmacion">
       <p class="etiqueta">Cuenta</p>
       <h2 id="titulo-confirmacion">Confirmar cuenta</h2>
-      <p>Pulsa el botón para confirmar la cuenta asociada al enlace que recibiste por correo.</p>
-      <button id="confirmar-correo" class="boton boton-primario" type="button">Confirmar cuenta</button>
+      <form id="form-confirmacion">
+        <p>Escribe la contraseña con la que te registraste para confirmar que la cuenta es tuya.</p>
+        <div class="campo">
+          <label for="confirmacion-password">Contraseña</label>
+          <input id="confirmacion-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="boton-revelar" data-password="confirmacion-password" aria-controls="confirmacion-password" aria-pressed="false" aria-label="Mostrar contraseña"><span data-texto>Mostrar contraseña</span></button>
+        </div>
+        <button id="confirmar-correo" class="boton boton-primario" type="submit">Confirmar cuenta</button>
+      </form>
       <p id="resultado-confirmacion" class="mensaje-local" role="status" aria-live="polite"></p>
     </section>
 

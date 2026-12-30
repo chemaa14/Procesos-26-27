@@ -33,7 +33,11 @@ test("Confirmación permite el login, conserva el rol y consume el enlace una ve
   const token = p.token();
   assert.equal(p.repositorio.tokens.get(usuario.id).hash, hashConfirmacion(token));
   assert.equal(JSON.stringify([...p.repositorio.tokens]).includes(token), false);
-  const resultados = await Promise.allSettled([p.servicio.confirmar(token), p.servicio.confirmar(token)]);
+  await assert.rejects(p.servicio.confirmar(token), { codigo: "CONFIRMACION_PASSWORD" });
+  await assert.rejects(p.servicio.confirmar(token, "Otra contraseña distinta"), { codigo: "CONFIRMACION_PASSWORD" });
+  assert.equal((await p.datos.buscarPorId(usuario.id)).confirmado, false);
+  const { password } = credenciales;
+  const resultados = await Promise.allSettled([p.servicio.confirmar(token, password), p.servicio.confirmar(token, password)]);
   assert.equal(resultados.filter(r => r.status === "fulfilled").length, 1);
   const activo = await p.logica.autenticar(credenciales);
   assert.equal(activo.id, usuario.id);
@@ -57,7 +61,8 @@ test("Caducidad, token manipulado y cuenta eliminada no activan la cuenta", asyn
 
 test("Reenvío invalida el anterior y aplica 60 segundos y cinco envíos por hora", async () => {
   const p = preparar();
-  await p.logica.alta({ nombre: "Prueba", email: "prueba@example.com" });
+  const password = "Una contraseña de prueba segura";
+  await p.logica.registrar({ nombre: "Prueba", email: "prueba@example.com", password });
   await p.servicio.solicitar("prueba@example.com");
   const antiguo = p.token();
   assert.equal(await p.servicio.solicitar("prueba@example.com"), false);
@@ -70,7 +75,7 @@ test("Reenvío invalida el anterior y aplica 60 segundos y cinco envíos por hor
   await assert.rejects(p.servicio.confirmar(antiguo), { codigo: "CONFIRMACION_INVALIDA" });
   p.avanzar(3600000);
   assert.equal(await p.servicio.solicitar("prueba@example.com"), true);
-  await p.servicio.confirmar(p.token());
+  await p.servicio.confirmar(p.token(), password);
 });
 
 test("Desconocidas, confirmadas y eliminadas no reciben mensajes", async () => {
@@ -139,23 +144,25 @@ test("HTTP: registro y reenvío no exponen tokens; confirmar exige POST y protec
     method: "POST", headers: { "Content-Type": "application/json", ...(proteccion ? { "X-CineMatch": "1" } : {}) },
     body: JSON.stringify(cuerpo)
   });
-  const alta = await post("/api/registro", { nombre: "Prueba", email: "prueba@example.com", password: "Una contraseña segura de prueba" });
-  assert.equal(alta.status, 201);
+  const password = "Una contraseña segura de prueba", email = "prueba@example.com";
+  assert.equal((await post("/api/registro", { nombre: "Prueba", email, password }, false)).status, 403);
+  const alta = await post("/api/registro", { nombre: "Prueba", email, password });
+  assert.equal(alta.status, 202);
   const cuerpo = await alta.json();
-  assert.equal(cuerpo.correoEnviado, true);
-  assert.equal(cuerpo.usuario.confirmado, false);
+  const { id } = await p.datos.buscarPorEmail(email);
   assert.equal(JSON.stringify(cuerpo).includes(p.token()), false);
   const token = p.token();
   const desconocida = await (await post("/api/confirmacion/reenviar", { email: "ausente@example.com" })).json();
-  const limitada = await (await post("/api/confirmacion/reenviar", { email: cuerpo.usuario.email })).json();
+  const limitada = await (await post("/api/confirmacion/reenviar", { email })).json();
   assert.deepEqual(desconocida, limitada);
   assert.equal((await fetch(base + "/api/confirmacion")).status, 405);
   assert.equal((await post("/api/confirmacion", { token }, false)).status, 403);
   assert.equal((await post("/api/confirmacion", { token: "mal" })).status, 400);
-  assert.equal((await p.datos.buscarPorId(cuerpo.usuario.id)).confirmado, false);
-  assert.equal((await post("/api/confirmacion", { token })).status, 200);
   assert.equal((await post("/api/confirmacion", { token })).status, 400);
+  assert.equal((await p.datos.buscarPorId(id)).confirmado, false);
+  assert.equal((await post("/api/confirmacion", { token, password })).status, 200);
+  assert.equal((await post("/api/confirmacion", { token, password })).status, 400);
   p.avanzar(60000);
-  const activa = await (await post("/api/confirmacion/reenviar", { email: cuerpo.usuario.email })).json();
+  const activa = await (await post("/api/confirmacion/reenviar", { email })).json();
   assert.deepEqual(activa, desconocida);
 });

@@ -165,7 +165,7 @@ NODE_ENV=development
 ```
 
 Mantener la contraseña existente si la base ya está creada. Después, iniciar
-PostgreSQL y aplicar las migraciones reales 001–006, 008 y 009 en orden. No existe
+PostgreSQL y aplicar las migraciones reales 001–006 y 008–010 en orden. No existe
 007 en esta rama:
 
 ```powershell
@@ -178,6 +178,7 @@ Get-Content -Raw -Encoding UTF8 .\sql\005-correos-disponibles.sql | docker compo
 Get-Content -Raw -Encoding UTF8 .\sql\006-preferencias-plataformas.sql | docker compose exec -T db psql -U cinematch -d cinematch -v ON_ERROR_STOP=1
 Get-Content -Raw -Encoding UTF8 .\sql\008-recuperacion-password.sql | docker compose exec -T db psql -U cinematch -d cinematch -v ON_ERROR_STOP=1
 Get-Content -Raw -Encoding UTF8 .\sql\009-peliculas-recientes.sql | docker compose exec -T db psql -U cinematch -d cinematch -v ON_ERROR_STOP=1
+Get-Content -Raw -Encoding UTF8 .\sql\010-limites-peticiones.sql | docker compose exec -T db psql -U cinematch -d cinematch -v ON_ERROR_STOP=1
 npm.cmd run start:postgres
 ```
 
@@ -202,13 +203,15 @@ borrar el volumen local para actualizar el esquema.
 | `006-preferencias-plataformas.sql` | Tabla `preferencias_plataformas` por cuenta, región `ES` y proveedor. |
 | `008-recuperacion-password.sql` | Tabla `recuperaciones_password` para recuperación local de contraseña. |
 | `009-peliculas-recientes.sql` | Tabla `peliculas_recientes`: tres últimas películas vistas por cuenta. |
+| `010-limites-peticiones.sql` | Tabla `limites_peticiones`: contadores contra abuso, sin correos ni IP en claro. |
 
 No existe la migración 007 en esta rama. Antes de desplegar código que use
 preferencias o recuperación hay que aplicar la 006 y la 008 en local y en Cloud
 SQL. En Cloud SQL, la 008 se aplicó antes del despliegue de la recuperación y el
 responsable del proyecto confirmó su funcionamiento. La 009 se aplicó en
 Cloud SQL, con sus permisos, el 29 de diciembre de 2026, antes de desplegar el
-recomendador: el servidor no arranca si falta la tabla.
+recomendador: el servidor no arranca si falta la tabla. La 010 se
+aplicó en Cloud SQL, con sus permisos, el 30 de diciembre de 2026.
 
 ## Variables de entorno
 
@@ -336,8 +339,8 @@ antiguas. El detalle se cierra con Escape o con **Volver a resultados**.
 | Método y ruta | Acceso |
 |---|---|
 | GET `/api/health` | Público |
-| POST `/api/registro` | Público; crea una cuenta pendiente |
-| POST `/api/confirmacion` | Público; confirma con un token válido de un solo uso |
+| POST `/api/registro` | Público; crea una cuenta pendiente. Responde igual si el correo ya tenía cuenta |
+| POST `/api/confirmacion` | Público; confirma con un token de un solo uso y la contraseña del registro |
 | POST `/api/confirmacion/reenviar` | Público; solicita otro enlace con límites |
 | POST `/api/auth/google` | Público; prepara el acceso externo |
 | GET `/api/auth/google/callback` | Retorno de Google; valida intento e identidad |
@@ -433,9 +436,9 @@ npm.cmd run test:postgres
 - `npm.cmd test` ejecuta `node --test` sobre las pruebas unitarias, HTTP y de
   integración en memoria. No requiere PostgreSQL, TMDB, Gmail ni credenciales.
 - `npm.cmd run test:postgres` carga `.env` si existe y comprueba persistencia con
-  PostgreSQL real. Requiere una base exclusiva con las migraciones 001–006, 008
-  y 009 aplicadas; no existe 007 en esta rama.
-- GitHub Actions prepara PostgreSQL 17, aplica las migraciones 001–006, 008 y 009 y
+  PostgreSQL real. Requiere una base exclusiva con las migraciones 001–006
+  y 008–010 aplicadas; no existe 007 en esta rama.
+- GitHub Actions prepara PostgreSQL 17, aplica las migraciones 001–006 y 008–010 y
   ejecuta ambos comandos en cada PR hacia `main` y en cada cambio de `main`.
 
 La cobertura automatizada incluye registro, sesiones, roles, OAuth, confirmación,
@@ -513,7 +516,7 @@ Configuración del entorno:
 
 La cuenta de servicio de Cloud Run necesita Cloud SQL Client y acceso de lectura
 a los secretos que utiliza. Las migraciones se aplican con el propietario en la
-base `cinematch`, en orden 001–006, 008 y 009, antes del despliegue que las necesita.
+base `cinematch`, en orden 001–006 y 008–010, antes del despliegue que las necesita.
 No existe 007 en esta rama. El responsable del proyecto confirmó la aplicación de
 la 008 en Cloud SQL y el funcionamiento de la recuperación en Cloud. El usuario de
 ejecución `cinematch_app` no necesita permisos DDL.
@@ -567,14 +570,22 @@ ON TABLE public.peliculas_recientes
 TO cinematch_app;
 ```
 
+La tabla `limites_peticiones` (migración 010) necesita también `UPDATE`:
+
+```sql
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON TABLE public.limites_peticiones
+TO cinematch_app;
+```
+
 `preferencias_plataformas` no usa secuencia propia. Tras el cambio de permisos,
 repetir la consulta de preferencias y el guardado con una cuenta normal. Si el
 error continúa, comprobar que se ha concedido sobre `public.preferencias_plataformas`
 en la base correcta y que el rol de ejecución es realmente `cinematch_app`.
 
 El arranque comprueba las tablas de usuarios, sesiones, intentos OAuth,
-confirmaciones, límites de correo, preferencias, recuperación y películas
-recientes, y valida la configuración SMTP
+confirmaciones, límites de correo, preferencias, recuperación, películas
+recientes y límites de peticiones, y valida la configuración SMTP
 antes de escuchar. Tras el despliegue, buscar `servidor_iniciado` con
 `puerto: 8080` y comprobar login, permisos, catálogo y disponibilidad.
 
