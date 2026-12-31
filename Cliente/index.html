@@ -11,7 +11,7 @@
 </head>
 
 <body>
-  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+  <a id="salto-contenido" class="salto-contenido" href="#contenido">Saltar al contenido</a>
 
   <header class="cabecera">
     <div class="cabecera-interior">
@@ -21,9 +21,19 @@
       </div>
       <p class="lema">Tu próxima película empieza aquí.</p>
     </div>
+    <nav id="navegacion" class="navegacion" aria-label="Apartados" hidden>
+      <ul>
+        <li><a href="#/buscar">Buscar</a></li>
+        <li><a href="#/para-ti">Para ti</a></li>
+        <li><a href="#/listas">Mis listas</a></li>
+        <li><a href="#/plataformas">Plataformas</a></li>
+        <li><a href="#/cuenta">Mi cuenta</a></li>
+        <li id="enlace-admin" hidden><a href="#/admin">Usuarios</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main id="contenido" class="contenido">
+  <main id="contenido" class="contenido" tabindex="-1">
     <div class="barra-estado" aria-label="Estado de la aplicación">
       <p id="estado" class="estado-linea" role="status">Comprobando conexión...</p>
       <p id="estado-sesion" class="estado-linea" role="status">Comprobando sesión...</p>
@@ -237,186 +247,264 @@
       </section>
     </div>
 
-    <section id="panel-usuario" class="tarjeta panel-usuario" aria-labelledby="bienvenida" hidden>
-      <div class="panel-usuario-cabecera">
-        <div>
-          <p class="etiqueta">Tu cuenta</p>
-          <h2 id="bienvenida" tabindex="-1"></h2>
+    <div data-seccion="buscar" hidden>
+      <section id="panel-catalogo" class="panel-catalogo" aria-labelledby="titulo-catalogo" hidden>
+        <div class="cabecera-seccion">
+          <div>
+            <p class="etiqueta">Catálogo</p>
+            <h2 id="titulo-catalogo" tabindex="-1">Buscar películas</h2>
+          </div>
+          <p class="nota-seccion">Busca por título y afina el año si lo recuerdas.</p>
         </div>
-        <button id="cerrar-sesion" class="boton boton-secundario" type="button">Cerrar sesión</button>
-      </div>
-      <p id="correo-usuario" class="dato-usuario"></p>
-      <p id="rol-usuario" class="dato-usuario"></p>
-      <button id="eliminar-cuenta" class="boton boton-peligro" type="button">Eliminar mi cuenta</button>
-    </section>
 
-    <section id="panel-recomendaciones" class="tarjeta" aria-labelledby="titulo-recomendaciones" hidden>
-      <p class="etiqueta">Para ti</p>
-      <h2 id="titulo-recomendaciones">¿Qué te apetece ver?</h2>
-      <p>Combinamos lo que describes con tus tres últimas películas y las plataformas que has guardado.</p>
+        <form id="form-busqueda" class="buscador" novalidate>
+          <div class="campos-busqueda">
+            <div class="campo">
+              <label for="busqueda-titulo">Título</label>
+              <input
+                id="busqueda-titulo"
+                name="titulo"
+                type="search"
+                maxlength="200"
+                autocomplete="off"
+                aria-describedby="ayuda-busqueda"
+                required
+              >
+            </div>
 
-      <h3 id="titulo-recientes">Mis tres últimas películas vistas</h3>
-      <ol id="lista-recientes" class="recientes" aria-labelledby="titulo-recientes"></ol>
-      <p id="mensaje-recientes" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>
-      <div class="acciones-plataformas">
-        <button id="guardar-recientes" class="boton boton-primario" type="button">Guardar mis últimas películas</button>
-        <button id="deshacer-recientes" class="boton boton-secundario" type="button">Deshacer cambios</button>
-        <button id="reintentar-recientes" class="boton boton-secundario" type="button" hidden>Reintentar</button>
-      </div>
+            <div class="campo">
+              <label for="busqueda-anio">Año (opcional)</label>
+              <input
+                id="busqueda-anio"
+                name="anio"
+                inputmode="numeric"
+                pattern="[0-9]{4}"
+                maxlength="4"
+                autocomplete="off"
+                aria-describedby="ayuda-busqueda"
+              >
+            </div>
 
-      <form id="form-recomendaciones" class="form-recomendaciones" novalidate>
-        <div class="campo">
-          <label for="descripcion-recomendacion">Describe lo que buscas</label>
-          <textarea id="descripcion-recomendacion" name="descripcion" rows="3" maxlength="300" required
-            aria-describedby="ayuda-recomendacion"></textarea>
-        </div>
-        <p id="ayuda-recomendacion" class="ayuda">
-          Menciona géneros, un director, un país, una época o una duración. Ejemplo: «pelis de Almodóvar», «drama español», «comedia romántica de los años 90» o «suspense sin terror, menos de 2 horas».
-        </p>
-        <button id="pedir-recomendaciones" class="boton boton-primario" type="submit">Recomiéndame películas</button>
-      </form>
-      <p id="entendido-recomendaciones" class="ayuda"></p>
-      <p id="mensaje-recomendaciones" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>
-      <ul id="lista-recomendaciones" class="recomendaciones" aria-label="Películas recomendadas"></ul>
-    </section>
-
-    <section id="panel-listas" class="tarjeta" aria-labelledby="titulo-listas" hidden>
-      <p class="etiqueta">Tu colección</p>
-      <h2 id="titulo-listas">Mis listas</h2>
-      <p>En «Películas vistas» se guardan las que marques con «La he visto», puntúes o reseñes. Crea otras listas para agrupar películas como quieras. Solo tú puedes verlas.</p>
-
-      <form id="form-lista" class="form-lista" novalidate>
-        <div class="campo">
-          <label for="nombre-lista">Nombre de la lista</label>
-          <input id="nombre-lista" name="nombre" type="text" maxlength="60" autocomplete="off" required>
-        </div>
-        <button id="crear-lista" class="boton boton-primario" type="submit">Crear lista</button>
-      </form>
-      <p id="mensaje-listas" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>
-      <button id="reintentar-listas" class="boton boton-secundario" type="button" hidden>Reintentar</button>
-      <ul id="mis-listas" class="mis-listas" aria-labelledby="titulo-listas"></ul>
-
-      <div id="lista-abierta" class="lista-abierta" role="region" aria-labelledby="titulo-lista-abierta" hidden>
-        <h3 id="titulo-lista-abierta" tabindex="-1"></h3>
-        <p id="mensaje-lista-abierta" class="mensaje-local" role="status" aria-live="polite"></p>
-        <ul id="peliculas-lista" class="tarjetas-peliculas" aria-labelledby="titulo-lista-abierta"></ul>
-        <nav id="paginacion-lista" class="paginacion-lista" aria-label="Páginas de la lista" hidden>
-          <button id="lista-anterior" class="boton boton-secundario" type="button">Anterior</button>
-          <span id="pagina-lista" aria-live="polite"></span>
-          <button id="lista-siguiente" class="boton boton-secundario" type="button">Siguiente</button>
-        </nav>
-        <button id="cerrar-lista" class="boton boton-secundario" type="button">Cerrar lista</button>
-      </div>
-    </section>
-
-    <section id="panel-catalogo" class="panel-catalogo" aria-labelledby="titulo-catalogo" hidden>
-      <div class="cabecera-seccion">
-        <div>
-          <p class="etiqueta">Catálogo</p>
-          <h2 id="titulo-catalogo">Buscar películas</h2>
-        </div>
-        <p class="nota-seccion">Busca por título y afina el año si lo recuerdas.</p>
-      </div>
-
-      <form id="form-busqueda" class="buscador" novalidate>
-        <div class="campos-busqueda">
-          <div class="campo">
-            <label for="busqueda-titulo">Título</label>
-            <input
-              id="busqueda-titulo"
-              name="titulo"
-              type="search"
-              maxlength="200"
-              autocomplete="off"
-              aria-describedby="ayuda-busqueda"
-              required
-            >
+            <div class="campo campo-boton">
+              <button id="boton-buscar" class="boton boton-primario" type="submit">Buscar</button>
+            </div>
           </div>
 
-          <div class="campo">
-            <label for="busqueda-anio">Año (opcional)</label>
-            <input
-              id="busqueda-anio"
-              name="anio"
-              inputmode="numeric"
-              pattern="[0-9]{4}"
-              maxlength="4"
-              autocomplete="off"
-              aria-describedby="ayuda-busqueda"
-            >
+          <p id="ayuda-busqueda" class="ayuda">
+            Escribe un título. El año es opcional y debe tener cuatro dígitos.
+          </p>
+        </form>
+
+        <form id="form-sugerencia" class="buscador sugerencia" aria-labelledby="titulo-sugerencia" novalidate>
+          <div class="sugerencia-cabecera">
+            <h3 id="titulo-sugerencia">¿No sabes qué ver?</h3>
+            <p class="nota-seccion">
+              Te proponemos una película al azar incluida en tus plataformas. Los filtros son opcionales.
+            </p>
           </div>
 
-          <div class="campo campo-boton">
-            <button id="boton-buscar" class="boton boton-primario" type="submit">Buscar</button>
+          <div class="campos-sugerencia">
+            <div class="campo">
+              <label for="sugerencia-genero">Género</label>
+              <select id="sugerencia-genero" name="genero">
+                <option value="">Cualquier género</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="sugerencia-duracion">Duración máxima</label>
+              <select id="sugerencia-duracion" name="duracionMaxima">
+                <option value="">Cualquier duración</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="sugerencia-valoracion">Valoración mínima</label>
+              <select id="sugerencia-valoracion" name="valoracionMinima">
+                <option value="">Cualquier valoración</option>
+              </select>
+            </div>
           </div>
-        </div>
 
-        <p id="ayuda-busqueda" class="ayuda">
-          Escribe un título. El año es opcional y debe tener cuatro dígitos.
-        </p>
-      </form>
+          <div class="acciones-sugerencia">
+            <button id="boton-sugerencia" class="boton boton-primario" type="submit">¿Qué vemos hoy?</button>
+            <button id="otra-sugerencia" class="boton boton-secundario" type="button" hidden>Otra sugerencia</button>
+          </div>
+          <p id="estado-sugerencia" class="estado-sugerencia" role="status" aria-live="polite"></p>
+        </form>
 
-      <form id="form-sugerencia" class="buscador sugerencia" aria-labelledby="titulo-sugerencia" novalidate>
-        <div class="sugerencia-cabecera">
-          <h3 id="titulo-sugerencia">¿No sabes qué ver?</h3>
-          <p class="nota-seccion">
-            Te proponemos una película al azar incluida en tus plataformas. Los filtros son opcionales.
+        <p id="estado-catalogo" class="estado-seccion" role="status" aria-live="polite" tabindex="-1"></p>
+        <p id="error-catalogo" class="error" role="alert" tabindex="-1" hidden></p>
+        <button id="reintentar-catalogo" class="boton boton-secundario" type="button" hidden>
+          Reintentar búsqueda
+        </button>
+
+        <div id="resultados" hidden>
+          <div class="resultados-cabecera">
+            <p id="resumen-resultados" tabindex="-1"></p>
+          </div>
+          <ul
+            id="lista-peliculas"
+            class="tarjetas-peliculas"
+            aria-label="Películas encontradas"
+          ></ul>
+
+          <nav id="paginacion" aria-label="Paginación de resultados" hidden>
+            <button id="pagina-anterior" class="boton boton-secundario" type="button">Anterior</button>
+            <span id="pagina-actual" aria-live="polite"></span>
+            <button id="pagina-siguiente" class="boton boton-secundario" type="button">Siguiente</button>
+          </nav>
+          <p id="aviso-recientes" class="aviso-recientes" tabindex="-1" hidden>
+            <span id="texto-aviso-recientes" role="status" aria-live="polite"></span>
+            <a href="#/para-ti">Ver mis 3 últimas</a>
           </p>
         </div>
+      </section>
+    </div>
 
-        <div class="campos-sugerencia">
-          <div class="campo">
-            <label for="sugerencia-genero">Género</label>
-            <select id="sugerencia-genero" name="genero">
-              <option value="">Cualquier género</option>
-            </select>
-          </div>
+    <div data-seccion="para-ti" hidden>
+      <section id="panel-recomendaciones" class="tarjeta" aria-labelledby="titulo-recomendaciones" hidden>
+        <p class="etiqueta">Para ti</p>
+        <h2 id="titulo-recomendaciones" tabindex="-1">¿Qué te apetece ver?</h2>
+        <p>Combinamos lo que describes con tus tres últimas películas y las <a href="#/plataformas">plataformas que has guardado</a>.</p>
 
-          <div class="campo">
-            <label for="sugerencia-duracion">Duración máxima</label>
-            <select id="sugerencia-duracion" name="duracionMaxima">
-              <option value="">Cualquier duración</option>
-            </select>
+        <h3 id="titulo-recientes">Mis tres últimas películas vistas</h3>
+        <ol id="lista-recientes" class="recientes" aria-labelledby="titulo-recientes"></ol>
+        <div id="buscador-hueco" class="buscador-hueco" role="group" aria-labelledby="titulo-buscador-hueco" hidden>
+          <div class="buscador-hueco-cabecera">
+            <h4 id="titulo-buscador-hueco">Buscar película</h4>
+            <button id="cerrar-hueco" class="boton boton-secundario" type="button">Cerrar buscador</button>
           </div>
-
-          <div class="campo">
-            <label for="sugerencia-valoracion">Valoración mínima</label>
-            <select id="sugerencia-valoracion" name="valoracionMinima">
-              <option value="">Cualquier valoración</option>
-            </select>
-          </div>
+          <form id="form-hueco" class="form-hueco" role="search" novalidate>
+            <label for="titulo-hueco">Título de la película</label>
+            <input id="titulo-hueco" type="search" maxlength="200" autocomplete="off">
+            <button id="buscar-hueco" class="boton boton-primario" type="submit">Buscar</button>
+          </form>
+          <p id="mensaje-hueco" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>
+          <ul id="resultados-hueco" class="resultados-hueco" aria-label="Películas encontradas"></ul>
+          <button id="mas-hueco" class="boton boton-secundario" type="button" hidden>Ver más resultados</button>
+        </div>
+        <p id="mensaje-recientes" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>
+        <div class="acciones-plataformas">
+          <button id="guardar-recientes" class="boton boton-primario" type="button">Guardar mis últimas películas</button>
+          <button id="deshacer-recientes" class="boton boton-secundario" type="button">Deshacer cambios</button>
+          <button id="reintentar-recientes" class="boton boton-secundario" type="button" hidden>Reintentar</button>
         </div>
 
-        <div class="acciones-sugerencia">
-          <button id="boton-sugerencia" class="boton boton-primario" type="submit">¿Qué vemos hoy?</button>
-          <button id="otra-sugerencia" class="boton boton-secundario" type="button" hidden>Otra sugerencia</button>
+        <form id="form-recomendaciones" class="form-recomendaciones" novalidate>
+          <div class="campo">
+            <label for="descripcion-recomendacion">Describe lo que buscas</label>
+            <textarea id="descripcion-recomendacion" name="descripcion" rows="3" maxlength="300" required
+              aria-describedby="ayuda-recomendacion"></textarea>
+          </div>
+          <p id="ayuda-recomendacion" class="ayuda">
+            Menciona géneros, un director, un país, una época o una duración. Ejemplo: «pelis de Almodóvar», «drama español», «comedia romántica de los años 90» o «suspense sin terror, menos de 2 horas».
+          </p>
+          <button id="pedir-recomendaciones" class="boton boton-primario" type="submit">Recomiéndame películas</button>
+        </form>
+        <p id="entendido-recomendaciones" class="ayuda"></p>
+        <p id="mensaje-recomendaciones" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>
+        <ul id="lista-recomendaciones" class="recomendaciones" aria-label="Películas recomendadas"></ul>
+      </section>
+    </div>
+
+    <div data-seccion="listas" hidden>
+      <section id="panel-listas" class="tarjeta" aria-labelledby="titulo-listas" hidden>
+        <p class="etiqueta">Tu colección</p>
+        <h2 id="titulo-listas" tabindex="-1">Mis listas</h2>
+        <p>En «Películas vistas» se guardan las que marques con «La he visto», puntúes o reseñes. Crea otras listas para agrupar películas como quieras. Solo tú puedes verlas.</p>
+
+        <form id="form-lista" class="form-lista" novalidate>
+          <div class="campo">
+            <label for="nombre-lista">Nombre de la lista</label>
+            <input id="nombre-lista" name="nombre" type="text" maxlength="60" autocomplete="off" required>
+          </div>
+          <button id="crear-lista" class="boton boton-primario" type="submit">Crear lista</button>
+        </form>
+        <p id="mensaje-listas" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>
+        <button id="reintentar-listas" class="boton boton-secundario" type="button" hidden>Reintentar</button>
+        <ul id="mis-listas" class="mis-listas" aria-labelledby="titulo-listas"></ul>
+
+        <div id="lista-abierta" class="lista-abierta" role="region" aria-labelledby="titulo-lista-abierta" hidden>
+          <h3 id="titulo-lista-abierta" tabindex="-1"></h3>
+          <p id="mensaje-lista-abierta" class="mensaje-local" role="status" aria-live="polite"></p>
+          <ul id="peliculas-lista" class="tarjetas-peliculas" aria-labelledby="titulo-lista-abierta"></ul>
+          <nav id="paginacion-lista" class="paginacion-lista" aria-label="Páginas de la lista" hidden>
+            <button id="lista-anterior" class="boton boton-secundario" type="button">Anterior</button>
+            <span id="pagina-lista" aria-live="polite"></span>
+            <button id="lista-siguiente" class="boton boton-secundario" type="button">Siguiente</button>
+          </nav>
+          <button id="cerrar-lista" class="boton boton-secundario" type="button">Cerrar lista</button>
         </div>
-        <p id="estado-sugerencia" class="estado-sugerencia" role="status" aria-live="polite"></p>
-      </form>
+      </section>
+    </div>
 
-      <p id="estado-catalogo" class="estado-seccion" role="status" aria-live="polite" tabindex="-1"></p>
-      <p id="error-catalogo" class="error" role="alert" tabindex="-1" hidden></p>
-      <button id="reintentar-catalogo" class="boton boton-secundario" type="button" hidden>
-        Reintentar búsqueda
-      </button>
+    <div data-seccion="plataformas" hidden>
+      <section id="panel-plataformas" class="tarjeta panel-plataformas" aria-labelledby="titulo-plataformas" hidden>
+        <p class="etiqueta">Preferencias</p>
+        <h2 id="titulo-plataformas" tabindex="-1">Mis plataformas</h2>
+        <p>Disponibilidad para España. Selecciona tus plataformas y guarda los cambios.</p>
+        <p class="nota-seccion">Las suscripciones, canales y paquetes adicionales se eligen por separado.</p>
+        <form id="form-plataformas">
+          <div class="campo">
+            <label for="filtro-plataformas">Filtrar plataformas</label>
+            <input id="filtro-plataformas" type="search" maxlength="200" autocomplete="off" aria-controls="lista-plataformas">
+          </div>
+          <p id="error-preferencias" class="error" role="alert" hidden></p>
+          <button id="reintentar-preferencias" class="boton boton-secundario" type="button" hidden>Reintentar preferencias</button>
+          <p id="error-plataformas" class="error" role="alert" hidden></p>
+          <button id="reintentar-plataformas" class="boton boton-secundario" type="button" hidden>Reintentar catálogo de plataformas</button>
+          <fieldset>
+            <legend>Plataformas de streaming</legend>
+            <p id="cantidad-plataformas" class="ayuda" role="status"></p>
+            <div id="lista-plataformas" class="lista-plataformas"></div>
+          </fieldset>
+          <p id="resumen-plataformas" class="mensaje-local" role="status" aria-live="polite"></p>
+          <div class="acciones-plataformas">
+            <button id="guardar-plataformas" class="boton boton-primario" type="submit">Guardar plataformas</button>
+            <button id="quitar-plataformas" class="boton boton-secundario" type="button">Quitar todas</button>
+          </div>
+          <p id="mensaje-plataformas" class="mensaje-local" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
 
-      <div id="resultados" hidden>
-        <div class="resultados-cabecera">
-          <p id="resumen-resultados" tabindex="-1"></p>
+    <div data-seccion="cuenta" hidden>
+      <section id="panel-usuario" class="tarjeta panel-usuario" aria-labelledby="bienvenida" hidden>
+        <div class="panel-usuario-cabecera">
+          <div>
+            <p class="etiqueta">Tu cuenta</p>
+            <h2 id="bienvenida" tabindex="-1"></h2>
+          </div>
+          <button id="cerrar-sesion" class="boton boton-secundario" type="button">Cerrar sesión</button>
         </div>
-        <ul
-          id="lista-peliculas"
-          class="tarjetas-peliculas"
-          aria-label="Películas encontradas"
-        ></ul>
+        <p id="correo-usuario" class="dato-usuario"></p>
+        <p id="rol-usuario" class="dato-usuario"></p>
+        <button id="eliminar-cuenta" class="boton boton-peligro" type="button">Eliminar mi cuenta</button>
+      </section>
+    </div>
 
-        <nav id="paginacion" aria-label="Paginación de resultados" hidden>
-          <button id="pagina-anterior" class="boton boton-secundario" type="button">Anterior</button>
-          <span id="pagina-actual" aria-live="polite"></span>
-          <button id="pagina-siguiente" class="boton boton-secundario" type="button">Siguiente</button>
-        </nav>
-      </div>
+    <div data-seccion="admin" hidden>
+      <section id="panel-admin" class="tarjeta panel-admin" aria-labelledby="titulo-admin" hidden>
+        <p class="etiqueta">Administración</p>
+        <h2 id="titulo-admin" tabindex="-1">Administración de usuarios</h2>
+        <button id="actualizar-usuarios" class="boton boton-secundario" type="button">Actualizar listado</button>
+        <p id="estado-listado" class="estado-seccion" role="status" aria-live="polite"></p>
+        <div class="tabla-usuarios">
+          <table>
+            <caption>Usuarios no eliminados</caption>
+            <thead><tr>
+              <th scope="col">Nombre</th><th scope="col">Correo</th>
+              <th scope="col">Rol</th><th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr></thead>
+            <tbody id="lista-usuarios"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
 
+    <div data-seccion="pelicula" hidden>
       <div
         id="detalle-pelicula"
         class="detalle-pelicula"
@@ -425,7 +513,7 @@
         tabindex="-1"
         hidden
       >
-        <button id="volver-resultados" class="boton boton-secundario" type="button">Volver a resultados</button>
+        <button id="volver-resultados" class="boton boton-secundario" type="button">Volver</button>
         <p id="estado-detalle" class="estado-seccion" role="status" aria-live="polite"></p>
         <p id="error-detalle" class="error" role="alert" tabindex="-1" hidden></p>
         <button id="reintentar-detalle" class="boton boton-secundario" type="button" hidden>
@@ -536,80 +624,34 @@
           </nav>
         </section>
       </div>
+    </div>
 
-      <footer class="atribucion-tmdb">
+    <footer id="atribucion-tmdb" class="atribucion-tmdb" hidden>
+      <a
+        href="https://www.themoviedb.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="https://www.themoviedb.org/assets/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg"
+          alt="TMDB"
+          width="40"
+          height="40"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        >
+      </a>
+      <p>
+        Datos e imágenes de
         <a
           href="https://www.themoviedb.org/"
           target="_blank"
           rel="noopener noreferrer"
-        >
-          <img
-            src="https://www.themoviedb.org/assets/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg"
-            alt="TMDB"
-            width="40"
-            height="40"
-            loading="lazy"
-            decoding="async"
-            referrerpolicy="no-referrer"
-          >
-        </a>
-        <p>
-          Datos e imágenes de
-          <a
-            href="https://www.themoviedb.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >The Movie Database (TMDB)</a>.
-          <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
-        </p>
-      </footer>
-    </section>
-
-    <section id="panel-plataformas" class="tarjeta panel-plataformas" aria-labelledby="titulo-plataformas" hidden>
-      <p class="etiqueta">Preferencias</p>
-      <h2 id="titulo-plataformas">Mis plataformas</h2>
-      <p>Disponibilidad para España. Selecciona tus plataformas y guarda los cambios.</p>
-      <p class="nota-seccion">Las suscripciones, canales y paquetes adicionales se eligen por separado.</p>
-      <form id="form-plataformas">
-        <div class="campo">
-          <label for="filtro-plataformas">Filtrar plataformas</label>
-          <input id="filtro-plataformas" type="search" maxlength="200" autocomplete="off" aria-controls="lista-plataformas">
-        </div>
-        <p id="error-preferencias" class="error" role="alert" hidden></p>
-        <button id="reintentar-preferencias" class="boton boton-secundario" type="button" hidden>Reintentar preferencias</button>
-        <p id="error-plataformas" class="error" role="alert" hidden></p>
-        <button id="reintentar-plataformas" class="boton boton-secundario" type="button" hidden>Reintentar catálogo de plataformas</button>
-        <fieldset>
-          <legend>Plataformas de streaming</legend>
-          <p id="cantidad-plataformas" class="ayuda" role="status"></p>
-          <div id="lista-plataformas" class="lista-plataformas"></div>
-        </fieldset>
-        <p id="resumen-plataformas" class="mensaje-local" role="status" aria-live="polite"></p>
-        <div class="acciones-plataformas">
-          <button id="guardar-plataformas" class="boton boton-primario" type="submit">Guardar plataformas</button>
-          <button id="quitar-plataformas" class="boton boton-secundario" type="button">Quitar todas</button>
-        </div>
-        <p id="mensaje-plataformas" class="mensaje-local" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-
-    <section id="panel-admin" class="tarjeta panel-admin" aria-labelledby="titulo-admin" hidden>
-      <p class="etiqueta">Administración</p>
-      <h2 id="titulo-admin">Administración de usuarios</h2>
-      <button id="actualizar-usuarios" class="boton boton-secundario" type="button">Actualizar listado</button>
-      <p id="estado-listado" class="estado-seccion" role="status" aria-live="polite"></p>
-      <div class="tabla-usuarios">
-        <table>
-          <caption>Usuarios no eliminados</caption>
-          <thead><tr>
-            <th scope="col">Nombre</th><th scope="col">Correo</th>
-            <th scope="col">Rol</th><th scope="col">Estado</th>
-            <th scope="col">Acciones</th>
-          </tr></thead>
-          <tbody id="lista-usuarios"></tbody>
-        </table>
-      </div>
-    </section>
+        >The Movie Database (TMDB)</a>.
+        <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+      </p>
+    </footer>
 
     <noscript>
       Necesitas activar JavaScript para utilizar los formularios.

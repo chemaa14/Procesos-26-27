@@ -1,6 +1,7 @@
 import { guardarRecientes, obtenerRecientes, pedirRecomendaciones } from "./rest.js";
 import { proveedorVisible } from "./disponibilidad.js";
 import { textoAnio, textoTitulo } from "./catalogo.js";
+import { crearBuscadorHueco } from "./buscador-hueco.js";
 import { TOTAL_RECIENTES, crearEstadoRecientes, textoEntendido } from "./recientes-estado.js";
 
 // Mismo límite que admite el servidor.
@@ -31,6 +32,27 @@ export function crearPanelRecomendaciones(panel, {
   // Lo ya enseñado en esta visita, para que repetir la petición traiga otras.
   let mostradas = [];
 
+  const buscador = crearBuscadorHueco(buscar, {
+    alCaducar, crearCartel,
+    estaElegida: id => estado.huecos.some(pelicula => pelicula?.id === id),
+    alCerrar: indice => enfocarHueco(indice),
+    alElegir(pelicula, indice) {
+      const resultado = anadir(pelicula, indice);
+      if (!resultado || resultado.error) return;
+      // Se pasa al siguiente hueco para poder elegir las tres seguidas.
+      const siguiente = estado.huecos.indexOf(null);
+      if (siguiente !== -1) { buscador.abrir(siguiente); return; }
+      buscador.cerrar();
+      if (guardar.disabled) mensajeRecientes.focus();
+      else guardar.focus();
+    }
+  });
+
+  function enfocarHueco(indice) {
+    const boton = listaRecientes.children[indice]?.querySelector("button");
+    (boton ?? mensajeRecientes).focus();
+  }
+
   function escribir(elemento, texto, esError = false) {
     elemento.textContent = texto;
     elemento.classList.toggle("error", esError);
@@ -38,7 +60,8 @@ export function crearPanelRecomendaciones(panel, {
 
   function actualizarControles() {
     const bloqueado = !usuarioId || estaOcupado();
-    for (const boton of listaRecientes.querySelectorAll("button")) boton.disabled = bloqueado || guardando;
+    for (const boton of listaRecientes.querySelectorAll("button")) boton.disabled = bloqueado || guardando || !estado.cargado;
+    buscador.actualizar(bloqueado || guardando);
     for (const boton of lista.querySelectorAll("button")) boton.disabled = bloqueado;
     guardar.disabled = bloqueado || guardando || !estado.completa || !estado.cambios;
     deshacer.disabled = bloqueado || guardando || !estado.cambios;
@@ -53,7 +76,13 @@ export function crearPanelRecomendaciones(panel, {
       const item = crear("li", "reciente");
       const orden = indice === 0 ? "1. La más reciente" : `${indice + 1}.`;
       if (!pelicula) {
-        item.append(crear("span", "reciente-orden", orden), crear("span", "reciente-vacia", "Hueco libre"));
+        const elegir = crear("button", "reciente-hueco");
+        elegir.type = "button";
+        elegir.setAttribute("aria-label", `Hueco ${indice + 1} libre. Buscar película`);
+        elegir.append(crear("span", "reciente-orden", orden), crear("span", "reciente-buscar", "+ Buscar película"));
+        elegir.addEventListener("click", () => { if (!elegir.disabled) buscador.abrir(indice); });
+        item.className = "reciente reciente-libre";
+        item.append(elegir);
         return item;
       }
       // Sin título, TMDB ha retirado la película: se puede sustituir.
@@ -65,7 +94,7 @@ export function crearPanelRecomendaciones(panel, {
       quitar.addEventListener("click", () => {
         if (quitar.disabled) return;
         estado.quitar(indice);
-        escribir(mensajeRecientes, "Busca otra película y pulsa «Añadir a mis 3 últimas» para ocupar el hueco.");
+        escribir(mensajeRecientes, "Pulsa el hueco libre para buscar otra película.");
         refrescar();
         mensajeRecientes.focus();
       });
@@ -77,6 +106,8 @@ export function crearPanelRecomendaciones(panel, {
   }
 
   function refrescar() {
+    // El hueco pudo ocuparse desde el catálogo o al deshacer los cambios.
+    if (buscador.indice !== null && estado.huecos[buscador.indice]) buscador.cerrar();
     pintarRecientes();
     actualizarControles();
     alCambiarRecientes();
@@ -102,7 +133,7 @@ export function crearPanelRecomendaciones(panel, {
     try {
       if (!estado.recibir(token, await obtenerRecientes())) return;
       escribir(mensajeRecientes, estado.hayGuardadas ? "" :
-        `Busca en el catálogo las ${TOTAL_RECIENTES} últimas películas que has visto y pulsa «Añadir a mis 3 últimas» en cada una.`);
+        `Pulsa cada hueco para buscar las ${TOTAL_RECIENTES} últimas películas que has visto.`);
     } catch (error) {
       if (!estado.vigente(token)) return;
       if (error?.estado === 401) { alCaducar(); return; }
@@ -200,33 +231,37 @@ export function crearPanelRecomendaciones(panel, {
     }
   });
 
+  function anadir(pelicula, indice = null) {
+    if (!usuarioId || estaOcupado() || guardando) return null;
+    const textos = {
+      "sin-cargar": "Aún no se han recuperado tus últimas películas.",
+      repetida: "Esa película ya está en tu selección.",
+      completa: "Ya tienes tres películas. Quita una para poder sustituirla."
+    };
+    const resultado = estado.anadir(pelicula, indice);
+    if (resultado !== "anadida") {
+      escribir(mensajeRecientes, textos[resultado], true);
+      return { texto: textos[resultado], error: true };
+    }
+    const faltan = estado.huecos.filter(hueco => !hueco).length;
+    const texto = faltan === 0 ? "Ya tienes las tres. Pulsa Guardar para confirmarlas." :
+      `Añadida. ${faltan === 1 ? "Falta una película" : `Faltan ${faltan} películas`}.`;
+    escribir(mensajeRecientes, texto);
+    refrescar();
+    return { texto, error: false };
+  }
+
   return {
     actualizarControles,
     descartarRecomendaciones,
     contiene: id => estado.huecos.some(pelicula => pelicula?.id === id),
-    anadir(pelicula) {
-      if (!usuarioId || estaOcupado() || guardando) return;
-      const textos = {
-        "sin-cargar": "Aún no se han recuperado tus últimas películas.",
-        repetida: "Esa película ya está en tu selección.",
-        completa: "Ya tienes tres películas. Quita una para poder sustituirla."
-      };
-      const resultado = estado.anadir(pelicula);
-      if (resultado !== "anadida") {
-        escribir(mensajeRecientes, textos[resultado], true);
-        mensajeRecientes.focus();
-        return;
-      }
-      const faltan = estado.huecos.filter(hueco => !hueco).length;
-      escribir(mensajeRecientes, faltan === 0 ? "Ya tienes las tres. Pulsa Guardar para confirmarlas." :
-        `Añadida. ${faltan === 1 ? "Falta una película" : `Faltan ${faltan} películas`}.`);
-      refrescar();
-    },
+    anadir: pelicula => anadir(pelicula),
     cambiarUsuario(usuario) {
       const nuevoId = usuario?.id ?? null;
       if (nuevoId === usuarioId && nuevoId !== null) return;
       usuarioId = nuevoId;
       estado.reiniciar();
+      buscador.cerrar();
       mostradas = [];
       cargando = guardando = false;
       descripcion.value = "";

@@ -85,6 +85,14 @@ const archivosPublicos = {
     ruta: new URL("../Cliente/panel-listas.js", import.meta.url),
     tipo: "text/javascript; charset=utf-8"
   },
+  "/buscador-hueco.js": {
+    ruta: new URL("../Cliente/buscador-hueco.js", import.meta.url),
+    tipo: "text/javascript; charset=utf-8"
+  },
+  "/navegacion.js": {
+    ruta: new URL("../Cliente/navegacion.js", import.meta.url),
+    tipo: "text/javascript; charset=utf-8"
+  },
   "/panel-resenas.js": {
     ruta: new URL("../Cliente/panel-resenas.js", import.meta.url),
     tipo: "text/javascript; charset=utf-8"

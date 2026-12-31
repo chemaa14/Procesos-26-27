@@ -51,6 +51,8 @@ class Elemento {
   }
   append(...hijos) { this.hijos.push(...hijos); }
   replaceChildren(...hijos) { this.hijos = hijos; }
+  get children() { return this.hijos; }
+  querySelector(etiqueta) { return this.querySelectorAll(etiqueta)[0] ?? null; }
   setAttribute() {}
   focus() {}
   addEventListener(tipo, oyente) { this.oyentes[tipo] = oyente; }
@@ -150,6 +152,75 @@ test("panel: un error al guardar mantiene el borrador y permite reintentar", asy
 test("panel: una sesión caducada vuelve al acceso", async () => {
   await conPanel(async ({ control, ceder, pedir }) => {
     pedir("comedia").responder({ error: "Sesión" }, 401);
+    await ceder();
+    assert.equal(control.caducadas, 1);
+  });
+});
+
+async function buscarEnHueco({ el, pendientes, ceder }, titulo, ...lista) {
+  el("titulo-hueco").value = titulo;
+  el("form-hueco").emitir("submit");
+  const peticion = pendientes.pop();
+  peticion.responder({ peliculas: lista.map(peli), pagina: 1, totalPaginas: 1, totalResultados: lista.length });
+  await ceder();
+  return peticion;
+}
+const boton = (el, lista, indice) => el(lista).hijos[indice].querySelector("button");
+
+test("hueco: busca y elige las tres sin pasar por el catálogo, cada una en su posición", async () => {
+  await conPanel(async contexto => {
+    const { panel, pendientes, ceder, el } = contexto;
+    panel.cambiarUsuario({ id: "b" });
+    pendientes.pop().responder(respuesta());
+    await ceder();
+    boton(el, "lista-recientes", 1).emitir("click");
+    assert.equal(el("buscador-hueco").hidden, false);
+    const peticion = await buscarEnHueco(contexto, " Dune ", 5, 6);
+    assert.equal(peticion.ruta, "/api/peliculas?titulo=Dune&pagina=1");
+    boton(el, "resultados-hueco", 0).emitir("click"); // Ocupa el 2 y pasa al 1.
+    await buscarEnHueco(contexto, "Dune", 5, 6);
+    assert.equal(boton(el, "resultados-hueco", 0).disabled, true); // La 5 ya está elegida.
+    boton(el, "resultados-hueco", 1).emitir("click");
+    await buscarEnHueco(contexto, "Otra", 7);
+    boton(el, "resultados-hueco", 0).emitir("click");
+    assert.equal(el("buscador-hueco").hidden, true);
+    void el("guardar-recientes").emitir("click");
+    assert.deepEqual(JSON.parse(pendientes.pop().body), { peliculas: [6, 5, 7] });
+  });
+});
+
+test("hueco: cerrar o cambiar de cuenta descarta los resultados pendientes", async () => {
+  await conPanel(async ({ panel, pendientes, ceder, el }) => {
+    const abrirYBuscar = () => {
+      el("lista-recientes").querySelectorAll("button")[0].emitir("click");
+      el("titulo-hueco").value = "Dune";
+      el("form-hueco").emitir("submit");
+      return pendientes.pop();
+    };
+    el("lista-recientes").querySelectorAll("button")[0].emitir("click"); // Quitar la primera.
+    const cerrada = abrirYBuscar();
+    el("cerrar-hueco").emitir("click");
+    const ajena = abrirYBuscar();
+    panel.cambiarUsuario({ id: "b" });
+    for (const p of [cerrada, ajena]) p.responder({ peliculas: [peli(5)], pagina: 1, totalPaginas: 1 });
+    await ceder();
+    assert.equal(el("buscador-hueco").hidden, true);
+    assert.equal(el("resultados-hueco").hijos.length, 0);
+  });
+});
+
+test("hueco: un título vacío no consulta y una sesión caducada vuelve al acceso", async () => {
+  await conPanel(async ({ control, pendientes, ceder, el }) => {
+    const primero = () => el("lista-recientes").querySelectorAll("button")[0];
+    primero().emitir("click");
+    primero().emitir("click");
+    el("titulo-hueco").value = "  ";
+    el("form-hueco").emitir("submit");
+    assert.equal(pendientes.length, 0);
+    assert.match(el("mensaje-hueco").textContent, /Escribe un título/);
+    el("titulo-hueco").value = "Dune";
+    el("form-hueco").emitir("submit");
+    pendientes.pop().responder({ error: "Sesión" }, 401);
     await ceder();
     assert.equal(control.caducadas, 1);
   });

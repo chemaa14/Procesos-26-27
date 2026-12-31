@@ -5,7 +5,8 @@ las tenga en cuenta al recomendarme.
 
 ## Comportamiento
 
-- Se eligen desde los resultados de la búsqueda con «Añadir a mis 3 últimas»
+- Se eligen pulsando un hueco libre, que abre un buscador en «Para ti» (desde el
+  31/12/2026), o desde los resultados de la búsqueda con «Añadir a mis 3 últimas»
   (hasta el 30/12/2026, «La he visto»). Al guardarlas pasan también a «Películas vistas». La posición 1
   es la más reciente.
 - Para cambiar una se quita y se elige otra, que ocupa su posición. Hasta pulsar

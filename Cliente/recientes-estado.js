@@ -48,12 +48,12 @@ export function crearEstadoRecientes() {
       huecos = rellenar(guardadas);
       return true;
     },
-    // Ocupa el primer hueco libre, así una sustitución conserva la posición.
-    anadir(dato) {
+    // Ocupa el hueco pedido si sigue libre; si no, el primero, para conservar las posiciones.
+    anadir(dato, indice = null) {
       if (guardadas === null) return "sin-cargar";
       const pelicula = leerPelicula(dato);
       if (huecos.some(hueco => hueco?.id === pelicula.id)) return "repetida";
-      const libre = huecos.indexOf(null);
+      const libre = huecos[indice] === null ? indice : huecos.indexOf(null);
       if (libre === -1) return "completa";
       huecos[libre] = pelicula;
       return "anadida";

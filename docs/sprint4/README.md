@@ -18,16 +18,17 @@ El hito 2 se adelanta al hito 1 a petición del alumno.
 | S4-01-T01 «¿Qué vemos hoy?» | Sí | Sí | [#30](https://github.com/chemaa14/Procesos-26-27/pull/30) | Sí | Sin cambios | Desplegado; validado por el alumno |
 | S4-02 Seguridad | Sí | Sí | [#37](https://github.com/chemaa14/Procesos-26-27/pull/37) | Sí | 010 aplicada | Desplegado: cabeceras y bloqueo al intento 11 comprobados el 30/12 |
 | S2-05 Valoraciones y listas | Sí | Sí | [#38](https://github.com/chemaa14/Procesos-26-27/pull/38) | Sí | 011 y 012 aplicadas | Desplegado el 30/12 |
-| S2-06 Reseñas | Sí | Sí | [#39](https://github.com/chemaa14/Procesos-26-27/pull/39) | No | 013 aplicada | No |
+| S2-06 Reseñas | Sí | Sí | [#39](https://github.com/chemaa14/Procesos-26-27/pull/39) | Sí | 013 aplicada | Desplegado; validado por el alumno el 31/12 |
+| S4-01-T04 Navegación por secciones | Sí | Sí | No | No | Sin cambios | No |
 
-Una rama por entrega, creada desde `main`; la actual es `sprint4/h3-resenas`. La navegación por
-secciones (S4-01-T04), prevista en el mismo hito, no está hecha.
+Una rama por entrega, creada desde `main`; la actual es `sprint4/h3-navegacion`.
 
 - [S2-03 — Tres últimas películas vistas](S2-03-peliculas-recientes.md)
 - [S2-04 — Recomendador](S2-04-recomendador.md)
 - [S4-02 — Refuerzo de seguridad](S4-02-seguridad.md)
 - [S2-05 — Valoraciones y listas](S2-05-valoraciones-y-listas.md)
 - [S2-06 — Reseñas](S2-06-resenas.md)
+- [S4-01-T04 — Navegación por secciones](S4-01-navegacion.md)
 
 ## Integración de la PR #30 (S4-01-T01)
 
@@ -69,7 +70,7 @@ pasaron a Hecho. El 30 de diciembre se añadieron tres tareas de listas y vistas
 | S2-03 | P23 | T72–T76 | Sprint 2, replanificado | Hecho |
 | S2-04 | P25 | T77–T84 | Sprint 2, replanificado | Hecho |
 | S2-05 | P26 | T85–T89, T131–T133 | Sprint 2, replanificado; T131–T133 (listas y vistas) añadidas el 30/12 a petición del alumno | Hecho |
-| S2-06 | P27 | T96–T101 | Sprint 2, replanificado | Pendiente |
+| S2-06 | P27 | T96–T101 | Sprint 2, replanificado | Hecho |
 | S4-01 | P37 | T111–T123 | Nuevo | T111–T113 en Hecho; resto pendiente |
 | S4-02 | P38 | T124–T130 | Nuevo | T124–T128 en Hecho; T129 y T130 pendientes |
 

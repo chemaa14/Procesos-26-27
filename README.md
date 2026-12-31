@@ -82,8 +82,10 @@ base de datos.
 - **S2-05:** puntuación propia del 1 al 10 y listas privadas de películas, mediante el
   [PR #38](https://github.com/chemaa14/Procesos-26-27/pull/38). Detalle en
   [S2-05](docs/sprint4/S2-05-valoraciones-y-listas.md).
-- **S2-06:** reseñas con marca de spoilers y retirada por administradores, en la rama `sprint4/h3-resenas`. Detalle en
+- **S2-06:** reseñas con marca de spoilers y retirada por administradores, integradas con la PR #39. Detalle en
   [S2-06](docs/sprint4/S2-06-resenas.md).
+- **S4-01-T04:** navegación por apartados y buscador en los huecos de las tres últimas, en la rama
+  `sprint4/h3-navegacion`. Detalle en [S4-01](docs/sprint4/S4-01-navegacion.md).
 
 ### Límites de alcance
 
@@ -312,7 +314,8 @@ contrato propio:
 
 La interfaz busca solo al enviar el formulario, reinicia la página a 1 en cada
 búsqueda nueva, conserva la búsqueda al volver del detalle y descarta respuestas
-antiguas. El detalle se cierra con Escape o con **Volver a resultados**.
+antiguas. El detalle se cierra con Escape, con **Volver** o con
+el botón Atrás del navegador.
 
 ### Plataformas y disponibilidad (S2-02)
 
