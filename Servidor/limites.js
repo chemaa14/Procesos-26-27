@@ -14,7 +14,9 @@ export const REGLAS = Object.freeze({
   enlaceIp: { maximo: 60, ventanaMs: 60 * MINUTO },
   googleIp: { maximo: 60, ventanaMs: 15 * MINUTO },
   catalogoUsuario: { maximo: 300, ventanaMs: MINUTO },
-  recomendarUsuario: { maximo: 20, ventanaMs: MINUTO }
+  recomendarUsuario: { maximo: 20, ventanaMs: MINUTO },
+  // Las reseñas las leen otras cuentas: evita publicar en masa.
+  resenaUsuario: { maximo: 30, ventanaMs: 60 * MINUTO }
 });
 
 export class ErrorLimite extends Error {

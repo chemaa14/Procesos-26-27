@@ -1429,3 +1429,62 @@ noscript {
   margin: 0;
   font-size: 1.25rem;
 }
+
+.form-resena,
+.resena-contenido {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.form-resena {
+  margin-top: 12px;
+}
+
+.form-resena p,
+.resena p {
+  margin: 0;
+}
+
+.acciones-resena {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lista-resenas {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resena {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--fondo-suave);
+}
+
+#resena-propia {
+  margin: 12px 0;
+  border-color: var(--coral);
+}
+
+.resena-texto,
+.resena-autor {
+  overflow-wrap: anywhere;
+}
+
+.resena-texto {
+  white-space: pre-line;
+}
+
+.resena-fecha {
+  color: var(--texto-tenue);
+  font-size: 0.86rem;
+}

@@ -253,3 +253,21 @@ export function anadirALista(id, peliculaId) {
 export function quitarDeLista(id, peliculaId) {
   return realizarPeticion(`${rutaLista(id)}/peliculas/${encodeURIComponent(peliculaId)}`, { metodo: "DELETE" });
 }
+
+export function obtenerResenas(peliculaId, pagina = 1) {
+  return realizarPeticion(`/api/peliculas/${encodeURIComponent(peliculaId)}/resenas?pagina=${encodeURIComponent(pagina)}`);
+}
+export function guardarResena(peliculaId, { texto, spoilers }) {
+  return realizarPeticion(`/api/peliculas/${encodeURIComponent(peliculaId)}/resena`, {
+    metodo: "PUT", datos: { texto, spoilers }
+  });
+}
+// Solo para administradores: el servidor lo comprueba.
+export function retirarResena(peliculaId, autorId) {
+  return realizarPeticion(`/api/peliculas/${encodeURIComponent(peliculaId)}/resenas/${encodeURIComponent(autorId)}`, {
+    metodo: "DELETE"
+  });
+}
+export function borrarResena(peliculaId) {
+  return realizarPeticion(`/api/peliculas/${encodeURIComponent(peliculaId)}/resena`, { metodo: "DELETE" });
+}

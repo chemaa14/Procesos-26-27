@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { crearPanelValoracion } from "../Cliente/panel-valoracion.js";
 import { crearPanelListas } from "../Cliente/panel-listas.js";
+import { crearPanelResenas } from "../Cliente/panel-resenas.js";
 
 // DOM mínimo con árbol real, para poder buscar controles dentro de los paneles.
 class Elemento {
@@ -207,4 +208,122 @@ test("vistas: puntuar avisa solo si el servidor la marca, también con otra fich
   listas.panel.abrirPelicula(1);
   listas.panel.marcarVistas([1, 9]);
   assert.equal(listas.boton.atributos["aria-pressed"], "true");
+});
+
+function panelResenas() {
+  pendientes = [];
+  globalThis.window = { confirm: () => panelResenas.confirmar };
+  const zona = new Elemento(), publicadas = [], el = id => zona.querySelector(`#${id}`);
+  const panel = crearPanelResenas(zona, { estaOcupado: () => false, alCaducar() {}, alPublicar: id => () => publicadas.push(id) });
+  return { panel, el, publicadas,
+    responder: async (datos, estado) => { pendientes.at(-1).responder(datos, estado); await turno(); },
+    async escribirTexto(texto) { el("texto-resena").value = texto; el("texto-resena").emitir("input"); } };
+}
+const resena = (texto, spoilers = false, extra) => ({ texto, spoilers, fecha: "2026-12-31T10:00:00.000Z", editada: false, ...extra });
+const pagina = (propia, resenas = [], extra) => ({ autor: "Ana", propia, resenas, total: resenas.length, pagina: 1, totalPaginas: 1, ...extra });
+
+test("reseñas: publicar, editar, cancelar y borrar con confirmación", async () => {
+  const { panel, el, publicadas, responder, escribirTexto } = panelResenas();
+  panel.abrir(603);
+  await turno();
+  await responder(pagina(null));
+  assert.ok(!el("form-resena").hidden && el("aviso-resena").textContent.includes("«Ana»"));
+  el("form-resena").emitir("submit"); // Vacía: no se envía.
+  await escribirTexto("x".repeat(2001));
+  el("form-resena").emitir("submit");
+  assert.equal(pendientes.length, 1);
+  await escribirTexto("Muy buena");
+  el("form-resena").emitir("submit");
+  assert.equal(pendientes.at(-1).method, "PUT");
+  await responder({ propia: resena("Muy buena"), vista: true });
+  assert.ok(el("form-resena").hidden && !el("resena-propia").hidden);
+  assert.deepEqual(publicadas, [603]);
+  el("editar-resena").emitir("click");
+  await escribirTexto("Cambio descartado");
+  el("cancelar-resena").emitir("click");
+  assert.equal(el("texto-resena").value, "Muy buena");
+  const antes = pendientes.length;
+  panelResenas.confirmar = false;
+  el("borrar-resena").emitir("click");
+  assert.equal(pendientes.length, antes);
+  panelResenas.confirmar = true;
+  el("borrar-resena").emitir("click");
+  assert.equal(pendientes.at(-1).method, "DELETE");
+  await responder({ propia: null });
+  assert.ok(!el("form-resena").hidden && el("texto-resena").value === "");
+});
+
+test("reseñas: el spoiler no está en la página hasta pedirlo y el HTML se queda en texto", async () => {
+  const { panel, el, responder } = panelResenas();
+  panel.abrir(603);
+  await turno();
+  await responder(pagina(null, [resena("<img src=x onerror=alert(1)> muere", true, { autor: "Luis" })]));
+  const contenido = el("lista-resenas").hijos[0].hijos[2];
+  const [boton, texto] = contenido.hijos;
+  assert.deepEqual([texto.textContent, texto.hidden, boton.atributos["aria-expanded"]], ["", true, "false"]);
+  boton.emitir("click");
+  assert.deepEqual([texto.textContent, boton.atributos["aria-expanded"]], ["<img src=x onerror=alert(1)> muere", "true"]);
+  boton.emitir("click");
+  assert.equal(texto.textContent, "");
+});
+
+test("reseñas: solo quien modera ve «Retirar», con confirmación, y la lista se vuelve a leer", async () => {
+  const { panel, el, responder } = panelResenas();
+  const boton = i => el("lista-resenas").hijos[i].querySelector("button");
+  panel.abrir(603);
+  await turno();
+  await responder(pagina(null, [resena("Mala", false, { autor: "Luis", autorId: "id-luis" }), resena("Normal", false, { autor: "Eva" })]));
+  assert.equal(boton(1), null);
+  panelResenas.confirmar = false;
+  boton(0).emitir("click");
+  assert.equal(pendientes.length, 1);
+  panelResenas.confirmar = true;
+  boton(0).emitir("click");
+  boton(0).emitir("click"); // Mientras retira se ignora.
+  assert.equal(pendientes.length, 2);
+  assert.deepEqual([pendientes[1].method, pendientes[1].ruta], ["DELETE", "/api/peliculas/603/resenas/id-luis"]);
+  await responder(null, 204);
+  assert.equal(pendientes.at(-1).method, "GET");
+  await responder(pagina(null));
+  assert.equal(el("lista-resenas").hijos.length, 0);
+  assert.equal(el("mensaje-resena").textContent, "Has retirado la reseña de Luis.");
+});
+
+test("reseñas: lo escrito se conserva si falla o se cambia de ficha, y se olvida al cambiar de cuenta", async () => {
+  const { panel, el, responder, escribirTexto } = panelResenas();
+  const abrir = async (id, datos = pagina(null)) => { panel.abrir(id); await turno(); await responder(datos); };
+  await abrir(1);
+  await escribirTexto("Texto largo");
+  el("form-resena").emitir("submit");
+  await responder({ error: "Fallo" }, 500);
+  assert.equal(el("texto-resena").value, "Texto largo");
+  await abrir(2);
+  assert.equal(el("texto-resena").value, "");
+  await abrir(1);
+  assert.equal(el("texto-resena").value, "Texto largo");
+  panel.cerrar();
+  panel.olvidarBorradores();
+  await abrir(1);
+  assert.equal(el("texto-resena").value, "");
+});
+
+test("reseñas: una ficha o página atrasada no sustituye a la actual", async () => {
+  const { panel, el, responder } = panelResenas();
+  const textos = () => el("lista-resenas").hijos.map(item => item.hijos[2].hijos[0].textContent);
+  panel.abrir(1);
+  await turno();
+  const vieja = pendientes.at(-1);
+  panel.abrir(2);
+  await turno();
+  await responder(pagina(null, [resena("P1", false, { autor: "L" })], { total: 11, totalPaginas: 2 }));
+  vieja.responder(pagina(resena("ajena"), [resena("vieja", false, { autor: "L" })]));
+  await turno();
+  assert.deepEqual(textos(), ["P1"]);
+  assert.ok(el("resena-propia").hidden);
+  el("resenas-siguiente").emitir("click");
+  await turno();
+  assert.ok(pendientes.at(-1).ruta.endsWith("/2/resenas?pagina=2"));
+  await responder(pagina(null, [resena("P2", false, { autor: "L" })], { total: 11, pagina: 2, totalPaginas: 2 }));
+  assert.deepEqual(textos(), ["P2"]);
+  assert.ok(el("resenas-siguiente").disabled);
 });

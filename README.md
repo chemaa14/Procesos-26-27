@@ -79,13 +79,15 @@ base de datos.
   [docs/sprint4](docs/sprint4/README.md).
 - **S4-02:** límites de intentos, cabeceras y refuerzo de cuentas, mediante el
   [PR #37](https://github.com/chemaa14/Procesos-26-27/pull/37).
-- **S2-05:** puntuación propia del 1 al 10 y listas privadas de películas, en la rama
-  `sprint4/h3-opiniones`. Detalle en
+- **S2-05:** puntuación propia del 1 al 10 y listas privadas de películas, mediante el
+  [PR #38](https://github.com/chemaa14/Procesos-26-27/pull/38). Detalle en
   [S2-05](docs/sprint4/S2-05-valoraciones-y-listas.md).
+- **S2-06:** reseñas con marca de spoilers y retirada por administradores, en la rama `sprint4/h3-resenas`. Detalle en
+  [S2-06](docs/sprint4/S2-06-resenas.md).
 
 ### Límites de alcance
 
-Reseñas, historial y funciones sociales siguen pendientes. No se inventan películas, valoraciones, recomendaciones ni
+Las funciones sociales siguen pendientes. No se inventan películas, valoraciones, recomendaciones ni
 enlaces de proveedores. La disponibilidad se limita a la información de TMDB
 para España y no verifica el contrato real del usuario. La interfaz no ofrece
 reproducción ni promete disponibilidad en tiempo real.
@@ -170,7 +172,7 @@ NODE_ENV=development
 ```
 
 Mantener la contraseña existente si la base ya está creada. Después, iniciar
-PostgreSQL y aplicar las migraciones reales 001–006 y 008–012 en orden. No existe
+PostgreSQL y aplicar las migraciones reales 001–006 y 008–013 en orden. No existe
 007 en esta rama:
 
 ```powershell
@@ -186,6 +188,7 @@ Get-Content -Raw -Encoding UTF8 .\sql\009-peliculas-recientes.sql | docker compo
 Get-Content -Raw -Encoding UTF8 .\sql\010-limites-peticiones.sql | docker compose exec -T db psql -U cinematch -d cinematch -v ON_ERROR_STOP=1
 Get-Content -Raw -Encoding UTF8 .\sql\011-valoraciones.sql | docker compose exec -T db psql -U cinematch -d cinematch -v ON_ERROR_STOP=1
 Get-Content -Raw -Encoding UTF8 .\sql\012-listas.sql | docker compose exec -T db psql -U cinematch -d cinematch -v ON_ERROR_STOP=1
+Get-Content -Raw -Encoding UTF8 .\sql\013-resenas.sql | docker compose exec -T db psql -U cinematch -d cinematch -v ON_ERROR_STOP=1
 npm.cmd run start:postgres
 ```
 
@@ -213,6 +216,7 @@ borrar el volumen local para actualizar el esquema.
 | `010-limites-peticiones.sql` | Tabla `limites_peticiones`: contadores contra abuso, sin correos ni IP en claro. |
 | `011-valoraciones.sql` | Tabla `valoraciones`: puntuación de 1 a 10 por cuenta y película. |
 | `012-listas.sql` | Tablas `listas`, `listas_peliculas` y `peliculas_vistas`: listas privadas y películas vistas de cada cuenta. |
+| `013-resenas.sql` | Tabla `resenas`: una reseña por cuenta y película, con marca de spoilers. |
 
 No existe la migración 007 en esta rama. Antes de desplegar código que use
 preferencias o recuperación hay que aplicar la 006 y la 008 en local y en Cloud
@@ -222,7 +226,8 @@ Cloud SQL, con sus permisos, el 29 de diciembre de 2026, antes de desplegar el
 recomendador: el servidor no arranca si falta la tabla. La 010 se
 aplicó en Cloud SQL, con sus permisos, el 30 de diciembre de 2026. La 011
 y la 012 se aplicaron en Cloud SQL el 30/12/2026; en otra base, aplícalas antes de desplegar
-valoraciones y listas.
+valoraciones y listas. La 013 está pendiente de aplicar en Cloud SQL y debe estarlo antes
+de desplegar las reseñas.
 
 ## Variables de entorno
 
@@ -378,6 +383,7 @@ antiguas. El detalle se cierra con Escape o con **Volver a resultados**.
 | POST `/api/usuarios` | Administrador; alta sin contraseña |
 | GET `/api/usuarios/:id/activo` | Administrador; devuelve `{ activo: boolean }` |
 | DELETE `/api/usuarios/:id` | Cuenta propia o administrador |
+| DELETE `/api/peliculas/:id/resenas/:usuarioId` | Administrador; retira la reseña de otra cuenta |
 
 Las rutas protegidas responden 401 sin sesión válida y 403 sin permiso. El rol se
 consulta de nuevo en el repositorio en cada petición. El mecanismo provisional
@@ -448,8 +454,8 @@ npm.cmd run test:postgres
   integración en memoria. No requiere PostgreSQL, TMDB, Gmail ni credenciales.
 - `npm.cmd run test:postgres` carga `.env` si existe y comprueba persistencia con
   PostgreSQL real. Requiere una base exclusiva con las migraciones 001–006
-  y 008–012 aplicadas; no existe 007 en esta rama.
-- GitHub Actions prepara PostgreSQL 17, aplica las migraciones 001–006 y 008–012 y
+  y 008–013 aplicadas; no existe 007 en esta rama.
+- GitHub Actions prepara PostgreSQL 17, aplica las migraciones 001–006 y 008–013 y
   ejecuta ambos comandos en cada PR hacia `main` y en cada cambio de `main`.
 
 La cobertura automatizada incluye registro, sesiones, roles, OAuth, confirmación,
@@ -527,7 +533,7 @@ Configuración del entorno:
 
 La cuenta de servicio de Cloud Run necesita Cloud SQL Client y acceso de lectura
 a los secretos que utiliza. Las migraciones se aplican con el propietario en la
-base `cinematch`, en orden 001–006 y 008–012, antes del despliegue que las necesita.
+base `cinematch`, en orden 001–006 y 008–013, antes del despliegue que las necesita.
 No existe 007 en esta rama. El responsable del proyecto confirmó la aplicación de
 la 008 en Cloud SQL y el funcionamiento de la recuperación en Cloud. El usuario de
 ejecución `cinematch_app` no necesita permisos DDL.
@@ -596,6 +602,12 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.valoraciones, public.listas
 GRANT SELECT, INSERT, DELETE ON TABLE public.listas_peliculas, public.peliculas_vistas TO cinematch_app;
 ```
 
+Para reseñas (migración 013):
+
+```sql
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.resenas TO cinematch_app;
+```
+
 `preferencias_plataformas` no usa secuencia propia. Tras el cambio de permisos,
 repetir la consulta de preferencias y el guardado con una cuenta normal. Si el
 error continúa, comprobar que se ha concedido sobre `public.preferencias_plataformas`
@@ -603,7 +615,7 @@ en la base correcta y que el rol de ejecución es realmente `cinematch_app`.
 
 El arranque comprueba las tablas de usuarios, sesiones, intentos OAuth,
 confirmaciones, límites de correo, preferencias, recuperación, películas
-recientes, límites de peticiones, valoraciones y listas, y valida la configuración SMTP
+recientes, límites de peticiones, valoraciones, listas y reseñas, y valida la configuración SMTP
 antes de escuchar. Tras el despliegue, buscar `servidor_iniciado` con
 `puerto: 8080` y comprobar login, permisos, catálogo y disponibilidad.
 

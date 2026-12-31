@@ -16,6 +16,7 @@ const MENSAJES = Object.freeze({
   login_rechazado: "Inicio de sesión rechazado.",
   logout: "Cierre de sesión procesado.",
   usuario_eliminado: "Cuenta eliminada y sesiones revocadas.",
+  resena_retirada: "Reseña retirada por un administrador.",
   usuarios_listados: "Listado de usuarios consultado.",
   estado_consultado: "Estado de usuario consultado.",
   acceso_denegado: "Acceso denegado.",
@@ -36,7 +37,7 @@ const RUTAS = new Set([
   "/api/password/solicitar", "/api/password/restablecer",
   "/api/auth/google", "/api/auth/google/callback",
   "/api/logout", "/api/sesion", "/api/perfil", "/api/usuarios", "/api/peliculas",
-  "/api/plataformas", "/api/preferencias/plataformas", "/api/recientes", "/api/recomendaciones", "/api/listas", "/api/listas/:id", "/api/listas/:id/peliculas/:id", "/api/peliculas/:id/valoracion", "/api/sugerencia", "/api/generos", "/api/peliculas/:id", "/api/peliculas/:id/disponibilidad", "/api/usuarios/:id", "/api/usuarios/:id/activo", "otra"
+  "/api/plataformas", "/api/preferencias/plataformas", "/api/recientes", "/api/recomendaciones", "/api/listas", "/api/listas/:id", "/api/listas/:id/peliculas/:id", "/api/peliculas/:id/valoracion", "/api/peliculas/:id/resena", "/api/peliculas/:id/resenas", "/api/peliculas/:id/resenas/:id", "/api/sugerencia", "/api/generos", "/api/peliculas/:id", "/api/peliculas/:id/disponibilidad", "/api/usuarios/:id", "/api/usuarios/:id/activo", "otra"
 ]);
 const METODOS = new Set(["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -60,7 +61,7 @@ const CODIGOS = new Set([
   "TMDB_AUTENTICACION", "TMDB_NO_ENCONTRADO", "TMDB_LIMITE", "TMDB_HTTP",
   "TMDB_RED", "TMDB_TIMEOUT", "TMDB_RESPUESTA_INVALIDA", "CONFIGURACION_TMDB_INVALIDA",
   "PREFERENCIAS_INVALIDAS", "PLATAFORMAS_RESPUESTA_INVALIDA", "PLATAFORMA_NO_ADMITIDA",
-  "RECIENTES_INVALIDAS", "VALORACION_INVALIDA", "LISTA_INVALIDA", "LISTA_NO_ENCONTRADA", "LISTA_DUPLICADA", "LISTA_LIMITE", "LISTA_FIJA", "DESCRIPCION_INVALIDA", "MOSTRADAS_INVALIDAS", "RECOMENDACION_RESPUESTA_INVALIDA",
+  "RECIENTES_INVALIDAS", "VALORACION_INVALIDA", "RESENA_INVALIDA", "RESENA_NO_ENCONTRADA", "LISTA_INVALIDA", "LISTA_NO_ENCONTRADA", "LISTA_DUPLICADA", "LISTA_LIMITE", "LISTA_FIJA", "DESCRIPCION_INVALIDA", "MOSTRADAS_INVALIDAS", "RECOMENDACION_RESPUESTA_INVALIDA",
   "23505", "23514", "28P01", "3D000", "42P01", "42703", "42501",
   "ECONNREFUSED", "ETIMEDOUT", "ENOTFOUND", "EADDRINUSE"
 ]);
@@ -69,6 +70,9 @@ export function rutaParaRegistro(pathname) {
   if (RUTAS.has(pathname)) return pathname;
   if (/^\/api\/peliculas\/[^/]+\/disponibilidad$/.test(pathname)) return "/api/peliculas/:id/disponibilidad";
   if (/^\/api\/peliculas\/[^/]+\/valoracion$/.test(pathname)) return "/api/peliculas/:id/valoracion";
+  if (/^\/api\/peliculas\/[^/]+\/resena$/.test(pathname)) return "/api/peliculas/:id/resena";
+  if (/^\/api\/peliculas\/[^/]+\/resenas$/.test(pathname)) return "/api/peliculas/:id/resenas";
+  if (/^\/api\/peliculas\/[^/]+\/resenas\/[^/]+$/.test(pathname)) return "/api/peliculas/:id/resenas/:id";
   if (/^\/api\/listas\/[^/]+$/.test(pathname)) return "/api/listas/:id";
   if (/^\/api\/listas\/[^/]+\/peliculas\/[^/]+$/.test(pathname)) return "/api/listas/:id/peliculas/:id";
   if (/^\/api\/peliculas\/[^/]+$/.test(pathname)) return "/api/peliculas/:id";

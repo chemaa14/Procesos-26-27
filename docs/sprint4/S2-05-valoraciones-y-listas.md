@@ -58,7 +58,8 @@ Errores: `VALORACION_INVALIDA` y `LISTA_INVALIDA` (400), `LISTA_NO_ENCONTRADA` (
   recargar y cerrar sesión; en escritorio y a 320 px sin desbordamiento.
 
 Resultado del 30 de diciembre de 2026: 385 pruebas generales y 37 de PostgreSQL
-superadas. Validado en local por el alumno el mismo día; falta comprobarlo en Cloud Run.
+superadas. Validado en local por el alumno el mismo día; integrado
+con la PR #38 y desplegado en Cloud Run, donde el alumno confirmó la integración.
 
 ## Despliegue
 

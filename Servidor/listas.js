@@ -143,7 +143,7 @@ export class Listas {
   }
 }
 
-// Puntuar una película o elegirla entre las tres últimas implica haberla visto.
+// Puntuar o reseñar una película, o elegirla entre las tres últimas implica haberla visto.
 // Devuelve false si la lista está llena: no debe impedir la acción principal.
 export async function marcarVistas(listas, usuarioId, ids) {
   try {

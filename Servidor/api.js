@@ -11,6 +11,7 @@ import { ErrorSugerenciaPelicula, PARAMETROS_SUGERENCIA } from "./sugerencia-pel
 import { PeliculasRecientes, crearServicioRecientes, validarCuerpoRecientes } from "./peliculas-recientes.js";
 import { Valoraciones, validarCuerpoValoracion } from "./valoraciones.js";
 import { Listas, completarLista, marcarVistas, validarCuerpoLista } from "./listas.js";
+import { Resenas, validarCuerpoResena, validarPagina } from "./resenas.js";
 import { ErrorRecomendacion } from "./recomendador.js";
 import { ErrorCatalogoTMDB } from "./catalogo-tmdb.js";
 import { ErrorConfirmacion } from "./confirmaciones.js";
@@ -83,12 +84,18 @@ const archivosPublicos = {
   "/panel-listas.js": {
     ruta: new URL("../Cliente/panel-listas.js", import.meta.url),
     tipo: "text/javascript; charset=utf-8"
+  },
+  "/panel-resenas.js": {
+    ruta: new URL("../Cliente/panel-resenas.js", import.meta.url),
+    tipo: "text/javascript; charset=utf-8"
   }
 };
 
 const ESTADOS_DATOS = Object.freeze({
   RECIENTES_INVALIDAS: 400,
   VALORACION_INVALIDA: 400,
+  RESENA_INVALIDA: 400,
+  RESENA_NO_ENCONTRADA: 404,
   LISTA_INVALIDA: 400,
   LISTA_NO_ENCONTRADA: 404,
   LISTA_DUPLICADA: 409,
@@ -326,6 +333,7 @@ catalogo = null,
   recientes = new PeliculasRecientes(datos),
   valoraciones = new Valoraciones(datos),
   listas = new Listas(datos),
+  resenas = new Resenas(datos),
   recomendaciones = null,
   sugerencias = null
 } = {})
@@ -703,19 +711,26 @@ async function exigirUsuario(peticion) {
         const rutaValoracion = ruta.match(/^\/api\/peliculas\/([^/]+)\/valoracion$/);
         const rutaLista = ruta.match(/^\/api\/listas(?:\/([^/]+)(?:\/peliculas\/([^/]+))?)?$/);
 
-        if (rutaValoracion || rutaLista) {
+        // «resenas» es la lectura pública; «resena», la gestión de la propia.
+        const rutaResena = ruta.match(/^\/api\/peliculas\/([^/]+)\/(resenas?)$/);
+        // Moderación: retirar la reseña de otra cuenta, solo para administradores.
+        const rutaModeracion = ruta.match(/^\/api\/peliculas\/([^/]+)\/resenas\/([^/]+)$/);
+
+        if (rutaValoracion || rutaLista || rutaResena || rutaModeracion) {
           const [, listaId, peliculaLista] = rutaLista ?? [];
           let permitidos = ["GET", "PUT", "DELETE"];
-          if (peliculaLista) permitidos = ["PUT", "DELETE"];
+          if (rutaModeracion) permitidos = ["DELETE"];
+          else if (peliculaLista) permitidos = ["PUT", "DELETE"];
+          else if (rutaResena) permitidos = rutaResena[2] === "resenas" ? ["GET"] : ["PUT", "DELETE"];
           else if (rutaLista && !listaId) permitidos = ["GET", "POST"];
           if (!permitidos.includes(metodo)) return metodoNoPermitido(respuesta, permitidos.join(", "));
 
-          // La cuenta sale siempre de la sesión: nadie llega a los datos de otra.
+          // La cuenta sale siempre de la sesión: nadie llega a los datos de otra, salvo la moderación.
           const usuario = await exigirUsuario(peticion);
           actividad.usuarioId = usuario.id;
           if (metodo !== "GET") comprobarCabeceraCliente(peticion);
           await limites.exigir("catalogoUsuario", usuario.id);
-          const admiteConsulta = metodo === "GET" && listaId;
+          const admiteConsulta = metodo === "GET" && (listaId || rutaResena);
           if (url.search && !(admiteConsulta && /^\?pagina=\d+$/.test(url.search))) {
             throw new ErrorHTTP(400, "Los parámetros de la consulta no son válidos.");
           }
@@ -741,6 +756,33 @@ async function exigirUsuario(peticion) {
               puntuacion = await valoraciones.obtener(usuario.id, peliculaId);
             }
             return responderJSON(respuesta, 200, { puntuacion, vista });
+          }
+
+          if (rutaModeracion) {
+            exigirAdministrador(usuario);
+            await resenas.retirar(rutaModeracion[2], validarId(rutaModeracion[1]));
+            evento = "resena_retirada";
+            actividad.objetivoId = rutaModeracion[2];
+            respuesta.writeHead(204, { "Cache-Control": "no-store" });
+            return respuesta.end();
+          }
+
+          if (rutaResena) {
+            const peliculaId = validarId(rutaResena[1]);
+            if (metodo === "GET") {
+              const pagina = validarPagina(url.searchParams.get("pagina") ?? "1");
+              return responderJSON(respuesta, 200, await resenas.listar(usuario.id, peliculaId, pagina,
+                { conAutorId: usuario.rol === "administrador" }));
+            }
+            if (metodo === "DELETE") {
+              await resenas.borrar(usuario.id, peliculaId);
+              return responderJSON(respuesta, 200, { propia: null });
+            }
+            const nueva = validarCuerpoResena(await leerJSON(peticion));
+            await limites.exigir("resenaUsuario", usuario.id);
+            await detalle.obtener(rutaResena[1]);
+            const vista = await marcarVistas(listas, usuario.id, [peliculaId]);
+            return responderJSON(respuesta, 200, { propia: await resenas.guardar(usuario.id, peliculaId, nueva), vista });
           }
 
           if (peliculaLista) {

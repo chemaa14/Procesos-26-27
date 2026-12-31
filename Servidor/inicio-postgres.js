@@ -7,6 +7,7 @@ import { crearServicioSugerencia } from "./sugerencia-pelicula.js";
 import { PeliculasRecientesPostgres } from "./peliculas-recientes-postgres.js";
 import { ValoracionesPostgres } from "./valoraciones-postgres.js";
 import { ListasPostgres } from "./listas-postgres.js";
+import { ResenasPostgres } from "./resenas-postgres.js";
 import { crearServicioRecomendaciones } from "./recomendador.js";
 import { crearCatalogoTMDB } from "./catalogo-tmdb.js";
 import { crearCorreo } from "./correo.js";
@@ -45,6 +46,7 @@ try {
   await pool.query("SELECT id, usuario_id, nombre, nombre_clave FROM listas LIMIT 0");
   await pool.query("SELECT lista_id, pelicula_id, anadida_en FROM listas_peliculas LIMIT 0");
   await pool.query("SELECT usuario_id, pelicula_id, anadida_en FROM peliculas_vistas LIMIT 0");
+  await pool.query("SELECT usuario_id, pelicula_id, texto, spoilers, creada_en, editada_en FROM resenas LIMIT 0");
   const correo = crearCorreo();
   const confirmaciones = new Confirmaciones({ repositorio: new ConfirmacionesPostgres(pool),
     correo, urlPublica: correo.urlPublica, registrarActividad });
@@ -73,7 +75,8 @@ const preferencias = new PreferenciasPlataformasPostgres(pool);
     : null;
   const aplicacion = crearAplicacion({ datos, confirmaciones, recuperaciones, registrarActividad,
     limites: new LimitesPostgres(pool), duracionMinimaCorreoMs: 3000,
-    valoraciones: new ValoracionesPostgres(pool), listas: new ListasPostgres(pool), google: crearGoogleOAuth(),
+    valoraciones: new ValoracionesPostgres(pool), listas: new ListasPostgres(pool),
+    resenas: new ResenasPostgres(pool), google: crearGoogleOAuth(),
     sesiones: new SesionesPostgres(pool), intentosOAuth: new IntentosOAuthPostgres(pool), catalogo, detalle, disponibilidad, plataformas, preferencias, recientes, recomendaciones, sugerencias });
   servidor = aplicacion.servidor;
 
