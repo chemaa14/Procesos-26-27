@@ -18,7 +18,7 @@ El hito 2 se adelanta al hito 1 a petición del alumno.
 | S4-01-T01 «¿Qué vemos hoy?» | Sí | Sí | [#30](https://github.com/chemaa14/Procesos-26-27/pull/30) | Sí | Sin cambios | Desplegado; validado por el alumno |
 | S4-02 Seguridad | Sí | Sí | [#37](https://github.com/chemaa14/Procesos-26-27/pull/37) | Sí | 010 aplicada | Desplegado: cabeceras y bloqueo al intento 11 comprobados el 30/12 |
 | S2-05 Valoraciones y listas | Sí | Sí | [#38](https://github.com/chemaa14/Procesos-26-27/pull/38) | Sí | 011 y 012 aplicadas | Desplegado el 30/12 |
-| S2-06 Reseñas | Sí | Sí | No | No | 013 pendiente | No |
+| S2-06 Reseñas | Sí | Sí | [#39](https://github.com/chemaa14/Procesos-26-27/pull/39) | No | 013 aplicada | No |
 
 Una rama por entrega, creada desde `main`; la actual es `sprint4/h3-resenas`. La navegación por
 secciones (S4-01-T04), prevista en el mismo hito, no está hecha.
@@ -112,7 +112,7 @@ pasaron a Hecho. El 30 de diciembre se añadieron tres tareas de listas y vistas
   diciembre, antes de desplegar S4-02. Detalle en [S4-02](S4-02-seguridad.md).
 - **Cloud SQL:** `sql/011-valoraciones.sql`, `sql/012-listas.sql` y sus permisos,
   aplicados el 30 de diciembre, antes de desplegar S2-05. Detalle en [S2-05](S2-05-valoraciones-y-listas.md).
-- **Cloud SQL, pendiente:** `sql/013-resenas.sql` y sus permisos, antes de desplegar
-  S2-06. Detalle en [S2-06](S2-06-resenas.md).
+- **Cloud SQL:** `sql/013-resenas.sql` y sus permisos, aplicados el 31 de diciembre, antes
+  de desplegar S2-06. Detalle en [S2-06](S2-06-resenas.md).
 - **`.env`, `.env.example`, Secret Manager, OAuth, Cloud Run y permisos de Google
   Cloud:** sin cambios. **Dependencias:** ninguna nueva.

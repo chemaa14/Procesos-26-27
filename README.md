@@ -226,8 +226,8 @@ Cloud SQL, con sus permisos, el 29 de diciembre de 2026, antes de desplegar el
 recomendador: el servidor no arranca si falta la tabla. La 010 se
 aplicó en Cloud SQL, con sus permisos, el 30 de diciembre de 2026. La 011
 y la 012 se aplicaron en Cloud SQL el 30/12/2026; en otra base, aplícalas antes de desplegar
-valoraciones y listas. La 013 está pendiente de aplicar en Cloud SQL y debe estarlo antes
-de desplegar las reseñas.
+valoraciones y listas. La 013 se aplicó en Cloud SQL el 31 de
+diciembre de 2026, antes de desplegar las reseñas.
 
 ## Variables de entorno
 

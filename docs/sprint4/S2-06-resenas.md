@@ -58,7 +58,8 @@ Pendiente de integrar y de comprobar en Cloud Run.
 
 ## Despliegue
 
-**Pendiente en Cloud SQL.** Antes de integrar, aplicar `sql/013-resenas.sql`: el servidor
+**Aplicada en Cloud SQL el 31 de diciembre de 2026**, con los permisos comprobados. En
+cualquier otra base hay que aplicar antes `sql/013-resenas.sql`: el servidor
 no arranca si falta la tabla. Permisos:
 
 ```sql
