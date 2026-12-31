@@ -56,7 +56,7 @@ colaboración entre el modelo grande de revisión (ChatGPT) y opencode.
 
 `npm.cmd test` no requiere PostgreSQL, TMDB, Gmail ni credenciales.
 `npm.cmd run test:postgres` requiere una base exclusiva con las migraciones
-001 a 006 y 008 a 012 aplicadas según el `package.json` actual (no existe 007 en esta
+001 a 006 y 008 a 013 aplicadas según el `package.json` actual (no existe 007 en esta
 rama; ver `README.md`).
 
 ## Convenciones

@@ -2,6 +2,7 @@ import { crearSelectorPlataformas } from "./selector-plataformas.js";
 import { crearPanelRecomendaciones } from "./panel-recomendaciones.js";
 import { crearPanelValoracion } from "./panel-valoracion.js";
 import { crearPanelListas } from "./panel-listas.js";
+import { crearPanelResenas } from "./panel-resenas.js";
 import {
   TEXTO_DISPONIBILIDAD_CARGANDO,
   TEXTO_DISPONIBILIDAD_FUENTE,
@@ -193,13 +194,21 @@ const panelRecomendaciones = crearPanelRecomendaciones(
   }
 );
 
+// Al puntuar o reseñar, el servidor marca la película como vista.
+function prepararMarcaVista(id) {
+  const cuenta = usuarioActual?.id;
+  return () => { if (usuarioActual?.id === cuenta) panelListas.marcarVistas([id]); };
+}
+
 const panelValoracion = crearPanelValoracion(document.getElementById("valoracion-pelicula"), {
   estaOcupado: () => ocupado,
   alCaducar: () => volverAlAccesoPorSesion(),
-  alPuntuar(id) {
-    const cuenta = usuarioActual?.id;
-    return () => { if (usuarioActual?.id === cuenta) panelListas.marcarVistas([id]); };
-  }
+  alPuntuar: prepararMarcaVista
+});
+const panelResenas = crearPanelResenas(document.getElementById("resenas-pelicula"), {
+  estaOcupado: () => ocupado,
+  alCaducar: () => volverAlAccesoPorSesion(),
+  alPublicar: prepararMarcaVista
 });
 const panelListas = crearPanelListas(
   document.getElementById("panel-listas"), document.getElementById("listas-ficha"),
@@ -213,6 +222,7 @@ const panelListas = crearPanelListas(
 function cerrarOpinion() {
   panelValoracion.cerrar();
   panelListas.cerrarPelicula();
+  panelResenas.cerrar();
 }
 
 function mostrarMensaje(texto, esError = false) {
@@ -231,6 +241,7 @@ function cambiarOcupado(valor) {
   panelRecomendaciones.actualizarControles();
   panelValoracion.actualizarControles();
   panelListas.actualizarControles();
+  panelResenas.actualizarControles();
   formRegistro.setAttribute("aria-busy", String(valor));
   formLogin.setAttribute("aria-busy", String(valor));
   formRecuperacion.setAttribute("aria-busy", String(valor));
@@ -247,6 +258,7 @@ function mostrarUsuario(usuario) {
   panelListas.cambiarUsuario(usuario);
 
   if (cambiaUsuario || !usuario) {
+    panelResenas.olvidarBorradores();
     limpiarCatalogoUI();
   }
   if (usuario && !generosCargados) void cargarGenerosSugerencia();
@@ -905,6 +917,7 @@ async function cargarDetalle(id) {
     void cargarDisponibilidad(ficha.id);
     panelValoracion.abrir(ficha.id);
     panelListas.abrirPelicula(ficha.id);
+    panelResenas.abrir(ficha.id);
   } catch (error) {
     if (!estadoCatalogoUI.esVigenteDetalle(solicitud) || !usuarioActual) {
       return;

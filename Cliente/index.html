@@ -283,7 +283,7 @@
     <section id="panel-listas" class="tarjeta" aria-labelledby="titulo-listas" hidden>
       <p class="etiqueta">Tu colección</p>
       <h2 id="titulo-listas">Mis listas</h2>
-      <p>En «Películas vistas» se guardan las que marques con «La he visto» o puntúes. Crea otras listas para agrupar películas como quieras. Solo tú puedes verlas.</p>
+      <p>En «Películas vistas» se guardan las que marques con «La he visto», puntúes o reseñes. Crea otras listas para agrupar películas como quieras. Solo tú puedes verlas.</p>
 
       <form id="form-lista" class="form-lista" novalidate>
         <div class="campo">
@@ -495,6 +495,45 @@
               hidden
             >Consultar opciones en TMDB</a>
           </div>
+        </section>
+
+        <section id="resenas-pelicula" class="opinion-pelicula" aria-labelledby="titulo-resenas" hidden>
+          <h4 id="titulo-resenas">Reseñas</h4>
+
+          <form id="form-resena" class="form-resena" novalidate hidden>
+            <label for="texto-resena">Tu reseña</label>
+            <textarea id="texto-resena" name="texto" rows="5" required
+              aria-describedby="aviso-resena contador-resena"></textarea>
+            <p id="contador-resena" class="ayuda"></p>
+            <label class="opcion-lista" for="spoilers-resena">
+              <input id="spoilers-resena" name="spoilers" type="checkbox">
+              <span>Contiene spoilers</span>
+            </label>
+            <p id="aviso-resena" class="ayuda"></p>
+            <div class="acciones-resena">
+              <button id="publicar-resena" class="boton boton-primario" type="submit">Publicar reseña</button>
+              <button id="cancelar-resena" class="boton boton-secundario" type="button" hidden>Cancelar</button>
+            </div>
+          </form>
+
+          <div id="resena-propia" class="resena" role="group" aria-labelledby="titulo-resena-propia" hidden>
+            <strong id="titulo-resena-propia">Tu reseña</strong>
+            <div id="contenido-resena-propia"></div>
+            <div class="acciones-resena">
+              <button id="editar-resena" class="boton boton-secundario" type="button">Editar</button>
+              <button id="borrar-resena" class="boton boton-secundario" type="button">Borrar</button>
+            </div>
+          </div>
+          <p id="mensaje-resena" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>
+
+          <p id="estado-resenas" class="mensaje-local" role="status" aria-live="polite"></p>
+          <button id="reintentar-resenas" class="boton boton-secundario" type="button" hidden>Reintentar reseñas</button>
+          <ul id="lista-resenas" class="lista-resenas" aria-label="Reseñas de otros usuarios"></ul>
+          <nav id="paginacion-resenas" class="paginacion-lista" aria-label="Páginas de reseñas" hidden>
+            <button id="resenas-anterior" class="boton boton-secundario" type="button">Anterior</button>
+            <span id="pagina-resenas" aria-live="polite"></span>
+            <button id="resenas-siguiente" class="boton boton-secundario" type="button">Siguiente</button>
+          </nav>
         </section>
       </div>
 

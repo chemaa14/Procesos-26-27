@@ -34,6 +34,7 @@ Las migraciones reales de esta rama son `sql/001-usuarios.sql` a
 `sql/009-peliculas-recientes.sql` (Sprint 4, aplicada en Cloud SQL el 29/12/2026) y
 `sql/010-limites-peticiones.sql` (Sprint 4, aplicada en Cloud SQL el 30/12/2026).
 `sql/011-valoraciones.sql` y `sql/012-listas.sql` (Sprint 4) se aplicaron en Cloud SQL el 30/12/2026.
+`sql/013-resenas.sql` (Sprint 4) se aplicó en Cloud SQL el 31 de diciembre de 2026.
 No existe `007` en esta rama.
 
 | Migración | Objeto observable |
@@ -49,6 +50,7 @@ No existe `007` en esta rama.
 | 010 | Tabla `limites_peticiones`, contadores contra abuso compartidos entre instancias. |
 | 011 | Tabla `valoraciones`, una puntuación de 1 a 10 por cuenta y película. |
 | 012 | Tablas `listas`, `listas_peliculas` y `peliculas_vistas`, privadas de cada cuenta. |
+| 013 | Tabla `resenas`, una por cuenta y película, visible para usuarios con sesión. |
 
 El CI aplica exactamente esas migraciones antes de ejecutar las pruebas con
 PostgreSQL. La convergencia del esquema en Cloud SQL no se deduce del

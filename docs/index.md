@@ -69,7 +69,7 @@ incorporan sus decisiones de stack.
 - Totales de actividad al 9 de diciembre: 15 publicaciones externas en 9
   repositorios distintos (8 issues y 7 PR). Son conteos, no una calificación.
 - No existe la migración 007 en esta rama. Las migraciones aplicables son 001 a
-  006 y 008 a 012 (Sprint 4).
+  006 y 008 a 013 (Sprint 4).
 - Discussions está activado en el repositorio, pero no se afirma una participación
   concreta ni estrellas no verificadas.
 - Las referencias a Querencia, Letterboxd o JustWatch son organizativas o

@@ -7,7 +7,7 @@
 - **Backlog completo:** [CineMatch_Sprint4_Backlog_propuesta.xlsx](CineMatch_Sprint4_Backlog_propuesta.xlsx).
   Los puntos son una propuesta de tamaño relativo, no horas.
 
-## Estado al 30 de diciembre de 2026
+## Estado al 31 de diciembre de 2026
 
 El hito 2 se adelanta al hito 1 a petición del alumno.
 
@@ -17,15 +17,17 @@ El hito 2 se adelanta al hito 1 a petición del alumno.
 | S2-04 Tres recomendaciones personalizadas | Sí | Sí | [#36](https://github.com/chemaa14/Procesos-26-27/pull/36) | Sí | 009 aplicada | Desplegado; validado por el alumno |
 | S4-01-T01 «¿Qué vemos hoy?» | Sí | Sí | [#30](https://github.com/chemaa14/Procesos-26-27/pull/30) | Sí | Sin cambios | Desplegado; validado por el alumno |
 | S4-02 Seguridad | Sí | Sí | [#37](https://github.com/chemaa14/Procesos-26-27/pull/37) | Sí | 010 aplicada | Desplegado: cabeceras y bloqueo al intento 11 comprobados el 30/12 |
-| S2-05 Valoraciones y listas | Sí | Sí | [#38](https://github.com/chemaa14/Procesos-26-27/pull/38) | No | 011 y 012 aplicadas | No |
+| S2-05 Valoraciones y listas | Sí | Sí | [#38](https://github.com/chemaa14/Procesos-26-27/pull/38) | Sí | 011 y 012 aplicadas | Desplegado el 30/12 |
+| S2-06 Reseñas | Sí | Sí | [#39](https://github.com/chemaa14/Procesos-26-27/pull/39) | No | 013 aplicada | No |
 
-Rama: `sprint4/h2-recomendador`, creada desde `main` (`a49889a`). La navegación por
+Una rama por entrega, creada desde `main`; la actual es `sprint4/h3-resenas`. La navegación por
 secciones (S4-01-T04), prevista en el mismo hito, no está hecha.
 
 - [S2-03 — Tres últimas películas vistas](S2-03-peliculas-recientes.md)
 - [S2-04 — Recomendador](S2-04-recomendador.md)
 - [S4-02 — Refuerzo de seguridad](S4-02-seguridad.md)
 - [S2-05 — Valoraciones y listas](S2-05-valoraciones-y-listas.md)
+- [S2-06 — Reseñas](S2-06-resenas.md)
 
 ## Integración de la PR #30 (S4-01-T01)
 
@@ -53,8 +55,8 @@ sesión y la autorización del alumno, en la base `cinematch` de `cinematch-db`.
 - **Después:** tabla vacía con sus claves y restricciones; `cinematch_app` tiene
   `SELECT`, `INSERT` y `DELETE`, y no `UPDATE` ni `TRUNCATE`.
 - **Aplicación publicada:** siguió respondiendo tras la migración y sirve el
-  recomendador desde la integración de la PR #36. El alumno la integró el mismo día,
-  sin agotar las 48 horas de revisión previstas, y confirmó que funciona.
+  recomendador desde la integración de la PR #36. El alumno la integró el mismo día
+  y confirmó que funciona.
 
 ## Registro en DoneTonic
 
@@ -66,7 +68,7 @@ pasaron a Hecho. El 30 de diciembre se añadieron tres tareas de listas y vistas
 |---|---|---|---|---|
 | S2-03 | P23 | T72–T76 | Sprint 2, replanificado | Hecho |
 | S2-04 | P25 | T77–T84 | Sprint 2, replanificado | Hecho |
-| S2-05 | P26 | T85–T89, T131–T133 | Sprint 2, replanificado; T131–T133 (listas y vistas) añadidas el 30/12 a petición del alumno | Verificando |
+| S2-05 | P26 | T85–T89, T131–T133 | Sprint 2, replanificado; T131–T133 (listas y vistas) añadidas el 30/12 a petición del alumno | Hecho |
 | S2-06 | P27 | T96–T101 | Sprint 2, replanificado | Pendiente |
 | S4-01 | P37 | T111–T123 | Nuevo | T111–T113 en Hecho; resto pendiente |
 | S4-02 | P38 | T124–T130 | Nuevo | T124–T128 en Hecho; T129 y T130 pendientes |
@@ -110,5 +112,7 @@ pasaron a Hecho. El 30 de diciembre se añadieron tres tareas de listas y vistas
   diciembre, antes de desplegar S4-02. Detalle en [S4-02](S4-02-seguridad.md).
 - **Cloud SQL:** `sql/011-valoraciones.sql`, `sql/012-listas.sql` y sus permisos,
   aplicados el 30 de diciembre, antes de desplegar S2-05. Detalle en [S2-05](S2-05-valoraciones-y-listas.md).
+- **Cloud SQL:** `sql/013-resenas.sql` y sus permisos, aplicados el 31 de diciembre, antes
+  de desplegar S2-06. Detalle en [S2-06](S2-06-resenas.md).
 - **`.env`, `.env.example`, Secret Manager, OAuth, Cloud Run y permisos de Google
   Cloud:** sin cambios. **Dependencias:** ninguna nueva.
