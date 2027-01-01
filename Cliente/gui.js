@@ -3,6 +3,7 @@ import { crearPanelRecomendaciones } from "./panel-recomendaciones.js";
 import { crearPanelValoracion } from "./panel-valoracion.js";
 import { crearPanelListas } from "./panel-listas.js";
 import { crearPanelResenas } from "./panel-resenas.js";
+import { SECCIONES, crearNavegacion } from "./navegacion.js";
 import {
   TEXTO_DISPONIBILIDAD_CARGANDO,
   TEXTO_DISPONIBILIDAD_FUENTE,
@@ -103,6 +104,11 @@ const listaUsuarios = document.getElementById("lista-usuarios");
 const estadoListado = document.getElementById("estado-listado");
 const botonActualizar = document.getElementById("actualizar-usuarios");
 
+const enlacesNavegacion = document.getElementById("navegacion");
+const enlaceAdmin = document.getElementById("enlace-admin");
+const atribucion = document.getElementById("atribucion-tmdb");
+const avisoRecientes = document.getElementById("aviso-recientes");
+const textoAvisoRecientes = document.getElementById("texto-aviso-recientes");
 const panelCatalogo = document.getElementById("panel-catalogo");
 const formBusqueda = document.getElementById("form-busqueda");
 const busquedaTitulo = document.getElementById("busqueda-titulo");
@@ -164,6 +170,7 @@ let reintentoBusqueda = null;
 let detallePendiente = null;
 let disponibilidadPendiente = null;
 let focoDetalle = null;
+let fichaEnEspera = null; // Ficha pedida mientras la aplicación estaba ocupada.
 let cargandoSugerencia = false;
 let solicitudSugerencia = 0;
 let ultimaSugerencia = null;
@@ -219,6 +226,52 @@ const panelListas = crearPanelListas(
   }
 );
 
+const posiciones = new Map(); // Altura a la que se dejó cada apartado al abrir una ficha.
+const navegacion = crearNavegacion(window, { alCambiar: mostrarSeccion });
+
+function pintarSecciones(visible) {
+  for (const zona of document.querySelectorAll("[data-seccion]")) {
+    zona.hidden = zona.dataset.seccion !== visible;
+  }
+  for (const enlace of enlacesNavegacion.querySelectorAll("a")) {
+    if (enlace.getAttribute("href") === `#/${visible}`) enlace.setAttribute("aria-current", "page");
+    else enlace.removeAttribute("aria-current");
+  }
+  enlacesNavegacion.hidden = atribucion.hidden = visible === null;
+  document.title = visible && SECCIONES[visible] ? `${SECCIONES[visible]} · CineMatch` : "CineMatch";
+}
+
+function enfocarSeccion() {
+  if (!navegacion.ruta || navegacion.ruta.seccion === "pelicula") return;
+  document.querySelector(`[data-seccion="${navegacion.ruta.seccion}"] h2`)?.focus({ preventScroll: true });
+}
+
+function mostrarSeccion(ruta, anterior) {
+  const origen = focoDetalle;
+  if (anterior) {
+    if (anterior.seccion !== "pelicula") posiciones.set(anterior.seccion, window.scrollY);
+    mostrarMensaje("");
+    cancelarSugerencia();
+  }
+  if (anterior?.seccion === "pelicula") cerrarDetalle();
+  pintarSecciones(ruta.seccion);
+
+  if (ruta.seccion === "pelicula") {
+    window.scrollTo(0, 0);
+    abrirFicha(ruta.peliculaId);
+    return;
+  }
+  // Al volver de una ficha se recupera la tarjeta desde la que se abrió.
+  const zona = document.querySelector(`[data-seccion="${ruta.seccion}"]`);
+  if (anterior?.seccion === "pelicula" && origen?.isConnected && zona?.contains(origen)) {
+    window.scrollTo(0, posiciones.get(ruta.seccion) ?? 0);
+    origen.focus({ preventScroll: true });
+    return;
+  }
+  window.scrollTo(0, 0);
+  if (anterior) enfocarSeccion();
+}
+
 function cerrarOpinion() {
   panelValoracion.cerrar();
   panelListas.cerrarPelicula();
@@ -242,6 +295,7 @@ function cambiarOcupado(valor) {
   panelValoracion.actualizarControles();
   panelListas.actualizarControles();
   panelResenas.actualizarControles();
+  if (!valor && fichaEnEspera !== null && usuarioActual) abrirFicha(fichaEnEspera);
   formRegistro.setAttribute("aria-busy", String(valor));
   formLogin.setAttribute("aria-busy", String(valor));
   formRecuperacion.setAttribute("aria-busy", String(valor));
@@ -263,7 +317,7 @@ function mostrarUsuario(usuario) {
   }
   if (usuario && !generosCargados) void cargarGenerosSugerencia();
 
-  panelAdmin.hidden = usuario?.rol !== "administrador";
+  enlaceAdmin.hidden = panelAdmin.hidden = usuario?.rol !== "administrador";
   panelCatalogo.hidden = !usuario;
   rolUsuario.textContent = usuario ? `Rol: ${usuario.rol}` : "";
   listaUsuarios.replaceChildren();
@@ -282,6 +336,8 @@ function mostrarUsuario(usuario) {
     : "No has iniciado sesión.";
 
   actualizarControlesCatalogo();
+  if (!usuario) pintarSecciones(null);
+  navegacion.cambiarUsuario(usuario);
 }
 
 async function comprobarServidor() {
@@ -329,7 +385,8 @@ function cerrarFormularioRecuperacion() {
 function mostrarPanelRestablecer() {
   panelRestablecer.hidden = false;
   acceso.hidden = true;
-  panelUsuario.hidden = true;
+  navegacion.cambiarUsuario(null);
+  pintarSecciones(null);
   estadoRestablecer.textContent = "";
   ocultarErrorRestablecer();
   guardarRestablecer.disabled = false;
@@ -626,7 +683,9 @@ function limpiarCatalogoUI() {
   cargandoDetalle = false;
   reintentoBusqueda = null;
   detallePendiente = null;
-  focoDetalle = null;
+  focoDetalle = fichaEnEspera = null;
+  posiciones.clear();
+  avisoRecientes.hidden = true;
 
   formBusqueda.reset();
   formSugerencia.reset();
@@ -728,7 +787,12 @@ function crearResultado(pelicula) {
   boton.dataset.pelicula = String(pelicula?.id);
   boton.dataset.titulo = textoTitulo(pelicula?.titulo);
   boton.addEventListener("click", () => {
-    if (boton.getAttribute("aria-disabled") !== "true") panelRecomendaciones.anadir(pelicula);
+    if (boton.getAttribute("aria-disabled") === "true") return;
+    const resultado = panelRecomendaciones.anadir(pelicula);
+    if (!resultado) return;
+    avisoRecientes.hidden = false;
+    textoAvisoRecientes.textContent = resultado.texto;
+    avisoRecientes.classList.toggle("error", resultado.error);
   });
   item.append(boton);
   return item;
@@ -803,6 +867,7 @@ function renderizarDetalle(ficha) {
   detalleGeneros.textContent = textoGeneros(ficha?.generos);
   detalleSinopsis.textContent = textoSinopsis(ficha?.sinopsis);
   pintarTrailer(ficha?.trailer);
+  document.title = `${titulo} · CineMatch`;
   detalleContenido.hidden = false;
   estadoDetalle.textContent = "";
   ocultarErrorDetalle();
@@ -821,7 +886,9 @@ function volverAlAccesoPorSesion() {
 async function ejecutarBusqueda(consulta, solicitudExistente = null) {
   if (!usuarioActual || ocupado) return;
 
-  cerrarDetalle({ restaurarFoco: false });
+  navegacion.ir({ seccion: "buscar" });
+  cancelarSugerencia();
+  avisoRecientes.hidden = true;
 
   const solicitud = solicitudExistente ??
     estadoCatalogoUI.iniciarBusqueda(
@@ -913,7 +980,7 @@ async function cargarDetalle(id) {
     if (!estadoCatalogoUI.confirmarDetalle(solicitud, ficha)) return;
 
     renderizarDetalle(ficha);
-    detalleTitulo.focus();
+    detalleTitulo.focus({ preventScroll: true });
     void cargarDisponibilidad(ficha.id);
     panelValoracion.abrir(ficha.id);
     panelListas.abrirPelicula(ficha.id);
@@ -973,14 +1040,20 @@ function abrirDetalle(pelicula, boton) {
   cancelarSugerencia();
   cancelarBusqueda();
   focoDetalle = boton ?? null;
-  resultados.hidden = true;
-  detallePelicula.hidden = false;
-  detallePelicula.focus();
-  cargarDetalle(pelicula.id);
+  navegacion.ir({ seccion: "pelicula", peliculaId: pelicula.id });
 }
 
-function cerrarDetalle({ restaurarFoco = true } = {}) {
-  cancelarSugerencia();
+function abrirFicha(id) {
+  // Al entrar o recargar, la sesión aún se está comprobando.
+  fichaEnEspera = ocupado ? id : null;
+  if (ocupado) return;
+  detallePelicula.hidden = false;
+  detallePelicula.focus({ preventScroll: true });
+  void cargarDetalle(id);
+}
+
+function cerrarDetalle() {
+  fichaEnEspera = null;
   estadoCatalogoUI.cerrarDetalle();
   cargandoDetalle = false;
   detallePendiente = null;
@@ -997,17 +1070,8 @@ function cerrarDetalle({ restaurarFoco = true } = {}) {
   limpiarDisponibilidadUI();
   cerrarOpinion();
   ocultarErrorDetalle();
-
-  const busqueda = estadoCatalogoUI.busqueda;
-  resultados.hidden = !busqueda || busqueda.peliculas.length === 0;
-  actualizarControlesCatalogo();
-
-  const destino = focoDetalle;
   focoDetalle = null;
-
-  if (restaurarFoco && destino?.isConnected) {
-    destino.focus();
-  }
+  actualizarControlesCatalogo();
 }
 
 function irAPagina(direccion) {
@@ -1165,12 +1229,23 @@ botonReintentarDisponibilidad.addEventListener("click", () => {
   cargarDisponibilidad(disponibilidadPendiente.id);
 });
 
-botonVolver.addEventListener("click", () => cerrarDetalle());
+function volverDeFicha() {
+  cancelarSugerencia();
+  if (navegacion.ruta?.seccion === "pelicula") navegacion.volver();
+}
+
+botonVolver.addEventListener("click", volverDeFicha);
+
+// Un enlace normal cambiaría la dirección del apartado abierto.
+document.getElementById("salto-contenido").addEventListener("click", evento => {
+  evento.preventDefault();
+  document.getElementById("contenido").focus();
+});
 
 detallePelicula.addEventListener("keydown", evento => {
   if (evento.key === "Escape") {
     evento.preventDefault();
-    cerrarDetalle();
+    volverDeFicha();
   }
 });
 
@@ -1217,7 +1292,7 @@ formLogin.addEventListener("submit", async evento => {
     mostrarUsuario(usuario);
     if (usuario?.rol === "administrador") await cargarUsuarios();
     if (usuarioActual) mostrarMensaje("Has iniciado sesión correctamente.");
-    bienvenida.focus();
+    enfocarSeccion();
   } catch (error) {
     mostrarMensaje(error.message, true);
   } finally {
@@ -1240,6 +1315,7 @@ botonSalir.addEventListener("click", async () => {
     formRegistro.reset();
     formLogin.reset();
     mostrarUsuario(null);
+    navegacion.olvidar();
     mostrarMensaje("Has cerrado sesión.");
     salidaCorrecta = true;
   } catch (error) {
@@ -1281,6 +1357,7 @@ botonEliminar.addEventListener("click", async () => {
     formRegistro.reset();
     formLogin.reset();
     mostrarUsuario(null);
+    navegacion.olvidar();
 
     mostrarMensaje("Tu cuenta ha sido eliminada y tus sesiones se han cerrado.");
     volverAlAcceso = true;

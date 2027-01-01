@@ -33,7 +33,7 @@ limita a rutas y pruebas presentes en esta rama.
 |---|---|---|
 | CM-RF-15 | Listas personales y su persistencia. | Sprint 4: integrado con la PR #38. Ver [S2-05](sprint4/S2-05-valoraciones-y-listas.md). Las PR #24 y #27 se cerraron sin integrar. |
 | CM-RF-16 | Recomendaciones personalizadas de películas. | Sprint 4: integrado mediante el PR #36. Reglas en [S2-04](sprint4/S2-04-recomendador.md). No confundir con la sugerencia aleatoria de película del PR #30 (CM-RF-20). |
-| CM-RF-17 | Reseñas y valoraciones. | Valoraciones: integradas en el Sprint 4 con la PR #38 ([S2-05](sprint4/S2-05-valoraciones-y-listas.md)). Reseñas: implementadas en rama, pendientes de integrar ([S2-06](sprint4/S2-06-resenas.md)). No se generan reseñas ni puntuaciones ficticias. |
+| CM-RF-17 | Reseñas y valoraciones. | Valoraciones: integradas en el Sprint 4 con la PR #38 ([S2-05](sprint4/S2-05-valoraciones-y-listas.md)). Reseñas: integradas en el Sprint 4 con la PR #39 ([S2-06](sprint4/S2-06-resenas.md)). No se generan reseñas ni puntuaciones ficticias. |
 | CM-RF-18 | Historial de actividad y funciones sociales. | Fuera de alcance; no hay rutas ni tablas asociadas en esta rama. |
 | CM-RF-21 | Tres últimas películas vistas por cuenta. | Sprint 4: integrado mediante el PR #36. Ver [S2-03](sprint4/S2-03-peliculas-recientes.md). |
 | CM-RF-20 | Sugerencia aleatoria de película. | Sprint 4: integrada mediante el PR #30, con las correcciones de su revisión. Pruebas en `test/sugerencia-pelicula.test.js`, `test/api-sugerencia.test.js`, `test/sugerencia-cliente.test.js` y `test/gui-carreras.test.js`. No es una recomendación personalizada. |

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { crearVentana } from "../integracion/ventana-falsa.js";
 
 // Ejecuta el gui.js real sobre un DOM mínimo y con respuestas que se resuelven a mano.
 class Elemento {
@@ -30,13 +31,16 @@ globalThis.document = {
   getElementById: elemento, createElement: () => new Elemento(), createTextNode: () => new Elemento(),
   querySelectorAll: () => [], querySelector: () => null, addEventListener() {}
 };
-globalThis.window = { location: { href: "http://localhost/" }, history: { replaceState() {} }, addEventListener() {} };
+globalThis.window = crearVentana();
+globalThis.FormData = class { *[Symbol.iterator]() {} };
 
 const json = (datos, estado = 200) => new Response(JSON.stringify(datos),
   { status: estado, headers: { "Content-Type": "application/json" } });
 const pendientes = [];
 globalThis.fetch = ruta => {
   if (ruta === "/api/sesion") return Promise.resolve(json({ usuario: { id: "u1", nombre: "Ana", email: "a@b.es", rol: "usuario" },
+    id: "u1", nombre: "Ana", email: "a@b.es", rol: "usuario" }));
+  if (ruta === "/api/login") return Promise.resolve(json({ usuario: { id: "u1", nombre: "Ana", email: "a@b.es", rol: "usuario" },
     id: "u1", nombre: "Ana", email: "a@b.es", rol: "usuario" }));
   if (!/^\/api\/(sugerencia|peliculas)/.test(ruta)) return Promise.resolve(json({}));
   return new Promise(resolver => pendientes.push({ ruta, responder: datos => resolver(json(datos)) }));
@@ -120,7 +124,7 @@ test("carrera: pedir una sugerencia descarta la búsqueda pendiente", async () =
   await turno();
   assert.equal(fichasPedidas(), antes + 1);
   assert.equal(elemento("detalle-pelicula").hidden, false);
-  assert.equal(elemento("resultados").hidden, true);
+  assert.ok(window.location.href.endsWith("#/pelicula/77"));
 });
 
 test("carrera: tras cerrar sesión no se abre la sugerencia pendiente", async () => {
@@ -131,4 +135,33 @@ test("carrera: tras cerrar sesión no se abre la sugerencia pendiente", async ()
   await turno();
   assert.equal(fichasPedidas(), antes);
   assert.equal(elemento("panel-catalogo").hidden, true);
+});
+
+test("ficha: tiene dirección propia y Atrás vuelve a los resultados sin que reaparezca", async () => {
+  elemento("cerrar-sesion").emitir("click");
+  await turno();
+  assert.equal(window.location.href, "http://localhost/");
+  elemento("form-login").emitir("submit");
+  await turno();
+  buscar("Matrix").responder(pagina("Matrix"));
+  await turno();
+  const tarjeta = elemento("lista-peliculas").hijos[0].hijos[0];
+  tarjeta.emitir("click");
+  assert.ok(window.location.href.endsWith("#/pelicula/603"));
+  const ficha = ultima("/api/peliculas/603");
+  window.history.back();
+  assert.ok(window.location.href.endsWith("#/buscar"));
+  assert.equal(elemento("resultados").hidden, false);
+  ficha.responder({ id: 603, titulo: "Matrix" }); // Llega tarde.
+  await turno();
+  assert.equal(elemento("detalle-contenido").hidden, true);
+});
+
+test("carrera: cambiar de apartado descarta la sugerencia pendiente", async () => {
+  const antes = fichasPedidas(), sugerencia = sugerir();
+  window.irAEnlace("#/listas");
+  sugerencia.responder(sugerida);
+  await turno();
+  assert.equal(fichasPedidas(), antes);
+  assert.ok(window.location.href.endsWith("#/listas"));
 });

@@ -54,7 +54,7 @@ Errores `RESENA_INVALIDA` (400) y `RESENA_NO_ENCONTRADA` (404). Límite: 30 publ
   teclado y 320 px sin desbordamiento.
 
 Resultado del 31 de diciembre de 2026: 399 pruebas generales y 44 de PostgreSQL superadas.
-Pendiente de integrar y de comprobar en Cloud Run.
+Integrada con la PR #39 y desplegada el 31 de diciembre de 2026; el alumno la validó en la web publicada.
 
 ## Despliegue
 
