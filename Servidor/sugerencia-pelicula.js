@@ -137,7 +137,7 @@ function normalizarCandidatas(resultados) {
   return peliculas;
 }
 
-function normalizarPagina(datos) {
+export function normalizarPagina(datos) {
   if (!datos || typeof datos !== "object" || Array.isArray(datos) ||
       !Number.isSafeInteger(datos.page) || datos.page < 1 ||
       !Number.isSafeInteger(datos.total_pages) || datos.total_pages < 0 ||
@@ -152,7 +152,7 @@ function normalizarPagina(datos) {
   };
 }
 
-function plataformasDe(preferencias) {
+export function plataformasDe(preferencias) {
   const plataformas = preferencias?.plataformas;
   if (!Array.isArray(plataformas) ||
       plataformas.some(id => !Number.isSafeInteger(id) || id < 1 || id > ID_PELICULA_MAXIMO)) {

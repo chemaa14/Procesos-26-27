@@ -84,8 +84,10 @@ base de datos.
   [S2-05](docs/sprint4/S2-05-valoraciones-y-listas.md).
 - **S2-06:** reseñas con marca de spoilers y retirada por administradores, integradas con la PR #39. Detalle en
   [S2-06](docs/sprint4/S2-06-resenas.md).
-- **S4-01-T04:** navegación por apartados y buscador en los huecos de las tres últimas, en la rama
-  `sprint4/h3-navegacion`. Detalle en [S4-01](docs/sprint4/S4-01-navegacion.md).
+- **S4-01-T04:** navegación por apartados y buscador en los huecos de las tres últimas, mediante el
+  [PR #40](https://github.com/chemaa14/Procesos-26-27/pull/40). Detalle en [S4-01-T04](docs/sprint4/S4-01-navegacion.md).
+- **S4-01-T05:** películas de tus plataformas y de la cartelera al entrar, en la rama
+  `sprint4/h5-portada`. Detalle en [S4-01-T05](docs/sprint4/S4-01-portada.md).
 
 ### Límites de alcance
 
@@ -374,6 +376,7 @@ el botón Atrás del navegador.
 | GET `/api/peliculas` | Sesión válida; búsqueda paginada |
 | GET `/api/peliculas/:id` | Sesión válida; ficha normalizada |
 | GET `/api/peliculas/:id/disponibilidad` | Sesión válida; disponibilidad en España |
+| GET `/api/portada` | Sesión válida; películas de las plataformas propias y de la cartelera |
 | GET `/api/sugerencia` | Sesión válida; película aleatoria de las plataformas propias |
 | GET `/api/generos` | Sesión válida; géneros de películas de TMDB |
 | GET `/api/plataformas` | Sesión válida; catálogo de plataformas |

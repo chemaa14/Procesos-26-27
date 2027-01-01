@@ -208,6 +208,10 @@ export function obtenerGeneros() {
   return realizarPeticion("/api/generos");
 }
 
+export function obtenerPortada() {
+  return realizarPeticion("/api/portada");
+}
+
 export function obtenerRecientes() {
   return realizarPeticion("/api/recientes");
 }
