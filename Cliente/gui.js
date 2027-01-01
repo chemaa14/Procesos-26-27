@@ -3,6 +3,7 @@ import { crearPanelRecomendaciones } from "./panel-recomendaciones.js";
 import { crearPanelValoracion } from "./panel-valoracion.js";
 import { crearPanelListas } from "./panel-listas.js";
 import { crearPanelResenas } from "./panel-resenas.js";
+import { crearPanelPortada } from "./panel-portada.js";
 import { SECCIONES, crearNavegacion } from "./navegacion.js";
 import {
   TEXTO_DISPONIBILIDAD_CARGANDO,
@@ -107,6 +108,7 @@ const botonActualizar = document.getElementById("actualizar-usuarios");
 const enlacesNavegacion = document.getElementById("navegacion");
 const enlaceAdmin = document.getElementById("enlace-admin");
 const atribucion = document.getElementById("atribucion-tmdb");
+const botonQuitarBusqueda = document.getElementById("quitar-busqueda");
 const avisoRecientes = document.getElementById("aviso-recientes");
 const textoAvisoRecientes = document.getElementById("texto-aviso-recientes");
 const panelCatalogo = document.getElementById("panel-catalogo");
@@ -181,6 +183,7 @@ const selectorPlataformas = crearSelectorPlataformas(document.getElementById("pa
   alCaducar: () => volverAlAccesoPorSesion(),
   alGuardar: () => {
     cancelarSugerencia("Has cambiado tus plataformas. Vuelve a pedir una sugerencia.");
+    panelPortada.recargar();
     panelRecomendaciones.descartarRecomendaciones(
       "Has cambiado tus plataformas. Vuelve a pedir recomendaciones."
     );
@@ -188,6 +191,12 @@ const selectorPlataformas = crearSelectorPlataformas(document.getElementById("pa
       void cargarDisponibilidad(estadoCatalogoUI.detalle.id);
     }
   }
+});
+
+const panelPortada = crearPanelPortada(document.getElementById("portada"), {
+  estaOcupado: () => ocupado,
+  alCaducar: () => volverAlAccesoPorSesion(),
+  crearTarjeta
 });
 
 const panelRecomendaciones = crearPanelRecomendaciones(
@@ -295,6 +304,7 @@ function cambiarOcupado(valor) {
   panelValoracion.actualizarControles();
   panelListas.actualizarControles();
   panelResenas.actualizarControles();
+  panelPortada.actualizarControles();
   if (!valor && fichaEnEspera !== null && usuarioActual) abrirFicha(fichaEnEspera);
   formRegistro.setAttribute("aria-busy", String(valor));
   formLogin.setAttribute("aria-busy", String(valor));
@@ -310,6 +320,7 @@ function mostrarUsuario(usuario) {
   selectorPlataformas.cambiarUsuario(usuario);
   panelRecomendaciones.cambiarUsuario(usuario);
   panelListas.cambiarUsuario(usuario);
+  panelPortada.cambiarUsuario(usuario);
 
   if (cambiaUsuario || !usuario) {
     panelResenas.olvidarBorradores();
@@ -475,6 +486,12 @@ function actualizarControlesCatalogo() {
   botonSiguiente.disabled = !habilitado || cargandoBusqueda ||
     !estadoCatalogoUI.puedeSiguiente();
   botonVolver.disabled = !habilitado;
+  botonQuitarBusqueda.disabled = !habilitado;
+
+  // La portada deja sitio a la búsqueda, también si no encuentra nada o falla.
+  const buscando = cargandoBusqueda || Boolean(estadoCatalogoUI.busqueda || reintentoBusqueda);
+  panelPortada.mostrar(!buscando);
+  botonQuitarBusqueda.hidden = !buscando;
   botonReintentarCatalogo.disabled = !habilitado || cargandoBusqueda;
   botonReintentarDetalle.disabled = !habilitado || cargandoDetalle;
   botonReintentarDisponibilidad.disabled = !habilitado || cargandoDisponibilidad;
@@ -1028,6 +1045,21 @@ function cancelarBusqueda() {
   if (estadoCatalogoUI.busqueda) renderizarResultados();
   actualizarControlesCatalogo();
 }
+
+function quitarBusqueda() {
+  cancelarSugerencia();
+  estadoCatalogoUI.limpiar();
+  cargandoBusqueda = false;
+  reintentoBusqueda = null;
+  formBusqueda.reset();
+  listaPeliculas.replaceChildren();
+  resultados.hidden = avisoRecientes.hidden = true;
+  estadoCatalogo.textContent = "";
+  ocultarErrorCatalogo();
+  actualizarControlesCatalogo();
+  busquedaTitulo.focus();
+}
+botonQuitarBusqueda.addEventListener("click", quitarBusqueda);
 
 function abrirDetalle(pelicula, boton) {
   if (ocupado || !usuarioActual) return;

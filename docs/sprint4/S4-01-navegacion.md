@@ -7,7 +7,7 @@ sin migraciones, variables, dependencias ni rutas nuevas de la API.
 
 | Apartado | Dirección | Contenido |
 |---|---|---|
-| Buscar | `#/buscar` | Buscador y «¿Qué vemos hoy?»; es la portada |
+| Buscar | `#/buscar` | Buscador, [películas al entrar](S4-01-portada.md) y «¿Qué vemos hoy?»; es la portada |
 | Para ti | `#/para-ti` | Tres últimas películas y recomendador |
 | Mis listas | `#/listas` | Películas vistas y listas propias |
 | Plataformas | `#/plataformas` | Selección de plataformas |
@@ -38,4 +38,4 @@ desactivadas y Escape cierra el buscador. Nada se guarda hasta pulsar **Guardar*
 - 31/12/2026, en local con TMDB real: menú, ficha, Atrás, recarga, acceso y salida, y
   elección de las tres películas; menú y elección de película con teclado. A 320 px no
   hay desbordamiento horizontal en ningún apartado.
-- Pendiente de integrar y de comprobar en Cloud Run.
+- Integrada con la PR #40 y desplegada el 1 de enero de 2027; el alumno la validó en la web publicada.

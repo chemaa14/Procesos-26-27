@@ -165,3 +165,17 @@ test("carrera: cambiar de apartado descarta la sugerencia pendiente", async () =
   assert.equal(fichasPedidas(), antes);
   assert.ok(window.location.href.endsWith("#/listas"));
 });
+
+test("portada: se oculta al buscar y vuelve al quitar la búsqueda, aunque la respuesta llegue tarde", async () => {
+  window.irAEnlace("#/buscar");
+  elemento("quitar-busqueda").emitir("click");
+  assert.equal(elemento("portada").hidden, false);
+  const busqueda = buscar("Matrix");
+  assert.equal(elemento("portada").hidden, true);
+  elemento("quitar-busqueda").emitir("click");
+  busqueda.responder(pagina("Matrix"));
+  await turno();
+  assert.equal(elemento("portada").hidden, false);
+  assert.equal(elemento("resultados").hidden, true);
+  assert.equal(elemento("quitar-busqueda").hidden, true);
+});

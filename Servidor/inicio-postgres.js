@@ -4,6 +4,7 @@ import { crearServicioBusqueda } from "./busqueda-peliculas.js";
 import { crearServicioDetalle } from "./detalle-pelicula.js";
 import { crearServicioDisponibilidad } from "./disponibilidad-pelicula.js";
 import { crearServicioSugerencia } from "./sugerencia-pelicula.js";
+import { crearServicioPortada } from "./portada.js";
 import { PeliculasRecientesPostgres } from "./peliculas-recientes-postgres.js";
 import { ValoracionesPostgres } from "./valoraciones-postgres.js";
 import { ListasPostgres } from "./listas-postgres.js";
@@ -69,6 +70,7 @@ const preferencias = new PreferenciasPlataformasPostgres(pool);
   const sugerencias = adaptadorTmdb
     ? crearServicioSugerencia(adaptadorTmdb, preferencias)
     : null;
+  const portada = adaptadorTmdb ? crearServicioPortada(adaptadorTmdb, preferencias) : null;
   const recientes = new PeliculasRecientesPostgres(pool);
   const recomendaciones = adaptadorTmdb
     ? crearServicioRecomendaciones({ adaptador: adaptadorTmdb, detalle, disponibilidad, preferencias, recientes })
@@ -77,7 +79,7 @@ const preferencias = new PreferenciasPlataformasPostgres(pool);
     limites: new LimitesPostgres(pool), duracionMinimaCorreoMs: 3000,
     valoraciones: new ValoracionesPostgres(pool), listas: new ListasPostgres(pool),
     resenas: new ResenasPostgres(pool), google: crearGoogleOAuth(),
-    sesiones: new SesionesPostgres(pool), intentosOAuth: new IntentosOAuthPostgres(pool), catalogo, detalle, disponibilidad, plataformas, preferencias, recientes, recomendaciones, sugerencias });
+    sesiones: new SesionesPostgres(pool), intentosOAuth: new IntentosOAuthPostgres(pool), catalogo, detalle, disponibilidad, plataformas, preferencias, recientes, recomendaciones, sugerencias, portada });
   servidor = aplicacion.servidor;
 
   const puerto = Number(process.env.PORT || 3000);

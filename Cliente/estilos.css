@@ -1664,3 +1664,34 @@ noscript {
   justify-items: start;
   overflow-wrap: anywhere;
 }
+
+.portada {
+  margin: 24px 0;
+}
+
+.portada h3 {
+  margin: 20px 0 2px;
+  font-family: var(--fuente-titulos);
+}
+
+.fila-portada {
+  display: grid;
+  grid-auto-columns: clamp(132px, 24%, 180px);
+  grid-auto-flow: column;
+  gap: 14px;
+  margin: 6px 0 0;
+  padding: 6px 4px 14px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--borde-fuerte) transparent;
+  scrollbar-width: thin;
+}
+
+.fila-portada > li {
+  scroll-snap-align: start;
+}
+
+#quitar-busqueda {
+  margin-top: 16px;
+}

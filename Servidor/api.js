@@ -89,6 +89,10 @@ const archivosPublicos = {
     ruta: new URL("../Cliente/buscador-hueco.js", import.meta.url),
     tipo: "text/javascript; charset=utf-8"
   },
+  "/panel-portada.js": {
+    ruta: new URL("../Cliente/panel-portada.js", import.meta.url),
+    tipo: "text/javascript; charset=utf-8"
+  },
   "/navegacion.js": {
     ruta: new URL("../Cliente/navegacion.js", import.meta.url),
     tipo: "text/javascript; charset=utf-8"
@@ -105,6 +109,7 @@ const ESTADOS_DATOS = Object.freeze({
   RESENA_INVALIDA: 400,
   RESENA_NO_ENCONTRADA: 404,
   LISTA_INVALIDA: 400,
+  PORTADA_INVALIDA: 400,
   LISTA_NO_ENCONTRADA: 404,
   LISTA_DUPLICADA: 409,
   LISTA_FIJA: 409,
@@ -343,7 +348,8 @@ catalogo = null,
   listas = new Listas(datos),
   resenas = new Resenas(datos),
   recomendaciones = null,
-  sugerencias = null
+  sugerencias = null,
+  portada = null
 } = {})
  {
 
@@ -648,6 +654,22 @@ async function exigirUsuario(peticion) {
             if (ids.some(id => !admitidas.has(id))) throw new ErrorPlataformas("PLATAFORMA_NO_ADMITIDA");
           }
           return responderJSON(respuesta, 200, await preferencias.guardar(usuario.id, ids));
+        }
+
+        if (ruta === "/api/portada") {
+          if (metodo !== "GET") return metodoNoPermitido(respuesta, "GET");
+          const usuario = await exigirUsuario(peticion);
+          actividad.usuarioId = usuario.id;
+          await limites.exigir("catalogoUsuario", usuario.id);
+          if (url.search) throw new ErrorDatos("PORTADA_INVALIDA", "La consulta no es válida.");
+          if (!portada) {
+            actividad.codigo = "CATALOGO_NO_CONFIGURADO";
+            return responderJSON(respuesta, 503, {
+              error: "El catálogo no está disponible.",
+              codigo: "CATALOGO_NO_CONFIGURADO"
+            });
+          }
+          return responderJSON(respuesta, 200, await portada.obtener(usuario.id));
         }
 
         if (ruta === "/api/sugerencia" || ruta === "/api/generos") {
