@@ -86,8 +86,8 @@ base de datos.
   [S2-06](docs/sprint4/S2-06-resenas.md).
 - **S4-01-T04:** navegación por apartados y buscador en los huecos de las tres últimas, mediante el
   [PR #40](https://github.com/chemaa14/Procesos-26-27/pull/40). Detalle en [S4-01-T04](docs/sprint4/S4-01-navegacion.md).
-- **S4-01-T05:** películas de tus plataformas y de la cartelera al entrar, en la rama
-  `sprint4/h5-portada`. Detalle en [S4-01-T05](docs/sprint4/S4-01-portada.md).
+- **S4-01-T05:** películas de tus plataformas y de la cartelera al entrar, mediante el
+  [PR #41](https://github.com/chemaa14/Procesos-26-27/pull/41). Detalle en [S4-01-T05](docs/sprint4/S4-01-portada.md).
 
 ### Límites de alcance
 

@@ -97,3 +97,52 @@ con el enlace, Google rechazado ante una cuenta sin confirmar) se cambiaron a pr
 
 `.env`, Secret Manager, OAuth, Cloud Run, permisos de Google Cloud y dependencias: sin
 cambios. El CI añade `npm audit` para vulnerabilidades altas.
+
+## Revisión final del 1 de enero de 2027
+
+### Permisos de todas las rutas (S4-02-T06, T129)
+
+`test/permisos.test.js` recorre las 33 combinaciones de ruta y método que exigen sesión:
+
+| Caso | Resultado |
+|---|---|
+| Sin cookie, cookie inventada, cuenta sin confirmar y cuenta eliminada | 401 en todas |
+| Cambios sin `X-CineMatch`, también como administrador | 403 en todos |
+| Otra cuenta, normal o administradora, sobre datos privados ajenos | 404 en las listas; el resto usa solo la cuenta de la sesión. Los datos de la primera cuenta no cambian |
+| Cuenta normal en rutas de administración | 403 |
+| Administrador que pierde el rol con la sesión abierta | 403 desde la petición siguiente |
+| Cuerpos, identificadores o consultas no válidos | 400 o 404, sin errores 500 |
+
+No se encontraron fallos. La prueba compara la matriz con el código: si se añade una ruta
+y no se incluye, falla. Se comprobó retirando cinco controles y añadiendo una ruta, uno a
+uno, en una copia temporal: detectó los seis casos. El mismo día, las 17 rutas de lectura
+privadas respondieron 401 sin sesión en la web publicada.
+
+Límites: usa repositorios en memoria y un catálogo simulado; el aislamiento en PostgreSQL
+lo cubren los contratos de `integracion/`. Quedan sin sesión a propósito las rutas de
+acceso, registro, confirmación, recuperación, estado y la de prueba de correo.
+
+### Dependencias, CI y secretos (S4-02-T07, T130)
+
+- **Dependencias:** `npm audit`, 0 vulnerabilidades. Hay versiones menores nuevas de
+  `google-auth-library` (11.4.1) y `nodemailer` (10.6.11). No se actualizan al cierre: no
+  corrigen ningún aviso de `npm audit` y afectan al acceso con Google y al correo, que no
+  se pueden probar por completo en local.
+- **CI:** permisos de solo lectura, sin secretos y con `npm audit`. Ahora la descarga del
+  código no conserva el token y solo se ejecuta en `main` y en sus PR; se retiran siete
+  ramas del Sprint 1. Última ejecución en `main`, superada:
+  [53138318944](https://github.com/chemaa14/Procesos-26-27/actions/runs/53138318944).
+- **Secretos:** `.env` nunca se ha versionado y en el historial solo hay valores de ejemplo.
+  GitHub tiene activos el análisis de secretos y el bloqueo al subirlos; sin alertas.
+
+Ajustes de GitHub, activados por el alumno y consultados el 2 de enero de 2027:
+
+| Ajuste | Estado |
+|---|---|
+| Alertas y actualizaciones de seguridad de Dependabot | Activas; 0 alertas |
+| Regla «Proteger Main», sin excepciones | Activa: exige PR, sin aprobaciones obligatorias porque hay un solo colaborador, y bloquea forzar el historial |
+| Comprobación `pruebas` obligatoria | Pendiente: la regla exige comprobaciones, pero la lista está vacía y todavía no impide integrar con la CI en rojo |
+| Impedir el borrado de `main` | Pendiente: no está marcado en la regla |
+
+Resultado: 422 pruebas generales y 44 con PostgreSQL superadas. Sin cambios en `.env`,
+Secret Manager, OAuth, Cloud Run, Cloud SQL ni dependencias.
