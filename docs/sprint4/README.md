@@ -7,7 +7,7 @@
 - **Backlog completo:** [CineMatch_Sprint4_Backlog_propuesta.xlsx](CineMatch_Sprint4_Backlog_propuesta.xlsx).
   Los puntos son una propuesta de tamaño relativo, no horas.
 
-## Estado al 1 de enero de 2027
+## Estado al 2 de enero de 2027
 
 El hito 2 se adelanta al hito 1 a petición del alumno.
 
@@ -20,9 +20,10 @@ El hito 2 se adelanta al hito 1 a petición del alumno.
 | S2-05 Valoraciones y listas | Sí | Sí | [#38](https://github.com/chemaa14/Procesos-26-27/pull/38) | Sí | 011 y 012 aplicadas | Desplegado el 30/12 |
 | S2-06 Reseñas | Sí | Sí | [#39](https://github.com/chemaa14/Procesos-26-27/pull/39) | Sí | 013 aplicada | Desplegado; validado por el alumno el 31/12 |
 | S4-01-T04 Navegación por secciones | Sí | Sí | [#40](https://github.com/chemaa14/Procesos-26-27/pull/40) | Sí | Sin cambios | Desplegado; validado por el alumno el 01/01 |
-| S4-01-T05 Películas al entrar | Sí | Sí | No | No | Sin cambios | No |
+| S4-01-T05 Películas al entrar | Sí | Sí | [#41](https://github.com/chemaa14/Procesos-26-27/pull/41) | Sí | Sin cambios | Desplegado; validado por el alumno el 01/01 |
+| S4-02-T06 y T07 Permisos, dependencias, CI y secretos | Sí | Sí | No | No | Sin cambios | No cambia la aplicación |
 
-Una rama por entrega, creada desde `main`; la actual es `sprint4/h5-portada`.
+Una rama por entrega, creada desde `main`; la actual es `sprint4/h5-permisos`.
 
 - [S2-03 — Tres últimas películas vistas](S2-03-peliculas-recientes.md)
 - [S2-04 — Recomendador](S2-04-recomendador.md)
@@ -73,8 +74,8 @@ pasaron a Hecho. El 30 de diciembre se añadieron tres tareas de listas y vistas
 | S2-04 | P25 | T77–T84 | Sprint 2, replanificado | Hecho |
 | S2-05 | P26 | T85–T89, T131–T133 | Sprint 2, replanificado; T131–T133 (listas y vistas) añadidas el 30/12 a petición del alumno | Hecho |
 | S2-06 | P27 | T96–T101 | Sprint 2, replanificado | Hecho |
-| S4-01 | P37 | T111–T123 | Nuevo | T111–T113 y T115 en Hecho; resto pendiente |
-| S4-02 | P38 | T124–T130 | Nuevo | T124–T128 en Hecho; T129 y T130 pendientes |
+| S4-01 | P37 | T111–T123 | Nuevo | T111–T113, T115 y T116 en Hecho; resto pendiente |
+| S4-02 | P38 | T124–T130 | Nuevo | T124–T129 en Hecho; T130 en Verificando, a falta de completar la regla de `main` |
 
 - Las tareas transversales TR-01 a TR-05 son T111 y T120–T123, dentro de P37,
   para no crear un tercer PBI nuevo.

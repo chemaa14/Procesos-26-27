@@ -38,4 +38,5 @@ peticiones y 502/503/504 si falla TMDB. Las plataformas salen siempre de la sesi
   `test/gui-carreras.test.js` (búsqueda quitada con respuesta tardía).
 - 01/01/2027, en local con TMDB real: con y sin plataformas, ficha y Atrás, búsqueda con y
   sin resultados, y 320 px sin desbordamiento de la página. Validada por el alumno en local.
-- Pendiente de integrar y de comprobar en Cloud Run.
+- Integrada con la PR #41, que cerró la issue #35, y desplegada el 1 de enero de 2027; el
+  alumno la validó en la web publicada.
