@@ -175,7 +175,11 @@ export function crearPanelListas(panel, zonaFicha, zonaVista, { estaOcupado, alC
     botonVista.setAttribute("aria-pressed", String(Boolean(listaVistas()?.peliculas.includes(peliculaId))));
     if (zonaFicha.hidden) return fichaOpciones.replaceChildren();
     if (!propias().length) {
-      return fichaOpciones.replaceChildren(crear("p", "ayuda", "Aún no has creado ninguna lista. Hazlo en «Mis listas»."));
+      const aviso = crear("p", "ayuda", "Aún no has creado ninguna lista. ");
+      const enlace = crear("a", "", "Crea la primera en Mis listas");
+      enlace.href = "#/listas";
+      aviso.append(enlace, ".");
+      return fichaOpciones.replaceChildren(aviso);
     }
     fichaOpciones.replaceChildren(...propias().map(lista => {
       const etiqueta = crear("label", "opcion-lista");

@@ -500,7 +500,7 @@
         <h2 id="titulo-admin" tabindex="-1">Administración de usuarios</h2>
         <button id="actualizar-usuarios" class="boton boton-secundario" type="button">Actualizar listado</button>
         <p id="estado-listado" class="estado-seccion" role="status" aria-live="polite"></p>
-        <div class="tabla-usuarios">
+        <div class="tabla-usuarios" role="region" aria-labelledby="titulo-admin" tabindex="0">
           <table>
             <caption>Usuarios no eliminados</caption>
             <thead><tr>
@@ -533,23 +533,27 @@
         <article id="detalle-contenido" class="detalle-contenido" hidden>
           <div id="detalle-cartel" class="detalle-cartel"></div>
           <div class="detalle-datos">
-            <h3 id="detalle-titulo" tabindex="-1"></h3>
-            <p id="detalle-trailer-zona" class="detalle-trailer" hidden>
-              <a id="detalle-trailer" class="enlace-trailer" target="_blank" rel="noopener noreferrer">▶ Ver tráiler</a>
-            </p>
-            <div id="vista-ficha" class="vista-ficha" hidden>
-              <button id="boton-vista-ficha" class="boton boton-secundario boton-vista-ficha" type="button" aria-pressed="false">La he visto</button>
-              <p id="mensaje-vista" class="mensaje-local" role="status" aria-live="polite"></p>
+            <h2 id="detalle-titulo" tabindex="-1"></h2>
+            <div class="detalle-meta">
+              <p id="detalle-anio"></p>
+              <p id="detalle-duracion"></p>
+              <p id="detalle-generos"></p>
             </div>
-            <p id="detalle-anio"></p>
-            <p id="detalle-duracion"></p>
-            <p id="detalle-generos"></p>
+            <div class="acciones-ficha">
+              <p id="detalle-trailer-zona" class="detalle-trailer" hidden>
+                <a id="detalle-trailer" class="enlace-trailer" target="_blank" rel="noopener noreferrer">▶ Ver tráiler</a>
+              </p>
+              <div id="vista-ficha" class="vista-ficha" hidden>
+                <button id="boton-vista-ficha" class="boton boton-secundario boton-vista-ficha" type="button" aria-pressed="false">La he visto</button>
+                <p id="mensaje-vista" class="mensaje-local" role="status" aria-live="polite"></p>
+              </div>
+            </div>
             <p id="detalle-sinopsis" class="detalle-sinopsis"></p>
           </div>
         </article>
 
         <section id="valoracion-pelicula" class="opinion-pelicula" aria-labelledby="titulo-valoracion" hidden>
-          <h4 id="titulo-valoracion">Tu puntuación</h4>
+          <h3 id="titulo-valoracion">Tu puntuación</h3>
           <div id="botones-valoracion" class="botones-valoracion" role="group" aria-labelledby="titulo-valoracion"></div>
           <button id="quitar-valoracion" class="boton boton-secundario" type="button" hidden>Quitar mi puntuación</button>
           <p id="mensaje-valoracion" class="mensaje-local" role="status" aria-live="polite"></p>
@@ -557,7 +561,7 @@
         </section>
 
         <section id="listas-ficha" class="opinion-pelicula" aria-labelledby="titulo-listas-ficha" hidden>
-          <h4 id="titulo-listas-ficha">Guardar en mis listas</h4>
+          <h3 id="titulo-listas-ficha">Guardar en mis listas</h3>
           <div id="opciones-listas" class="opciones-listas" role="group" aria-labelledby="titulo-listas-ficha"></div>
           <p id="mensaje-listas-ficha" class="mensaje-local" role="status" aria-live="polite"></p>
         </section>
@@ -568,7 +572,7 @@
           aria-labelledby="titulo-disponibilidad"
           hidden
         >
-          <h4 id="titulo-disponibilidad">Disponibilidad en España</h4>
+          <h3 id="titulo-disponibilidad">Disponibilidad en España</h3>
           <p id="estado-disponibilidad" class="estado-seccion" role="status" aria-live="polite"></p>
           <p
             id="error-disponibilidad"
@@ -596,7 +600,7 @@
         </section>
 
         <section id="resenas-pelicula" class="opinion-pelicula" aria-labelledby="titulo-resenas" hidden>
-          <h4 id="titulo-resenas">Reseñas</h4>
+          <h3 id="titulo-resenas">Reseñas</h3>
 
           <form id="form-resena" class="form-resena" novalidate hidden>
             <label for="texto-resena">Tu reseña</label>
@@ -619,7 +623,7 @@
             <div id="contenido-resena-propia"></div>
             <div class="acciones-resena">
               <button id="editar-resena" class="boton boton-secundario" type="button">Editar</button>
-              <button id="borrar-resena" class="boton boton-secundario" type="button">Borrar</button>
+              <button id="borrar-resena" class="boton boton-peligro" type="button">Borrar</button>
             </div>
           </div>
           <p id="mensaje-resena" class="mensaje-local" role="status" aria-live="polite" tabindex="-1"></p>

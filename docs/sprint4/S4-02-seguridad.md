@@ -135,14 +135,14 @@ acceso, registro, confirmación, recuperación, estado y la de prueba de correo.
 - **Secretos:** `.env` nunca se ha versionado y en el historial solo hay valores de ejemplo.
   GitHub tiene activos el análisis de secretos y el bloqueo al subirlos; sin alertas.
 
-Ajustes de GitHub, activados por el alumno y consultados el 2 de enero de 2027:
+Ajustes de GitHub, comprobados el 2 de enero de 2027. El alumno activó Dependabot y creó la
+regla; el agente la completó con su autorización (comprobación `pruebas` y borrado):
 
 | Ajuste | Estado |
 |---|---|
 | Alertas y actualizaciones de seguridad de Dependabot | Activas; 0 alertas |
-| Regla «Proteger Main», sin excepciones | Activa: exige PR, sin aprobaciones obligatorias porque hay un solo colaborador, y bloquea forzar el historial |
-| Comprobación `pruebas` obligatoria | Pendiente: la regla exige comprobaciones, pero la lista está vacía y todavía no impide integrar con la CI en rojo |
-| Impedir el borrado de `main` | Pendiente: no está marcado en la regla |
+| Regla «Proteger Main», sin excepciones | Activa: exige PR, sin aprobaciones obligatorias porque hay un solo colaborador, e impide forzar el historial y borrar `main` |
+| Comprobación `pruebas` obligatoria | Activa: no se puede integrar hasta que la CI esté en verde |
 
 Resultado: 422 pruebas generales y 44 con PostgreSQL superadas. Sin cambios en `.env`,
 Secret Manager, OAuth, Cloud Run, Cloud SQL ni dependencias.

@@ -88,6 +88,8 @@ base de datos.
   [PR #40](https://github.com/chemaa14/Procesos-26-27/pull/40). Detalle en [S4-01-T04](docs/sprint4/S4-01-navegacion.md).
 - **S4-01-T05:** películas de tus plataformas y de la cartelera al entrar, mediante el
   [PR #41](https://github.com/chemaa14/Procesos-26-27/pull/41). Detalle en [S4-01-T05](docs/sprint4/S4-01-portada.md).
+- Interfaz revisada en escritorio y móvil, con sus límites, en
+  [S4-01-T03, T06 y T07](docs/sprint4/S4-01-interfaz.md).
 
 ### Límites de alcance
 
