@@ -24,7 +24,7 @@ class Elemento {
   }
   querySelectorAll(selector) {
     const etiquetas = selector.split(", ");
-    return this.hijos.flatMap(hijo => [...(etiquetas.includes(hijo.etiqueta) ? [hijo] : []), ...hijo.querySelectorAll(selector)]);
+    return this.hijos.flatMap(hijo => [...(etiquetas.includes(hijo.etiqueta) ? [hijo] : []), ...(typeof hijo === "string" ? [] : hijo.querySelectorAll(selector))]);
   }
 }
 globalThis.document = { createElement: etiqueta => new Elemento(etiqueta) };

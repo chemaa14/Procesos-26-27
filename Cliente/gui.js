@@ -345,6 +345,7 @@ function mostrarUsuario(usuario) {
   estadoSesion.textContent = usuario
     ? "Sesión iniciada."
     : "No has iniciado sesión.";
+  estadoSesion.classList.add("rutina");
 
   actualizarControlesCatalogo();
   if (!usuario) pintarSecciones(null);
@@ -358,8 +359,10 @@ async function comprobarServidor() {
     estado.textContent = resultado.ok
       ? "Conexión con el servidor correcta."
       : "El servidor no está disponible.";
+    estado.classList.toggle("rutina", Boolean(resultado.ok));
   } catch {
     estado.textContent = "No se pudo conectar con el servidor.";
+    estado.classList.remove("rutina");
   }
 }
 
@@ -461,6 +464,7 @@ async function recuperarSesion() {
   panelUsuario.hidden = true;
   panelCatalogo.hidden = true;
   estadoSesion.textContent = "Comprobando sesión...";
+  estadoSesion.classList.remove("rutina");
 
   try {
     const usuario = await obtenerSesion();
@@ -567,7 +571,7 @@ function limpiarDisponibilidadUI() {
 function crearGrupoDisponibilidad(seccion) {
   const grupo = document.createElement("div");
   grupo.className = "grupo-disponibilidad";
-  const titulo = document.createElement("h5");
+  const titulo = document.createElement("h4");
   titulo.textContent = seccion.titulo;
   const lista = document.createElement("ul");
 
@@ -1432,6 +1436,7 @@ async function cargarUsuarios() {
       } else {
         const boton = document.createElement("button");
         boton.type = "button";
+        boton.className = "boton boton-peligro";
         boton.textContent = "Eliminar";
         boton.setAttribute("aria-label", `Eliminar a ${usuario.email}`);
         boton.disabled = ocupado;

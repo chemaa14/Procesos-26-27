@@ -6,7 +6,7 @@
   --fondo-suave: #352a42;
   --fondo-control: #1b1422;
   --borde: #4a3a56;
-  --borde-fuerte: #6a5578;
+  --borde-fuerte: #967fa5;
   --texto: #f8f2e9;
   --texto-suave: #ded3dd;
   --texto-tenue: #bcb0c4;
@@ -249,11 +249,11 @@ p {
 
 .tarjeta h2,
 .panel-catalogo h2 {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   font-size: clamp(1.45rem, 2.6vw, 1.9rem);
 }
 
-.tarjeta > p {
+:where(.tarjeta) > p {
   color: var(--texto-suave);
 }
 
@@ -412,9 +412,11 @@ button:disabled {
 }
 
 .boton-google img {
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
+  /* El logotipo oficial incluye un marco cuadrado: se muestra solo la G, sin escalarla. */
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  object-fit: none;
 }
 
 .separador {
@@ -475,8 +477,8 @@ button:disabled {
 
 .boton-revelar {
   min-height: var(--objetivo);
-  margin-top: 8px;
-  padding: 8px 14px;
+  margin-top: 4px;
+  padding: 8px 0;
   border-color: transparent;
   background: transparent;
   color: var(--coral-fuerte);
@@ -533,6 +535,7 @@ button:disabled {
 
 #eliminar-cuenta {
   justify-self: start;
+  margin-top: 12px;
 }
 
 .cabecera-seccion {
@@ -727,7 +730,6 @@ select {
   justify-content: center;
   width: 100%;
   aspect-ratio: 2 / 3;
-  padding: 10px;
   overflow: hidden;
   background: linear-gradient(145deg, #3a2c46, #241c2e);
   color: var(--texto-tenue);
@@ -742,6 +744,7 @@ select {
 }
 
 .cartel-no-disponible {
+  padding: 10px;
   font-size: 0.9rem;
 }
 
@@ -786,13 +789,13 @@ select {
   border-radius: 14px;
 }
 
-.detalle-datos h3 {
+.detalle-datos h2 {
   margin: 0 0 12px;
   font-size: clamp(1.6rem, 3vw, 2.15rem);
 }
 
 .detalle-datos p {
-  margin: 0.35rem 0;
+  margin: 0;
   color: var(--texto-suave);
 }
 
@@ -807,8 +810,8 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 6px;
-  padding: 8px 14px;
+  min-height: var(--objetivo);
+  padding: 8px 18px;
   border: 1px solid var(--coral);
   border-radius: 999px;
   color: var(--texto);
@@ -827,7 +830,7 @@ select {
   border-top: 1px solid var(--borde);
 }
 
-.disponibilidad-pelicula h4 {
+.disponibilidad-pelicula h3 {
   margin: 0 0 10px;
   font-size: 1.25rem;
 }
@@ -845,7 +848,7 @@ select {
   background: rgba(255, 255, 255, 0.025);
 }
 
-.grupo-disponibilidad h5 {
+.grupo-disponibilidad h4 {
   margin: 0 0 8px;
   color: var(--coral-fuerte);
   font-family: var(--fuente-cuerpo);
@@ -891,8 +894,10 @@ select {
 }
 
 #enlace-disponibilidad {
-  display: inline-block;
-  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--objetivo);
+  margin-top: 4px;
   font-weight: 650;
 }
 
@@ -1108,10 +1113,6 @@ textarea {
   margin-top: 18px;
 }
 
-.acciones-plataformas .boton {
-  flex: 1 1 180px;
-}
-
 #mensaje-plataformas.error {
   border-color: rgba(255, 143, 128, 0.5);
   background: rgba(255, 143, 128, 0.1);
@@ -1261,14 +1262,6 @@ noscript {
   margin-top: 24px;
   padding-top: 18px;
   border-top: 1px solid var(--borde);
-}
-
-.vista-ficha {
-  margin: 10px 0;
-}
-
-.vista-ficha .mensaje-local:empty {
-  display: none;
 }
 
 .boton-vista-ficha[aria-pressed="true"] {
@@ -1424,7 +1417,7 @@ noscript {
   margin: 16px 0;
 }
 
-.opinion-pelicula h4 {
+.opinion-pelicula h3 {
   margin: 0;
   font-size: 1.25rem;
 }
@@ -1545,12 +1538,6 @@ noscript {
   box-shadow: var(--sombra);
 }
 
-@media (max-width: 380px) {
-  .navegacion a {
-    padding: 8px 12px;
-  }
-}
-
 .reciente-libre {
   display: block;
   padding: 0;
@@ -1650,11 +1637,11 @@ noscript {
 }
 
 .resultado-hueco .cartel-marco {
-  padding: 0;
   font-size: 0.6rem;
 }
 
 .resultado-hueco .cartel-no-disponible {
+  padding: 2px;
   font-size: 0.6rem;
 }
 
@@ -1694,4 +1681,128 @@ noscript {
 
 #quitar-busqueda {
   margin-top: 16px;
+}
+
+/* Estado de la aplicación: lo habitual solo se anuncia; lo anómalo también se ve. */
+.estado-linea.rutina,
+.barra-estado:has(.mensaje-global:empty):has(#reintentar[hidden]):not(:has(.estado-linea:not(.rutina))) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Los mensajes ya llevan su marco: la barra no añade otro. */
+.barra-estado:not(:has(.estado-linea:not(.rutina))) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* Los títulos reciben el foco al cambiar de apartado, pero no se pueden pulsar. */
+:is(h2, h3)[tabindex="-1"]:focus-visible {
+  outline: none;
+  text-decoration: underline 3px var(--coral);
+  text-underline-offset: 7px;
+}
+
+.boton-primario:disabled {
+  border-color: var(--borde-fuerte);
+  background: var(--fondo-suave);
+  color: var(--texto-tenue);
+  opacity: 1;
+}
+
+.campos-busqueda > .campo {
+  margin-top: 0;
+}
+
+.separador {
+  margin-bottom: 16px;
+}
+
+.panel-plataformas .nota-seccion {
+  max-width: none;
+  margin-bottom: 18px;
+}
+
+.atribucion-tmdb > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--objetivo);
+  min-height: var(--objetivo);
+}
+
+.detalle-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+.detalle-meta > p:not(:empty) ~ p:not(:empty)::before {
+  content: "· " / "";
+}
+
+.acciones-ficha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 719px) {
+  /* Cartel pequeño junto al título, para no empujar la ficha fuera de la pantalla. */
+  .detalle-contenido {
+    display: flow-root;
+  }
+
+  .detalle-cartel {
+    float: left;
+    width: clamp(96px, 34%, 180px);
+    margin: 0 16px 12px 0;
+  }
+
+  .acciones-ficha {
+    clear: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .cabecera:has(.navegacion:not([hidden])) .lema {
+    display: none;
+  }
+
+  .navegacion ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .navegacion a {
+    justify-content: center;
+    padding: 8px 4px;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+
+  .acciones-plataformas .boton {
+    flex: 1 1 100%;
+  }
+}
+
+/* Con colores forzados desaparecen los fondos que marcan lo seleccionado. */
+@media (forced-colors: active) {
+  .navegacion a[aria-current="page"],
+  button[aria-pressed="true"],
+  .boton-nota.alcanzada,
+  .opcion-plataforma:has(input:checked) {
+    border: 3px solid Highlight;
+  }
 }
